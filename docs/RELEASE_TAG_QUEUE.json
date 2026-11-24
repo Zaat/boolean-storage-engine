@@ -7,6 +7,13 @@
       "approved_for_tag": true,
       "runtime_verified": true,
       "verification": "V27 Linux runtime logs and archive SHA256SUMS; PR #2. GitHub CI compiled but skipped runtime for unavailable ISA."
+    },
+    {
+      "version": "v28",
+      "commit": "2e96649f2be41364b8153315a4d0f24ac8b91469",
+      "approved_for_tag": true,
+      "runtime_verified": true,
+      "verification": "PR #4; full Linux 370,331,877,376-bit runtime checks before and after physical inversion, zero errors; 498 budget/boundary/queue tests, 320 codec checks and 5,120 arena checks. CI compiled successfully but runtime skipped due to unavailable ISA. Archived checksums in releases/v28/SHA256SUMS."
     }
   ]
 }
