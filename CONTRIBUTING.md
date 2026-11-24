@@ -15,3 +15,9 @@
 - Delete only task-owned temporary files and directories; never sweep unrelated user files. If a failure requires retaining a temporary artifact, report its exact location and purpose. Include cleanup verification in the end-of-task checklist.
 
 - Prefer moving task-owned files to the operating system Trash (or Recycle Bin) when available. Permanent deletion is acceptable when the available tools do not support Trash. Never automatically empty the Trash.
+
+## Cloud-first publication
+
+Newt is optional. Commit, review, merge, and preserve every verified release directly on GitHub, even when all personal computers are offline. After merging and reviewing runtime evidence, append a record to `docs/RELEASE_TAG_QUEUE.json` with the exact merged commit SHA, version, explicit approval, runtime-verification flag, and evidence summary. The GitHub Actions release-tag publisher verifies archive SHA-256 coverage and publishes missing annotated tags, without force-pushing or moving existing tags. A successful compile-only CI run is not runtime verification.
+
+If the publisher cannot run or fails, keep the queue entry and the merged release intact; continue developing from main. Retry the cloud workflow or publish pending tags from an authorized machine when available. Verify the actual remote tag target before calling a release tagged. Never queue an unverified release as approved. Historical tags remain unchanged.
