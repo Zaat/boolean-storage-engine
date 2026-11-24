@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "version": "v27",
+      "commit": "2731680060fb4546b0b96e93caa6f1b619fccbf8",
+      "approved_for_tag": true,
+      "runtime_verified": true,
+      "verification": "V27 Linux runtime logs and archive SHA256SUMS; PR #2. GitHub CI compiled but skipped runtime for unavailable ISA."
+    }
+  ]
+}
