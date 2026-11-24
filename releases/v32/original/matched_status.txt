@@ -1,0 +1,25 @@
+trial 1 completed
+verify window_KiB=4096 bits=36507222016 seconds=2.605553 errors=0 flips_consumed=4000 peak_RSS_KiB=222672 cgroup=704802816
+bulk25 mode=SIMD workers=4 chunk=2097152 groups=1880 sorted=0 seconds=5.008174 logical_Gbps=7.290 disk_write_Gbps=5.236 write_bytes=3277794496
+verify window_KiB=4096 bits=36507222016 seconds=1.840015 errors=0 flips_consumed=4000 peak_RSS_KiB=222672 cgroup=704786432
+bulk32 workers=4 chunk=2097152 groups=1880 waves=50 min_wave=36347200 max_wave=67043016 sorted=0 seconds=3.984214 logical_Gbps=9.163 write_bytes=3277794496 advice_errors=0
+verify window_KiB=4096 bits=36507222016 seconds=2.794002 errors=0 flips_consumed=4000 peak_RSS_KiB=223448 cgroup=704884736
+trial 2 completed
+verify window_KiB=4096 bits=36507222016 seconds=2.945160 errors=0 flips_consumed=4000 peak_RSS_KiB=222724 cgroup=806948864
+bulk32 workers=4 chunk=2097152 groups=1880 waves=50 min_wave=36347200 max_wave=67043016 sorted=0 seconds=5.615540 logical_Gbps=6.501 write_bytes=3277794496 advice_errors=0
+verify window_KiB=4096 bits=36507222016 seconds=2.811827 errors=0 flips_consumed=4000 peak_RSS_KiB=223540 cgroup=705708032
+bulk25 mode=SIMD workers=4 chunk=2097152 groups=1880 sorted=0 seconds=5.185060 logical_Gbps=7.041 disk_write_Gbps=5.057 write_bytes=3277794496
+verify window_KiB=4096 bits=36507222016 seconds=1.950861 errors=0 flips_consumed=4000 peak_RSS_KiB=223540 cgroup=706252800
+trial 3 completed
+verify window_KiB=4096 bits=36507222016 seconds=2.603518 errors=0 flips_consumed=4000 peak_RSS_KiB=221404 cgroup=704872448
+bulk25 mode=SIMD workers=4 chunk=2097152 groups=1888 sorted=0 seconds=5.022900 logical_Gbps=7.268 disk_write_Gbps=5.216 write_bytes=3274746856
+verify window_KiB=4096 bits=36507222016 seconds=2.580836 errors=0 flips_consumed=4000 peak_RSS_KiB=221404 cgroup=791306240
+bulk32 workers=4 chunk=2097152 groups=1888 waves=50 min_wave=32907648 max_wave=67096176 sorted=0 seconds=4.506801 logical_Gbps=8.100 write_bytes=3274746856 advice_errors=0
+verify window_KiB=4096 bits=36507222016 seconds=2.837358 errors=0 flips_consumed=4000 peak_RSS_KiB=222536 cgroup=704917504
+trial 4 completed
+verify window_KiB=4096 bits=36507222016 seconds=2.959888 errors=0 flips_consumed=4000 peak_RSS_KiB=221136 cgroup=705638400
+bulk32 workers=4 chunk=2097152 groups=1888 waves=50 min_wave=32907648 max_wave=67096176 sorted=0 seconds=5.356626 logical_Gbps=6.815 write_bytes=3274746856 advice_errors=0
+verify window_KiB=4096 bits=36507222016 seconds=3.834704 errors=0 flips_consumed=4000 peak_RSS_KiB=222800 cgroup=705835008
+bulk25 mode=SIMD workers=4 chunk=2097152 groups=1888 sorted=0 seconds=5.932571 logical_Gbps=6.154 disk_write_Gbps=4.416 write_bytes=3274746856
+verify window_KiB=4096 bits=36507222016 seconds=2.892799 errors=0 flips_consumed=4000 peak_RSS_KiB=222800 cgroup=706289664
+exit_status=0

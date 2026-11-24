@@ -2,6 +2,10 @@
 
 Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
 
+## [V32](releases/v32/README.md)
+
+**Experimental throughput improvements and repository refresh.** Bounded streaming bulk scheduler (+9–11% in matched tests), partial-read writer (69.84% fewer submitted read bytes, slower local updates), unchanged defaults and formats. Near-capacity run stopped at the memory-headroom guard before inversion; V31 remains the capacity record. Maintained source formatting, invariant comments, documentation navigation, visual capacity chart and full post-format regression verification.
+
 ## [V31](releases/v31/README.md)
 
 Optional 32 KiB blocks with distinct format magic, entropy audit, and bounded mapped inversion experiment. New all-time 373,561,491,456-bit capacity record with full physical inversion and zero-error readbacks. 16 KiB and V25 bulk remain default.

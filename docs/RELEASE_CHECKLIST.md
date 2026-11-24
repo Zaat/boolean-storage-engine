@@ -1,11 +1,27 @@
-# Release checklist (V26 onward)
+# Release checklist
 
-- [ ] Create a branch from the latest validated release.
-- [ ] Document the motivation, resource budget, format changes and compatibility.
-- [ ] Preserve original historical artifacts; format new sources using clang-format.
-- [ ] Compile and run unit, smoke, boundary, duplicate-update and full readback checks.
-- [ ] Benchmark matched workloads, with raw logs, parameters, resource usage and errors retained.
-- [ ] Identify changes to persisted file format, crash durability and RAM volatility.
-- [ ] Update README, changelog, benchmark records and checksums.
-- [ ] Commit and tag the release; publish release notes and source archive only after reviewing the logs.
-- [ ] Announce any new all-time capacity record explicitly.
+Use this checklist before approving a release or new capacity record.
+
+## Engineering
+
+- [ ] Branch from the current validated history; preserve earlier tags and exact raw evidence.
+- [ ] State the motivation, resource budget, format compatibility and expected trade-offs.
+- [ ] Write readable code; use the repository ClangFormat profile and comments for invariants, ownership, safety and error paths.
+- [ ] Keep presentation-only changes separate from functional changes where practical; validate token equivalence and run the full regression suite after formatting.
+- [ ] Run codec, boundary, repeated-update, format-rejection and full readback checks on compatible hardware.
+- [ ] Benchmark matched workloads; archive exact source, commands, resource data, raw logs and failures.
+- [ ] Record disk format, RAM volatility and crash durability limitations.
+
+## Documentation
+
+- [ ] Lead with a concise result, status and decision; use tables/diagrams where they improve understanding.
+- [ ] Include reproducible commands, metrics, assumptions, caveats and evidence links; move long details into sections or expandable blocks, never silently remove them.
+- [ ] Update README, changelog, benchmarks, roadmap and SHA-256 manifest. Update record visualizations only after verification.
+- [ ] Follow [code and documentation conventions](CODE_GUIDE.md).
+
+## Publish and clean up
+
+- [ ] Review local runtime evidence and CI separately; do not call compile-only CI a runtime pass.
+- [ ] Merge verified changes and queue the exact commit for cloud tag publication. Confirm the remote tag and manifest readback.
+- [ ] Remove task-owned temporary artifacts, preferably to Trash; preserve required evidence. Never automatically empty Trash or remove unrelated files.
+- [ ] Announce an all-time record only after all applicable verification gates pass.

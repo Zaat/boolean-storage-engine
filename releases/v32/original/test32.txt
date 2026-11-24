@@ -1,0 +1,13 @@
+prefix32 cases=3840 direct=1414 modes=8/16/8/8 errors=0
+init30 workers=4 bytes=33554432 bits=268435456 alloc=25591808 index=8192 staging=5294208 seconds=0.038109 peak_RSS_KiB=5808
+write32 prefix_hits=280 sparse=0 q=64 workers=4 flips=1024 groups=655 seconds=0.036921 flips_per_s=27734.53 direct=685 fallback=339 submitted_read_bytes=9657486 payload_write_bytes=6930170 writes=655
+verify window_KiB=4096 bits=268435456 seconds=0.035648 errors=0 flips_consumed=1024 peak_RSS_KiB=17808 cgroup=493924352
+sparse_sync29 fallback=1 dirty_entries=248
+write32 prefix_hits=267 sparse=1 q=64 workers=4 flips=1024 groups=639 seconds=0.098038 flips_per_s=10444.97 direct=649 fallback=375 submitted_read_bytes=9579710 payload_write_bytes=7375852 writes=639
+verify window_KiB=4096 bits=268435456 seconds=0.041445 errors=0 flips_consumed=2048 peak_RSS_KiB=18120 cgroup=506400768
+write32 prefix_hits=274 sparse=0 q=64 workers=4 flips=1024 groups=647 seconds=0.054211 flips_per_s=18889.14 direct=680 fallback=344 submitted_read_bytes=9621095 payload_write_bytes=7154277 writes=647
+verify window_KiB=4096 bits=268435456 seconds=0.035839 errors=0 flips_consumed=3072 peak_RSS_KiB=18120 cgroup=506658816
+sparse_sync29 fallback=0 dirty_entries=256 index_bytes=6120 index_full_bytes=8192 spans=22
+write32 prefix_hits=246 sparse=1 q=64 workers=4 flips=1024 groups=626 seconds=0.082742 flips_per_s=12375.78 direct=641 fallback=383 submitted_read_bytes=9781722 payload_write_bytes=7641531 writes=626
+verify window_KiB=4096 bits=268435456 seconds=0.027943 errors=0 flips_consumed=4096 peak_RSS_KiB=18120 cgroup=506359808
+prefix32 transactions=4 flips=4096 errors=0
