@@ -1,0 +1,9 @@
+rep=0 mode=0 seconds=0.269830 updates_per_s=148241.6 loads=26873 hits=13127 written=340045328 errors=0
+rep=0 mode=1 seconds=0.228465 updates_per_s=175081.5 loads=26873 hits=13127 written=340045328 errors=0
+rep=0 mode=2 seconds=0.139292 updates_per_s=287167.2 loads=18510 hits=0 written=234063440 errors=0
+rep=1 mode=1 seconds=0.221522 updates_per_s=180568.8 loads=26873 hits=13127 written=340045328 errors=0
+rep=1 mode=2 seconds=0.139360 updates_per_s=287025.7 loads=18510 hits=0 written=234063440 errors=0
+rep=1 mode=0 seconds=0.243923 updates_per_s=163986.4 loads=26873 hits=13127 written=340045328 errors=0
+rep=2 mode=2 seconds=0.142290 updates_per_s=281116.1 loads=18510 hits=0 written=234063440 errors=0
+rep=2 mode=0 seconds=0.245159 updates_per_s=163159.2 loads=26873 hits=13127 written=340045328 errors=0
+rep=2 mode=1 seconds=0.225316 updates_per_s=177528.2 loads=26873 hits=13127 written=340045328 errors=0
