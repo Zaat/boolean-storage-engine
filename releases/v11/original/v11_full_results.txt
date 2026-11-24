@@ -1,0 +1,9 @@
+requested_bits=370000000000 stored_bits=370000003072 logical_ram=4404019200 workers=4 batch=256 disk_limit=31894667264
+phase=0 seconds=15.882698 ops=15.880895 encoded=35243816668 write=31892963328 read=0 logical_Gbps=23.296 backing_write_Gbps=16.064 modes=0/0/0/705719 errors=0
+phase=1 seconds=20.004105 ops=20.002676 encoded=35243816668 write=31892963328 read=31892963328 logical_Gbps=18.496 backing_write_Gbps=12.755 modes=0/0/0/705719 errors=0
+phase=2 seconds=15.214246 ops=15.214246 encoded=0 write=0 read=31892963328 logical_Gbps=24.319 backing_write_Gbps=0.000 modes=0/0/0/0 errors=0
+point_reads=20000 seconds=6.140580 reads_per_s=3257.02 read_bytes=981417984 errors=0 checksum=9879
+parallel_point_reads=20000 workers=4 seconds=2.740427 reads_per_s=7298.13 read_bytes=977129472 errors=0 checksum=9909
+parallel_point_reads=20000 workers=8 seconds=1.614287 reads_per_s=12389.37 read_bytes=977129472 errors=0 checksum=9909
+random relocation capacity exceeded
+exit_status=5

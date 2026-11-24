@@ -1,0 +1,22 @@
+mode=baseline
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=134217728 workers=4 batch=128 disk_limit=31894581248
+phase=0 seconds=0.670049 ops=0.663112 encoded=818229144 write=716165120 read=0 logical_Gbps=12.820 backing_write_Gbps=8.551 modes=0/0/0/16384 errors=0
+phase=1 seconds=1.784786 ops=1.783166 encoded=818229144 write=716165120 read=716165120 logical_Gbps=4.813 backing_write_Gbps=3.210 modes=0/0/0/16384 errors=0
+phase=2 seconds=0.534651 ops=0.534651 encoded=0 write=0 read=716165120 logical_Gbps=16.066 backing_write_Gbps=0.000 modes=0/0/0/0 errors=0
+point_reads=20000 seconds=5.871777 reads_per_s=3406.12 read_bytes=948637696 errors=0 checksum=9931
+parallel_point_reads=20000 workers=4 seconds=2.269359 reads_per_s=8813.06 read_bytes=943742976 errors=0 checksum=9980
+parallel_point_reads=20000 workers=8 seconds=1.233514 reads_per_s=16213.84 read_bytes=943742976 errors=0 checksum=9980
+point_writes=500 seconds=0.451956 updates_per_s=1106.30 read_bytes=41123840 write_bytes=24117248
+point_verified_pages=493 relocated=122 point_errors=0 point_index_bytes=196608 direct_flips=0
+total_seconds=12.964916 allocated=722665472 compressed_ram=102287596 index_bytes=134144 peak_RSS_KiB=151020 errors=0
+mode=fast
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=134217728 workers=4 batch=128 disk_limit=31894581248
+phase=0 seconds=1.747108 ops=1.745514 encoded=818229144 write=716165120 read=0 logical_Gbps=4.917 backing_write_Gbps=3.279 modes=0/0/0/16384 errors=0
+phase=1 seconds=0.945625 ops=0.944855 encoded=818229144 write=716165120 read=716165120 logical_Gbps=9.084 backing_write_Gbps=6.059 modes=0/0/0/16384 errors=0
+phase=2 seconds=0.628970 ops=0.628970 encoded=0 write=0 read=716165120 logical_Gbps=13.657 backing_write_Gbps=0.000 modes=0/0/0/0 errors=0
+point_reads=20000 seconds=5.402431 reads_per_s=3702.04 read_bytes=948637696 errors=0 checksum=9931
+parallel_point_reads=20000 workers=4 seconds=2.032513 reads_per_s=9840.04 read_bytes=943742976 errors=0 checksum=9980
+parallel_point_reads=20000 workers=8 seconds=1.233812 reads_per_s=16209.93 read_bytes=943742976 errors=0 checksum=9980
+point_writes=500 seconds=0.311241 updates_per_s=1606.47 read_bytes=29597696 write_bytes=7929856
+point_verified_pages=493 relocated=122 point_errors=0 point_index_bytes=196608 direct_flips=376
+total_seconds=12.439401 allocated=722665472 compressed_ram=102287596 index_bytes=134144 peak_RSS_KiB=151020 errors=0
