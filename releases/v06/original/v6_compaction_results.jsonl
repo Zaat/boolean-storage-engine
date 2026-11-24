@@ -1,0 +1,5 @@
+{"distribution": "constant", "errors": 0, "file_bytes": 8192, "live_extent_bytes": 8192, "encoded_bytes": 256, "free_bytes": 0, "relocations": 0, "write_bytes": 8192}
+{"distribution": "random", "errors": 0, "file_bytes": 2113536, "live_extent_bytes": 2105344, "encoded_bytes": 2097280, "free_bytes": 8192, "relocations": 128, "write_bytes": 2113536}
+{"distribution": "mixed", "errors": 0, "file_bytes": 2105472, "live_extent_bytes": 1065600, "encoded_bytes": 1064495, "free_bytes": 1039872, "relocations": 128, "write_bytes": 3179136}
+{"distribution": "constant_again", "errors": 0, "file_bytes": 2097152, "live_extent_bytes": 8192, "encoded_bytes": 256, "free_bytes": 2088960, "relocations": 128, "write_bytes": 3187328}
+{"distribution": "compacted", "before_bytes": 2097152, "errors": 0, "file_bytes": 8192, "live_extent_bytes": 8192, "encoded_bytes": 256, "free_bytes": 0, "relocations": 128, "write_bytes": 3187328}
