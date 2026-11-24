@@ -22,3 +22,7 @@ V27 adds 27 checksummed original source/log entries. Source and documentation pu
 ## V28 addition
 
 V28 adds 25 checksummed original source/log entries, budget tests and near-capacity runtime evidence.
+
+## V29 addition
+
+V29 adds 45 checksummed original source/log/script entries; full-inversion and repeated sparse-sync evidence.

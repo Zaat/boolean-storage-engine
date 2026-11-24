@@ -11,3 +11,5 @@ V26: see [release methodology and raw results](../releases/v26/README.md). Direc
 V27: see [release notes](../releases/v27/README.md). Four matched RAM allocator trials, larger out-of-core comparison, stress test and failed offset-width attempt retained. No new capacity record.
 
 V28: [release notes](../releases/v28/README.md), automatic plan, 370.33B verified before and after physical inversion; failed timeout attempt retained. No matched speed comparison or new capacity record.
+
+V29: [release notes](../releases/v29/README.md), 372.337B verified before and after physical inversion; matched AIO, verifier and sparse-index comparisons. AIO regressed; sparse synchronization opt-in. No all-time capacity record.

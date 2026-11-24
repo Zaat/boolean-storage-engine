@@ -1,0 +1,7 @@
+Linux 5837f37769dc 6.18.57 #1 SMP Tue Oct 20 21:56:04 UTC 2026 x86_64 GNU/Linux
+gcc (Debian 14.2.0-19) 14.2.0
+4294967296
+400000 100000
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+Filesystem       1B-blocks        Used Available Use% Mounted on
+overlay        33770192896 31967477760  67952640 100% /
