@@ -2,6 +2,10 @@
 
 Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
 
+## [V33](releases/v33/README.md)
+
+**Experimental adaptive block storage.** Compact mode-3 headers, sparse bit positions, run transitions and periodic templates with exact exceptions integrated into packed RAM/disk extents. 28 final matched storage trials and all full readbacks passed; structured distributions save 83–98% additional space, unchanged workload 0.068%. V32 fast path and V31 capacity record unchanged.
+
 ## [V32](releases/v32/README.md)
 
 **Experimental throughput improvements and repository refresh.** Bounded streaming bulk scheduler (+9–11% in matched tests), partial-read writer (69.84% fewer submitted read bytes, slower local updates), unchanged defaults and formats. Near-capacity run stopped at the memory-headroom guard before inversion; V31 remains the capacity record. Maintained source formatting, invariant comments, documentation navigation, visual capacity chart and full post-format regression verification.

@@ -54,6 +54,10 @@ The V32 scheduler still needs a physical-order index when extents are not sorted
 - **V30:** streams the disk index in bounded batches, supports compact 32-bit page ordering and recalculates RAM capacity after opening disk storage. Cache advice and allocator trimming reduce temporary pressure at phase boundaries.
 - **V31/V32:** preserve the existing codec with two separate native formats. V32 adds a partial-read point writer for stable single-bit mutations; representation changes and grouped flips use complete blocks.
 
+## Experimental adaptive format — V33
+
+The [adaptive prototype](../releases/v33/README.md) reuses the packed allocator and RAM arena with a distinct format magic for each geometry. It compares aligned costs for legacy/raw, compact mode-3, sparse positions, transition runs and stored periodic templates with exact exceptions. Bounded lag correlation screens for repetition; no decoder requires an FFT or input generator. Full-block re-encoding handles point mutations and physical inversion. The optimized V32 paths are not yet format-aware and remain separate. See the [compression research](../research/compression/README.md) for FFT, deduplication and raw-codec comparisons.
+
 ## Limits and guarantees
 
 The current design assumes a **single owner** and exclusive mutation phases. A persistent index and clean synchronization do not provide a write-ahead log or crash recovery. RAM-only pages are lost on process exit. Continuous resource adjustment, transparent hot/cold migration, portable ISA support and crash-atomic writes remain future work. Experimental historical formats are not guaranteed compatible; consult each release's documentation.

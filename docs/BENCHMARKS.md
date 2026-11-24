@@ -22,7 +22,11 @@
 | [V31](../releases/v31/README.md) | 373,561,491,456 | Complete |
 | [V32](../releases/v32/README.md) | 373,586,657,280 | Pre-inversion verification only; excluded from record |
 
-## Latest matched comparisons — V32
+## Latest adaptive storage experiments — V33
+
+The 32 KiB adaptive prototype stores 1.074B logical bits per trial split equally between disk and RAM. All three scans per trial pass, including after point flips and physical inversion. Combined disk allocation and packed RAM payload/index after inversion: unchanged 76.251% of raw (baseline 76.303%), sparse 1.531%, long runs 0.226%, periodic 1.615%, near-periodic 10.216%. These are distribution-specific, not a new capacity record or high-speed scheduler comparison. See [V33 results](../releases/v33/README.md) and [raw codec research](../research/compression/README.md).
+
+## Matched fast-path comparisons — V32
 
 Four counterbalanced bulk trials at 36.51B bits (two per geometry, two inversion methods per trial). All 12 readbacks passed.
 

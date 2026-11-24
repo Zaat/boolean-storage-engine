@@ -23,6 +23,10 @@ trap 'rm -rf "$work"' EXIT
 V32_STREAM=1 V32_PREFIX_WRITE=1 ./build/v32hybrid32 16 4 "$work/experimental.bin"
 ```
 
+## Adaptive compression prototype — V33
+
+`./build/v33test32 "$work/adaptive.bin" 16` compares legacy and adaptive representations on seven distributions, using 16 MiB per tier. `v33test16` uses the 16 KiB geometry. The `transition` argument tests repeated mixed-mode overwrites and disk reopen. The new format is separate from V32; both old readers and other geometries reject it. The test creates and removes its own fresh backing path. See [V33 results and commands](../releases/v33/README.md).
+
 ## Choose a configuration
 
 | Setting | Normal choice | Purpose / caution |

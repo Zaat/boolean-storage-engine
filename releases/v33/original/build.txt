@@ -1,0 +1,4 @@
+mkdir -p build
+mkdir -p build
+cc -O3 -march=native -pthread -fopenmp src/v33_test.c -o build/v33test16
+cc -O3 -march=native -pthread -fopenmp -DBLOCK_SHIFT=15 src/v33_test.c -o build/v33test32
