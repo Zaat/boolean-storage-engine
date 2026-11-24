@@ -1,0 +1,7 @@
+cgroup_current=523259904 cgroup_limit=4294967296
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=134217728 workers=4 batch=128 disk_limit=31894781952
+phase_memory_current=625356800
+phase=0 seconds=0.370605 ops=0.366593 encoded=818229144 write=716165120 read=0 logical_Gbps=23.178 backing_write_Gbps=15.459 modes=0/0/0/16384 errors=0
+v16_queue_requested=4 selected=0 extent_bytes=6402048 current=625356800 limit=4294967296 reserve=67108864 buffer_budget=16777216
+insufficient measured headroom for one AIO buffer per worker; reduce RAM allocation or batch size
+exit=9
