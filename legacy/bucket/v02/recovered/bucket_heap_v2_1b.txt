@@ -1,0 +1,6 @@
+heap_bytes=2147483648 n=1000000000 batch=25000000 hugepage_hint=0
+direct=15.440942 popcount=943988278 hash=005a14b5ccca29f5
+n=1000000000 threads=2 bucket_MiB=8.00 width=32 combine=0 partition=5.724201 update=5.094981 total=10.819181 buffer_bytes=100001120 merged=0 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=2196648 verified=yes
+n=1000000000 threads=4 bucket_MiB=8.00 width=32 combine=0 partition=3.003016 update=2.757049 total=5.760065 buffer_bytes=100002192 merged=0 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=2196680 verified=yes
+n=1000000000 threads=4 bucket_MiB=2.00 width=24 combine=0 partition=2.978186 update=3.493544 total=6.471730 buffer_bytes=75014744 merged=0 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=2196680 verified=yes
+exit=0

@@ -1,0 +1,11 @@
+heap_bytes=2147483648 n=200000000 batch=25000000 hugepage_hint=0
+direct=3.487968 popcount=197689566 hash=6c5b85499fa79ede
+n=200000000 threads=1 bucket_MiB=8.00 width=32 combine=0 partition=2.179180 update=2.165780 total=4.344960 buffer_bytes=100000544 merged=0 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=2196732 verified=yes
+n=200000000 threads=2 bucket_MiB=8.00 width=32 combine=0 partition=1.134423 update=1.126315 total=2.260738 buffer_bytes=100001072 merged=0 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=2196752 verified=yes
+n=200000000 threads=4 bucket_MiB=8.00 width=32 combine=0 partition=0.630835 update=0.669819 total=1.300654 buffer_bytes=100002096 merged=0 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=2196764 verified=yes
+n=200000000 threads=4 bucket_MiB=1.00 width=23 combine=0 partition=0.619516 update=0.772392 total=1.391908 buffer_bytes=71907576 merged=0 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=2196764 verified=yes
+n=200000000 threads=4 bucket_MiB=2.00 width=24 combine=0 partition=0.610475 update=0.698456 total=1.308931 buffer_bytes=75014600 merged=0 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=2196764 verified=yes
+n=200000000 threads=4 bucket_MiB=8.00 width=26 combine=0 partition=0.553876 update=0.703680 total=1.257556 buffer_bytes=81254040 merged=0 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=2196764 verified=yes
+n=200000000 threads=4 bucket_MiB=32.00 width=28 combine=0 partition=0.578516 update=0.698843 total=1.277359 buffer_bytes=87500992 merged=0 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=2196764 verified=yes
+n=200000000 threads=4 bucket_MiB=8.00 width=32 combine=1 partition=0.641729 update=0.857648 total=1.499377 buffer_bytes=100002096 merged=193834 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=2196892 verified=yes
+v2_exit=0

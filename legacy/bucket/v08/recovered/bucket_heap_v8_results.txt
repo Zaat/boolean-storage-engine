@@ -1,0 +1,48 @@
+=== 500000000 ===
+heap_bytes=2147483648 n=500000000
+direct=8.841310 popcount=485727060 hash=23d9a3d9b43be83f
+n=500000000 packed_bits=24 bucket_KiB=1024 batch=300000000 pf=32 rep=1 partition=0.544080 update=0.494582 total=1.038664 buffer_bytes=931659776 popcount=485727060 hash=23d9a3d9b43be83f peak_RSS_KiB=3008560 verified=yes
+n=500000000 packed_bits=24 bucket_KiB=1024 batch=300000000 pf=32 rep=2 partition=0.478427 update=0.429901 total=0.908382 buffer_bytes=931659776 popcount=485727060 hash=23d9a3d9b43be83f peak_RSS_KiB=3008560 verified=yes
+n=500000000 packed_bits=24 bucket_KiB=1024 batch=300000000 pf=32 rep=3 partition=0.478852 update=0.443849 total=0.922703 buffer_bytes=931659776 popcount=485727060 hash=23d9a3d9b43be83f peak_RSS_KiB=3008560 verified=yes
+n=500000000 packed_bits=24 bucket_KiB=2048 batch=300000000 pf=32 rep=1 partition=0.574798 update=0.492870 total=1.067742 buffer_bytes=929824768 popcount=485727060 hash=23d9a3d9b43be83f peak_RSS_KiB=3008560 verified=yes
+n=500000000 packed_bits=24 bucket_KiB=2048 batch=300000000 pf=32 rep=2 partition=0.542307 update=0.485834 total=1.028144 buffer_bytes=929824768 popcount=485727060 hash=23d9a3d9b43be83f peak_RSS_KiB=3008560 verified=yes
+n=500000000 packed_bits=24 bucket_KiB=2048 batch=300000000 pf=32 rep=3 partition=0.498292 update=0.450800 total=0.949137 buffer_bytes=929824768 popcount=485727060 hash=23d9a3d9b43be83f peak_RSS_KiB=3008560 verified=yes
+n=500000000 packed_bits=24 bucket_KiB=1024 batch=450000000 pf=32 rep=1 partition=0.616728 update=0.401453 total=1.018226 buffer_bytes=1395654656 popcount=485727060 hash=23d9a3d9b43be83f peak_RSS_KiB=3461704 verified=yes
+n=500000000 packed_bits=24 bucket_KiB=1024 batch=450000000 pf=32 rep=2 partition=0.537659 update=0.378169 total=0.915829 buffer_bytes=1395654656 popcount=485727060 hash=23d9a3d9b43be83f peak_RSS_KiB=3461704 verified=yes
+n=500000000 packed_bits=24 bucket_KiB=1024 batch=450000000 pf=32 rep=3 partition=0.478021 update=0.377111 total=0.855170 buffer_bytes=1395654656 popcount=485727060 hash=23d9a3d9b43be83f peak_RSS_KiB=3461704 verified=yes
+n=500000000 packed_bits=22 bucket_KiB=512 batch=300000000 pf=32 rep=1 partition=0.808035 update=0.468493 total=1.276530 buffer_bytes=856686592 popcount=485727060 hash=23d9a3d9b43be83f peak_RSS_KiB=3461704 verified=yes
+n=500000000 packed_bits=22 bucket_KiB=512 batch=300000000 pf=32 rep=2 partition=0.754295 update=0.438883 total=1.193180 buffer_bytes=856686592 popcount=485727060 hash=23d9a3d9b43be83f peak_RSS_KiB=3461704 verified=yes
+n=500000000 packed_bits=22 bucket_KiB=512 batch=300000000 pf=32 rep=3 partition=0.747657 update=0.455844 total=1.203503 buffer_bytes=856686592 popcount=485727060 hash=23d9a3d9b43be83f peak_RSS_KiB=3461704 verified=yes
+overflow
+bash: line 1:  1841 Aborted                 /mnt/data/bucket_heap_v8 "$n"
+exit=134
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+=== 600000000 ===
+heap_bytes=2147483648 n=600000000
+direct=10.351043 popcount=579527880 hash=b1ab99013aea24db
+n=600000000 packed_bits=24 bucket_KiB=1024 batch=300000000 pf=32 rep=1 partition=0.613863 update=0.472451 total=1.086335 buffer_bytes=931659776 popcount=579527880 hash=b1ab99013aea24db peak_RSS_KiB=3008552 verified=yes
+n=600000000 packed_bits=24 bucket_KiB=1024 batch=300000000 pf=32 rep=2 partition=0.542551 update=0.445720 total=0.988273 buffer_bytes=931659776 popcount=579527880 hash=b1ab99013aea24db peak_RSS_KiB=3008552 verified=yes
+n=600000000 packed_bits=24 bucket_KiB=1024 batch=300000000 pf=32 rep=3 partition=0.572625 update=0.461586 total=1.034212 buffer_bytes=931659776 popcount=579527880 hash=b1ab99013aea24db peak_RSS_KiB=3008552 verified=yes
+n=600000000 packed_bits=24 bucket_KiB=2048 batch=300000000 pf=32 rep=1 partition=0.636350 update=0.461329 total=1.097681 buffer_bytes=929824768 popcount=579527880 hash=b1ab99013aea24db peak_RSS_KiB=3008552 verified=yes
+n=600000000 packed_bits=24 bucket_KiB=2048 batch=300000000 pf=32 rep=2 partition=0.593361 update=0.498257 total=1.091619 buffer_bytes=929824768 popcount=579527880 hash=b1ab99013aea24db peak_RSS_KiB=3008552 verified=yes
+n=600000000 packed_bits=24 bucket_KiB=2048 batch=300000000 pf=32 rep=3 partition=0.568464 update=0.468293 total=1.036759 buffer_bytes=929824768 popcount=579527880 hash=b1ab99013aea24db peak_RSS_KiB=3008552 verified=yes
+n=600000000 packed_bits=24 bucket_KiB=1024 batch=450000000 pf=32 rep=1 partition=0.632014 update=0.450602 total=1.082617 buffer_bytes=1395654656 popcount=579527880 hash=b1ab99013aea24db peak_RSS_KiB=3461696 verified=yes
+n=600000000 packed_bits=24 bucket_KiB=1024 batch=450000000 pf=32 rep=2 partition=0.608302 update=0.468607 total=1.076929 buffer_bytes=1395654656 popcount=579527880 hash=b1ab99013aea24db peak_RSS_KiB=3461696 verified=yes
+n=600000000 packed_bits=24 bucket_KiB=1024 batch=450000000 pf=32 rep=3 partition=0.591115 update=0.467562 total=1.058680 buffer_bytes=1395654656 popcount=579527880 hash=b1ab99013aea24db peak_RSS_KiB=3461696 verified=yes
+n=600000000 packed_bits=22 bucket_KiB=512 batch=300000000 pf=32 rep=1 partition=0.926152 update=0.490250 total=1.416405 buffer_bytes=856686592 popcount=579527880 hash=b1ab99013aea24db peak_RSS_KiB=3461696 verified=yes
+n=600000000 packed_bits=22 bucket_KiB=512 batch=300000000 pf=32 rep=2 partition=1.003690 update=0.493922 total=1.497614 buffer_bytes=856686592 popcount=579527880 hash=b1ab99013aea24db peak_RSS_KiB=3461696 verified=yes
+n=600000000 packed_bits=22 bucket_KiB=512 batch=300000000 pf=32 rep=3 partition=1.094023 update=0.580767 total=1.674791 buffer_bytes=856686592 popcount=579527880 hash=b1ab99013aea24db peak_RSS_KiB=3461696 verified=yes
+overflow
+bash: line 1:  1881 Aborted                 /mnt/data/bucket_heap_v8 "$n"
+exit=134
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
