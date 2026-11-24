@@ -1,0 +1,27 @@
+init workers=1 bytes=1073741824 bits=8589934592 alloc=820510720 index=1048576 seconds=1.966545
+init workers=4 bytes=1073741824 bits=8589934592 alloc=820510720 index=1048576 seconds=0.712577
+init workers=1 bytes=1073741824 bits=8589934592 alloc=820510720 index=1048576 seconds=1.305580
+init workers=4 bytes=1073741824 bits=8589934592 alloc=820510720 index=1048576 seconds=0.721150
+init workers=4 bytes=1073741824 bits=8589934592 alloc=820510720 index=1048576 seconds=1.009943
+trial=0 hotspot=0
+cold workers=64 reads=12000 seconds=0.925877 reads_per_s=12960.68 submitted_read_bytes=199095280 errors=0
+queued depth=32 merge=0 reads=12000 requests=12000 seconds=0.559572 reads_per_s=21444.97 submitted_read_bytes=199095280 errors=0
+queued depth=64 merge=1 reads=12000 requests=9168 seconds=0.299649 reads_per_s=40046.91 submitted_read_bytes=175092720 errors=0
+queued depth=128 merge=1 reads=12000 requests=9168 seconds=0.495954 reads_per_s=24195.81 submitted_read_bytes=175092720 errors=0
+trial=1 hotspot=0
+cold workers=64 reads=12000 seconds=0.310023 reads_per_s=38706.81 submitted_read_bytes=199095280 errors=0
+queued depth=32 merge=0 reads=12000 requests=12000 seconds=0.385488 reads_per_s=31129.39 submitted_read_bytes=199095280 errors=0
+queued depth=64 merge=1 reads=12000 requests=9168 seconds=0.243873 reads_per_s=49205.86 submitted_read_bytes=175092720 errors=0
+queued depth=128 merge=1 reads=12000 requests=9168 seconds=0.268292 reads_per_s=44727.36 submitted_read_bytes=175092720 errors=0
+trial=0 hotspot=1
+cold workers=64 reads=12000 seconds=0.253343 reads_per_s=47366.61 submitted_read_bytes=197095424 errors=0
+queued depth=32 merge=0 reads=12000 requests=12000 seconds=0.428513 reads_per_s=28003.85 submitted_read_bytes=197095424 errors=0
+queued depth=64 merge=1 reads=12000 requests=2284 seconds=0.087967 reads_per_s=136415.16 submitted_read_bytes=39583744 errors=0
+queued depth=128 merge=1 reads=12000 requests=2284 seconds=0.079972 reads_per_s=150052.61 submitted_read_bytes=39583744 errors=0
+trial=1 hotspot=1
+cold workers=64 reads=12000 seconds=0.279897 reads_per_s=42872.87 submitted_read_bytes=197095424 errors=0
+queued depth=32 merge=0 reads=12000 requests=12000 seconds=0.788184 reads_per_s=15224.87 submitted_read_bytes=197095424 errors=0
+queued depth=64 merge=1 reads=12000 requests=2284 seconds=0.095355 reads_per_s=125845.19 submitted_read_bytes=39583744 errors=0
+queued depth=128 merge=1 reads=12000 requests=2284 seconds=0.095943 reads_per_s=125074.58 submitted_read_bytes=39583744 errors=0
+write flips=4000 seconds=1.391672 flips_per_s=2874.24 direct=2952 fallback=1048 submitted_write_bytes=14067659
+verify bits=8589934592 seconds=2.313457 errors=0 flips_consumed=4000 peak_RSS_KiB=5900 submitted_read_bytes=865210373
