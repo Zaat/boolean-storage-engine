@@ -1,0 +1,4 @@
+requested_bits=373000000000 stored_bits=373000503296 logical_ram=4831838208 workers=4 batch=64 disk_limit=31893872640
+phase=0 seconds=17.505528 ops=17.503416 encoded=35529637793 write=31868145664 read=0 logical_Gbps=21.308 backing_write_Gbps=14.564 modes=0/0/0/711442 errors=0
+bash: line 8:  7377 Killed                  env V9_ENTROPY=1 V9_AIO=1 V9_Q=2 V11_POINT=1 V11_FAST=1 V12_WRITERS=4 V12_MAX_READERS=64 V12_FULL_POST=1 V13_CACHE=3 V14_BATCH=1 /tmp/v14full 373000000000 4608 4 64 /mnt/data/v14fullscratch
+exit=137
