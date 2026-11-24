@@ -1,0 +1,3 @@
+method=v40 baseline=554397696 sampled_peak=2234195968 delta=1679798272 end=1986084864 samples=306
+method=v41 baseline=555008000 sampled_peak=764112896 delta=209104896 end=555360256 samples=666
+method=v41buf baseline=555298816 sampled_peak=790532096 delta=235233280 end=554590208 samples=698
