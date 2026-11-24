@@ -9,3 +9,5 @@
 - V25 samples memory limits to size windows. Continuous resource adjustment, crash recovery and automatic hot/cold migration are not complete.
 
 See the historical release notes for implementation-specific limits; experimental formats are not promised compatible.
+
+- V28 samples compressed size and resource headroom for automatic initial tier sizing, with conservative reserves and phase-boundary queue selection. It is not continuous migration or a hard guarantee.

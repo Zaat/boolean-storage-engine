@@ -2,6 +2,10 @@
 
 Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
 
+## [V28](releases/v28/README.md)
+
+Resource-aware automatic sizing and phase-boundary queue selection; 370.33B verified through physical inversion and complete readback. No new capacity record.
+
 ## [V27](releases/v27/README.md)
 
 Packed RAM arena, best-fit extent reuse and in-place compaction; 38.65B verified with two full physical inversions. No new capacity record.
