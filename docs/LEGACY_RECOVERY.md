@@ -38,3 +38,7 @@ The earlier chat contains multiple numbering families. Do not conflate them with
 2. Place under `legacy/bucket/v01/` etc. and `legacy/hybrid/v01/` etc.; do not overwrite `releases/v05` onward.
 3. Preserve original bytes; add a README, SHA256SUMS, build instructions and benchmark interpretation per version.
 4. Add separate annotated tags such as `legacy-bucket-v08`, without backdating Git commit history. Verify the build and record missing files, rather than guessing.
+
+## V30-era text recovery
+
+The complete located bucket family (V01–V09) is now archived under [`legacy/bucket/`](../legacy/bucket/). All 28 recovered source/log files match the reported original UTF-8 byte lengths after restoring a final LF where needed. Original raw bytes and source checksums remain unavailable, so this is a **text-recovered archive**, not a verified byte-exact restoration. No fresh compilation or benchmark is claimed. The separate original hybrid family remains pending. Keep historical capacity claims separate from native physical storage records.

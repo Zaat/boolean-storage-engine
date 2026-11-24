@@ -1,0 +1,17 @@
+heap_bytes=2147483648 n=1000000000
+direct=17.491667 popcount=943988278 hash=005a14b5ccca29f5
+n=1000000000 packed_bits=24 bucket_KiB=1024 batch=300000000 pf=32 rep=1 partition=0.986972 update=0.783418 total=1.770393 buffer_bytes=931659776 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=3008552 verified=yes
+n=1000000000 packed_bits=24 bucket_KiB=1024 batch=300000000 pf=32 rep=2 partition=0.926178 update=0.787583 total=1.713763 buffer_bytes=931659776 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=3008552 verified=yes
+n=1000000000 packed_bits=24 bucket_KiB=2048 batch=300000000 pf=32 rep=1 partition=0.992336 update=0.846149 total=1.838488 buffer_bytes=929824768 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=3008552 verified=yes
+n=1000000000 packed_bits=24 bucket_KiB=2048 batch=300000000 pf=32 rep=2 partition=0.917172 update=0.839258 total=1.756433 buffer_bytes=929824768 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=3008552 verified=yes
+n=1000000000 pipeline=1+3 bucket_KiB=1024 batch=100000000 rep=1 total=3.878320 buffer_bytes=640679936 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=3008552 verified=yes
+n=1000000000 pipeline=1+3 bucket_KiB=1024 batch=100000000 rep=2 total=3.740601 buffer_bytes=640679936 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=3008552 verified=yes
+n=1000000000 pipeline=2+2 bucket_KiB=1024 batch=100000000 rep=1 total=3.107333 buffer_bytes=643825664 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=3008552 verified=yes
+n=1000000000 pipeline=2+2 bucket_KiB=1024 batch=100000000 rep=2 total=2.909979 buffer_bytes=643825664 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=3008552 verified=yes
+n=1000000000 pipeline=3+1 bucket_KiB=1024 batch=100000000 rep=1 total=5.393788 buffer_bytes=647233536 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=3008552 verified=yes
+n=1000000000 pipeline=3+1 bucket_KiB=1024 batch=100000000 rep=2 total=5.457547 buffer_bytes=647233536 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=3008552 verified=yes
+n=1000000000 pipeline=2+2 bucket_KiB=2048 batch=100000000 rep=1 total=2.967650 buffer_bytes=640679936 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=3008552 verified=yes
+n=1000000000 pipeline=2+2 bucket_KiB=2048 batch=100000000 rep=2 total=2.929690 buffer_bytes=640679936 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=3008552 verified=yes
+n=1000000000 pipeline=2+2 bucket_KiB=1024 batch=150000000 rep=1 total=2.637608 buffer_bytes=962592768 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=3038628 verified=yes
+n=1000000000 pipeline=2+2 bucket_KiB=1024 batch=150000000 rep=2 total=2.539090 buffer_bytes=962592768 popcount=943988278 hash=005a14b5ccca29f5 peak_RSS_KiB=3038628 verified=yes
+exit=0

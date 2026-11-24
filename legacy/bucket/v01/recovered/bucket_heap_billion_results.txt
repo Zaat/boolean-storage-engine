@@ -1,0 +1,3 @@
+N=1000000000 direct 16.309921 s
+reference popcount=943988278 hash=005a14b5ccca29f5
+threads=1 partition=3.141636 update=8.091990 total=11.233627 popcount=943988278 hash=005a14b5ccca29f5 verified=yes

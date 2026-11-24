@@ -1,0 +1,19 @@
+heap_bytes=2147483648 n=200000000 hugepage_hint=0
+direct=3.431029 popcount=197689566 hash=6c5b85499fa79ede
+n=200000000 bucket_KiB=1024 batch=64000000 mode=scalar rep=1 partition=0.211341 update=0.389340 total=0.600683 buffer_bytes=345571328 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=2436476 verified=yes
+n=200000000 bucket_KiB=1024 batch=128000000 mode=scalar rep=1 partition=0.186893 update=0.308119 total=0.495014 buffer_bytes=686882816 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=2769824 verified=yes
+n=200000000 bucket_KiB=1024 batch=200000000 mode=scalar rep=1 partition=0.190960 update=0.206151 total=0.397111 buffer_bytes=1070923776 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=3144864 verified=yes
+n=200000000 bucket_KiB=2048 batch=64000000 mode=scalar rep=1 partition=0.171876 update=0.387536 total=0.559414 buffer_bytes=343441408 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=3144864 verified=yes
+n=200000000 bucket_KiB=2048 batch=128000000 mode=scalar rep=1 partition=0.213476 update=0.339554 total=0.553031 buffer_bytes=684769280 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=3144864 verified=yes
+n=200000000 bucket_KiB=2048 batch=200000000 mode=scalar rep=1 partition=0.202982 update=0.219236 total=0.422218 buffer_bytes=1068793856 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=3144864 verified=yes
+n=200000000 bucket_KiB=4096 batch=64000000 mode=scalar rep=1 partition=0.109524 update=0.367256 total=0.476783 buffer_bytes=342384640 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=3144864 verified=yes
+n=200000000 bucket_KiB=4096 batch=128000000 mode=scalar rep=1 partition=0.113348 update=0.323217 total=0.436568 buffer_bytes=683720704 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=3144864 verified=yes
+n=200000000 bucket_KiB=4096 batch=200000000 mode=scalar rep=1 partition=0.109046 update=0.256371 total=0.365417 buffer_bytes=1067728896 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=3144864 verified=yes
+n=200000000 bucket_KiB=8192 batch=64000000 mode=scalar rep=1 partition=0.113294 update=0.390713 total=0.504009 buffer_bytes=341860352 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=3144864 verified=yes
+n=200000000 bucket_KiB=8192 batch=128000000 mode=scalar rep=1 partition=0.175572 update=0.438206 total=0.613780 buffer_bytes=683192320 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=3144864 verified=yes
+n=200000000 bucket_KiB=8192 batch=200000000 mode=scalar rep=1 partition=0.151315 update=0.386714 total=0.538030 buffer_bytes=1067196416 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=3144864 verified=yes
+n=200000000 bucket_KiB=4096 batch=200000000 mode=scalar rep=2 partition=0.156937 update=0.253689 total=0.410627 buffer_bytes=1067728896 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=3144864 verified=yes
+n=200000000 bucket_KiB=8192 batch=200000000 mode=scalar rep=2 partition=0.154749 update=0.318051 total=0.472800 buffer_bytes=1067196416 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=3144864 verified=yes
+n=200000000 bucket_KiB=4096 batch=200000000 mode=scalar rep=3 partition=0.138315 update=0.285806 total=0.424121 buffer_bytes=1067728896 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=3144864 verified=yes
+n=200000000 bucket_KiB=8192 batch=200000000 mode=scalar rep=3 partition=0.107677 update=0.315750 total=0.423427 buffer_bytes=1067196416 popcount=197689566 hash=6c5b85499fa79ede peak_RSS_KiB=3144864 verified=yes
+exit=0
