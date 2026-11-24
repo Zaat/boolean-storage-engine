@@ -1,0 +1,5 @@
+noise=0.00000 blocks=16 period_detected=16 adaptive_pct=1.635742 deflate_pct=2.366638 errors=0
+noise=0.00010 blocks=16 period_detected=16 adaptive_pct=1.797485 deflate_pct=2.644348 errors=0
+noise=0.00100 blocks=16 period_detected=16 adaptive_pct=3.114319 deflate_pct=4.983521 errors=0
+noise=0.01000 blocks=16 period_detected=16 adaptive_pct=11.880493 deflate_pct=24.983215 errors=0
+noise=0.05000 blocks=16 period_detected=0 adaptive_pct=100.048828 deflate_pct=73.048401 errors=0

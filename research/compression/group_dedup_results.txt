@@ -1,0 +1,15 @@
+logical_bytes=16777216 block_bytes=32768 baseline_reference_ratio=0.76275
+group_bytes=1 groups=16777216 distinct=256 duplicate_pct=99.998474 global_ref_bits=8 global_bytes=16777480 global_pct=100.001574 local_bytes=16914432 local_pct=100.817871 errors=0
+group_bytes=2 groups=8388608 distinct=65536 duplicate_pct=99.218750 global_ref_bits=16 global_bytes=16908296 global_pct=100.781298 local_bytes=26146214 local_pct=155.843580 errors=0
+group_bytes=4 groups=4194304 distinct=3145562 duplicate_pct=25.003958 global_ref_bits=22 global_bytes=24116592 global_pct=143.746090 local_bytes=19413220 local_pct=115.711808 errors=0
+group_bytes=8 groups=2097152 distinct=1573408 duplicate_pct=24.974060 global_ref_bits=21 global_bytes=18092296 global_pct=107.838488 local_bytes=15747312 local_pct=93.861294 errors=0
+group_bytes=16 groups=1048576 distinct=983037 duplicate_pct=6.250286 global_ref_bits=20 global_bytes=18350040 global_pct=109.374762 local_bytes=17209232 local_pct=102.575016 errors=0
+group_bytes=32 groups=524288 distinct=522216 duplicate_pct=0.395203 global_ref_bits=19 global_bytes=17956104 global_pct=107.026720 local_bytes=17431200 local_pct=103.898048 errors=0
+group_bytes=64 groups=262144 distinct=262144 duplicate_pct=0.000000 global_ref_bits=18 global_bytes=17367048 global_pct=103.515673 local_bytes=17078272 local_pct=101.794434 errors=0
+group_bytes=256 groups=65536 distinct=65536 duplicate_pct=0.000000 global_ref_bits=16 global_bytes=16908296 global_pct=100.781298 local_bytes=16840704 local_pct=100.378418 errors=0
+group_bytes=1024 groups=16384 distinct=16384 duplicate_pct=0.000000 global_ref_bits=14 global_bytes=16805896 global_pct=100.170946 local_bytes=16793600 local_pct=100.097656 errors=0
+group_bytes=4096 groups=4096 distinct=4096 duplicate_pct=0.000000 global_ref_bits=12 global_bytes=16783368 global_pct=100.036669 local_bytes=16784896 local_pct=100.045776 errors=0
+group_bytes=32768 groups=512 distinct=512 duplicate_pct=0.000000 global_ref_bits=9 global_bytes=16777800 global_pct=100.003481 local_bytes=16783360 local_pct=100.036621 errors=0
+repeated_block_control group_bytes=64 groups=262144 distinct=512 global_bytes=327688 global_pct=1.953173 errors=0
+repeated_block_control group_bytes=4096 groups=4096 distinct=8 global_bytes=34312 global_pct=0.204515 errors=0
+repeated_block_control group_bytes=32768 groups=512 distinct=1 global_bytes=32776 global_pct=0.195360 errors=0

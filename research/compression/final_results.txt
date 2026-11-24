@@ -1,0 +1,7 @@
+workload=unchanged pages=4096 logical_bytes=134217728 baseline=102375696 compact=102300312 compact_sparse=102300312 zstd_raw=111587880 zstd_encoded=102421080 best=102300312 errors=0
+workload=random64 pages=512 logical_bytes=16777216 baseline=16789504 compact=16789504 compact_sparse=16789504 zstd_raw=16789504 zstd_encoded=16797696 best=16789504 errors=0
+workload=sparse_0.1pct pages=512 logical_bytes=16777216 baseline=1567728 compact=1567728 compact_sparse=255752 zstd_raw=286728 zstd_encoded=377184 best=255752 errors=0
+workload=runs pages=512 logical_bytes=16777216 baseline=536576 compact=536576 compact_sparse=536576 zstd_raw=57344 zstd_encoded=53248 best=53248 errors=0
+workload=repeat64 pages=512 logical_bytes=16777216 baseline=16789504 compact=16789504 compact_sparse=16789504 zstd_raw=278528 zstd_encoded=282624 best=278528 errors=0
+workload=uniform pages=512 logical_bytes=16777216 baseline=12288 compact=12288 compact_sparse=8192 zstd_raw=16384 zstd_encoded=18432 best=8192 errors=0
+sparse inverted-background round trips=128 errors=0

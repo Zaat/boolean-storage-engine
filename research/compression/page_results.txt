@@ -1,0 +1,1 @@
+logical_bytes=134217728 encoded_bytes=102342928 complete_4KiB_pages=24986 trailing_bytes=272 lz4_bytes_raw_fallback=102342928 zstd1_bytes_raw_fallback=102342928 lz4_smaller_pages=0 zstd_smaller_pages=0 errors=0
