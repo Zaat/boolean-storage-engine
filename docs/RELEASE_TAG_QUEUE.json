@@ -28,6 +28,13 @@
       "approved_for_tag": true,
       "runtime_verified": true,
       "verification": "PR #7; Linux full physical inversion and before/after readback of 373,100,118,016 bits, zero errors, no new OOM events; four byte-identical matched initializer trials, 194 replan/boundary checks, full regression suite passed. GitHub Actions run 45374718742 compiled successfully but runtime skipped because runner lacked required ISA. 48 archived SHA-256 entries."
+    },
+    {
+      "version": "v31",
+      "commit": "07d96718c0046d9a2c26530443e6f12da470e261",
+      "approved_for_tag": true,
+      "runtime_verified": true,
+      "verification": "PR #9; 32 KiB build physically stored and inverted 373,561,491,456 bits with two complete scans and zero errors, no new OOM events. 640 codec round trips across geometries, entropy checks, format rejection, initializer equivalence, arena/budget/sparse regressions and three final smoke runs passed. CI run 45376448759 compiled successfully, runtime skipped for unavailable ISA. 63 archived SHA-256 entries."
     }
   ]
 }
