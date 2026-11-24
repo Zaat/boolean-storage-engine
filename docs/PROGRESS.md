@@ -1,4 +1,4 @@
-# Release progress scorecard — V48
+# Release progress scorecard — V49
 
 Updated 2026-11-24. This ledger is mandatory for every subsequent release. Keep the scorecard and roadmap in the release branch inherited by the next version; do not silently substitute a different workload or environment. See [roadmap](ROADMAP.md) and [frozen benchmark suite](BENCHMARK_SUITE.md).
 
@@ -7,7 +7,7 @@ Updated 2026-11-24. This ledger is mandatory for every subsequent release. Keep 
 - Official record: **375,004,332,032** simultaneously stored and fully verified Booleans (V34, original constrained Linux sandbox).
 - Intermediate milestone: 376,000,000,000; 99.735194689% complete; remaining 995,667,968.
 - Primary graduation goal: 400,000,000,000; 93.751083008% complete; remaining 24,995,667,968.
-- Current release V48; 51 version increments until V99. After V99, transition to 1.0 only if the original 400B goal is fully verified; otherwise continue experimental development. Record environment independently; alternative workloads cannot automatically qualify.
+- Current release V49; 50 version increments until V99. After V99, transition to 1.0 only if the original 400B goal is fully verified; otherwise continue experimental development. Record environment independently; alternative workloads cannot automatically qualify.
 - Official record delta since V34: 0. This is stagnation in the primary capacity metric, despite genuine improvements in other metrics.
 
 ## Release-by-release ledger
@@ -31,6 +31,7 @@ The official cumulative B1 record and percentages in each row refer to fully ver
 | V46 | 375004332032 | 99.7352 | 93.7511 | Frozen benchmark expansion; 11 trials pass at 268435456 bits each | Secondary research |
 | V47 | 375004332032 | 99.7352 | 93.7511 | Adaptive microblocks; B2b 55.55% less allocated backing vs matched baseline at 64 KiB; B1 small blocks regress; two secondary scale trials at 4831838208 | Secondary progress, no B1 record |
 | V48 | 375004332032 | 99.7352 | 93.7511 | Native recovery blocked; exact 376B preflight NO_GO; B2b optional run6 reduces matched 4.83B wall time 51.1%, backing 7.96%, all verification passed | Secondary progress, no B1 record |
+| V49 | 375004332032 | 99.7352 | 93.7511 | Primary planner NO_GO; 4 workers 2.58x faster at 4.83B; fully verified B2b 50000297984 bits in 30.31 s | Secondary capacity record, no B1 record |
 
 Historical primary record data are carried forward, not claimed to be rerun at each release. Earlier speed claims refer to their documented matched probes, not universal engine speed. Full history: releases/v34 through releases/v47, separate branch history and archived source. V45 full archive transfer was blocked; README and local archive exist. V47 source is verified in GitHub.
 
@@ -42,7 +43,7 @@ Fully verified maximum observed test scale in the frozen suite, not extrapolated
 |---|---:|---:|---|
 | B0 independent random | 268435456 | 0.0671 | Screening |
 | B2a weak correlation | 268435456 | 0.0671 | Screening |
-| B2b moderate correlation | 4831838208 | 1.2080 | V48, seed 0, optional 4 KiB run6, same scale faster |
+| B2b moderate correlation | 50000297984 | 12.5001 | V49, seed 0, four workers, full physical protocol |
 | B2c strong correlation | 268435456 | 0.0671 | Screening |
 | B3 mixed density | 4831838208 | 1.2080 | V47, seed 0, 4 KiB adaptive |
 | B4 actual independent datasets | Not tested | N/A | Pending provenance and corpus access |
@@ -70,3 +71,7 @@ No benchmark or implementation changes in this scorecard update.
 ## V48 decision outcome
 
 Primary capacity unchanged; exact source recovery incomplete. Fresh exact planner: 376B short by 49,349,632 bytes with 16 MiB per-tier reserve, 150,008,832 with 64 MiB each. Do not run a predictably failed capacity test. B2b optional run6 passes predeclared promotion target, 22.22 -> 10.87 s matched full wall time and 285,847,552 -> 263,081,984 allocated bytes at 4.83B; 400B projection 21.78 GB and ~15 min, not a verified record. Next P0 exact V34 archive recovery/build and resource audit; ask separately before alternate compute; P1 bounded throughput work or useful intermediate secondary scale when actual run budget permits. B4 remains pending. See [V48 evidence](../releases/v48/README.md). No personal device access.
+
+## V49 decision outcome
+
+Primary capacity unchanged; exact planner NO_GO for 376B, deficit 2,487,296 B at zero additional reserves, 36,033,536 B at 16 MiB per tier, 136,692,736 B at 64 MiB per tier. V34 native source transfer still blocked. B2b 50,000,297,984 fully verified bits, delta +45,168,459,776, 12.5001% of secondary 400B; 30.31 s whole wall, 2,721,632,256 B allocated, 28,500 KiB RSS, 3,416,821,760 B sampled peak cgroup including file cache, zero errors and no new OOM, cleanup true. Four-worker matched 4.83B trials 61.2% lower elapsed, no allocation growth. Model 400B ~21.77 GB and 242.5 s, not verified; cache-resident scaling may be optimistic. Next P0 recover exact V34 archive, hash validation/build; P1 prove bounded-cache streaming before larger secondary run. B4 pending. Full V49 archive created locally; Library reference visibility prevented complete GitHub source transfer. GitHub release notes and roadmap only; do not claim full source published. See [V49 summary](../releases/v49/README.md).
