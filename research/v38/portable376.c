@@ -63,6 +63,3 @@ int main(int argc,char**argv){req(argc==3,"blocks path");size_t n=strtoull(argv[
  req(fcntl(f,F_NOCACHE,1)==0,"F_NOCACHE reopen");
 #endif
  }k=0;uint64_t errors=0;t=now();for(size_t i=0;i<n;i++){if(!(i%256))guard(".");io(f,b,e[i].n,e[i].off,0);decode(b,p,lit);for(size_t j=0;j<W;j++){uint64_t w=i*W+j,x=orig(w);if(inv)x=~x;while(k<m&&flips[k]/64==w)x^=UINT64_C(1)<<(flips[k++]%64);errors+=p[j]!=x;}}printf("verify inv=%d bits=%"PRIu64" errors=%"PRIu64" flips=%zu sec=%.3f\n",inv,bits,errors,k,now()-t);fflush(stdout);req(!errors&&k==m,"full verification");}struct stat stt;req(!fstat(f,&stt),"final stat");printf("PASS bits=%"PRIu64" disk_alloc=%"PRIu64" file_size=%"PRIu64" free=%"PRIu64"\n",bits,(uint64_t)stt.st_blocks*512,(uint64_t)stt.st_size,avail("."));req(!close(f),"final close");free(e);free(p);free(lit);free(flips);free(b);free(sign);return 0;}
-
-
-[executed on device: Newt.local (15891c21-2c9f-4aea-afa4-a8be4b022cc1)]
