@@ -1,0 +1,50 @@
+[
+  {
+    "file": "trial-0-0-1.txt",
+    "mode": 1,
+    "wall": 1.26,
+    "bytes": 15945728
+  },
+  {
+    "file": "trial-0-0-2.txt",
+    "mode": 2,
+    "wall": 0.7,
+    "bytes": 14680064
+  },
+  {
+    "file": "trial-0-1-1.txt",
+    "mode": 1,
+    "wall": 1.29,
+    "bytes": 15945728
+  },
+  {
+    "file": "trial-0-1-2.txt",
+    "mode": 2,
+    "wall": 0.68,
+    "bytes": 14680064
+  },
+  {
+    "file": "trial-0xD1B54A32D192ED03-0-1.txt",
+    "mode": 1,
+    "wall": 1.28,
+    "bytes": 15941632
+  },
+  {
+    "file": "trial-0xD1B54A32D192ED03-0-2.txt",
+    "mode": 2,
+    "wall": 0.72,
+    "bytes": 14675968
+  },
+  {
+    "file": "trial-0xD1B54A32D192ED03-1-1.txt",
+    "mode": 1,
+    "wall": 1.25,
+    "bytes": 15941632
+  },
+  {
+    "file": "trial-0xD1B54A32D192ED03-1-2.txt",
+    "mode": 2,
+    "wall": 0.67,
+    "bytes": 14675968
+  }
+]

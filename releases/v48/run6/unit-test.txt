@@ -1,0 +1,1 @@
+PASS: 8 patterns, exact complement encoding, double physical inversion, malformed frame rejection, bounded-pool saturation and repeated update

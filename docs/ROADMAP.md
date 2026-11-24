@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Benchmarks](BENCHMARKS.md) · [Research and decision evidence](CAPACITY_RESEARCH.md)
 
-## Active roadmap — V47 onward (2026-11-24)
+## Active roadmap — V48 onward (2026-11-24)
 
 **Read [the mandatory release progress scorecard](PROGRESS.md) first.** It records exact verified capacity, distances to 376B and 400B, partial attempts, separate benchmark profiles and required release acceptance checks. Append a row and update this roadmap at every release, even when the primary record is unchanged. Preserve the original B1 benchmark and the V99 -> 1.0 rule.
 
@@ -23,6 +23,10 @@ Current next gate: V48 compare specialized transition codecs with V47's complete
 ### Mandatory pre-release decision review (V48 onward)
 
 See [V48 decision review](V48_DECISION.md) for the current measured capacity deficit, prioritized gates, expected benefits, stop criteria and lessons. P0 exact native B1 recovery and capacity/time feasibility first; V48 transition/run-codec candidate is conditional secondary work, not a primary capacity claim. Before each new release document a causal hypothesis, quantified expected benefit, current bottleneck, cheaper alternatives, bounded resource/time budget, correctness and promotion criteria. Afterward compare expected and observed, record failures and accept/optional/reject decision, update PROGRESS.md and carry lessons forward. No automatic version bump for paperwork, no arbitrary optimization series. Reassess primary bottleneck each release while stalled. No change to 1.0 graduation or device restrictions.
+
+### V48 execution outcome and next gate
+
+[Actual V48 evidence](../releases/v48/README.md) records Stage A blocked (older V25 checkout differs from exact V34; sandbox GitHub DNS unavailable), Stage B NO_GO at every reserve setting, Stage C accepted as optional secondary mode (51.1% lower matched full wall time, 7.96% lower allocation at 4.83B, zero verification errors). B1 official record unchanged. Prioritize exact V34 recovery and portable native build; obtain exact archive via supported upload, verify source hashes. No near-limit run until integrated measured resource and runtime guards pass. For secondary B2b, estimated 400B wall time ~15 minutes, ~21.78 GB backing, not a record; target useful progressive capacity after bounded parallelism/time-budget evaluation. Keep B1 default, independent real data pending, no personal devices, no external provision without explicit approval. Do not blindly implement more codecs. V48 acceptance rationale and negative findings stay in release evidence.
 
 ## Release numbering and 1.0 graduation
 
