@@ -11,3 +11,5 @@
 See the historical release notes for implementation-specific limits; experimental formats are not promised compatible.
 
 - V28 samples compressed size and resource headroom for automatic initial tier sizing, with conservative reserves and phase-boundary queue selection. It is not continuous migration or a hard guarantee.
+
+- V29 adds bounded verification windows and optional aligned direct-AIO point-update reads or sparse clean-close index sync. Reopening validates the full extent layout. No change to physical format or crash guarantees.

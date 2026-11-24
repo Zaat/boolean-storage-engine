@@ -1,0 +1,2 @@
+ram_init_packed logical=2097152 payload=1598112 arena_virtual=3148800 index=1024 seconds=0.001269 cgroup=498511872
+arena_stress rounds=40 page_checks=5120 relocated=1749 peak_arena=3139712 final_arena=1394688 compactions=22 reused=0 errors=0

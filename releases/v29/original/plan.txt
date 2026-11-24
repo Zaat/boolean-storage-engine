@@ -1,0 +1,1 @@
+plan28 disk_free=32013402112 memory_current=523902976 memory_limit=4294967296 sample_ratio=0.763538122 planning_ratio=0.764038122 disk_reserve=67108864 ram_reserve=134217728 disk_mib=39849 ram_mib=4511 bits=372118650880

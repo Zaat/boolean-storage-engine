@@ -2,6 +2,10 @@
 
 Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
 
+## [V29](releases/v29/README.md)
+
+Bounded verifier windows, experimental direct-AIO point updates and sparse index synchronization. 372.337B verified before and after full physical inversion; all-time capacity record unchanged.
+
 ## [V28](releases/v28/README.md)
 
 Resource-aware automatic sizing and phase-boundary queue selection; 370.33B verified through physical inversion and complete readback. No new capacity record.
