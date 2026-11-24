@@ -1,0 +1,7 @@
+# Benchmark methodology
+
+Keep raw logs, exact source, build flags, seed/data distribution, environment limits, worker counts, logical capacity, allocated bytes, RSS/cgroup peak and timing. Distinguish logical throughput from filesystem-submitted bytes and actual device traffic. Label cold/direct, buffered/cache-resident, independent and batched access separately. Compare matched repeated trials when possible; historical cross-session numbers are not controlled comparisons. Record all failures and timeouts.
+
+A capacity claim requires initialization, physical modification and complete readback, with zero errors. Newer hybrid tests also check randomized reads/writes and complete post-update scans. Clean reopen verifies persistent disk data only, not volatile RAM or power-loss safety. Do not run huge allocation tests on shared or production machines.
+
+V24 record: `releases/v24/original/v24_full.txt`. V25's incomplete larger SIMD attempt remains in the logs. No historical benchmark has been rerun by this packaging operation.

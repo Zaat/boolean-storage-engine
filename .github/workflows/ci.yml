@@ -1,0 +1,16 @@
+name: Build and smoke
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile with required ISA
+        run: make build CFLAGS='-O3 -march=icelake-server -pthread -fopenmp'
+      - name: Test when runner supports required CPU features
+        run: |
+          if grep -qw avx512f /proc/cpuinfo && grep -qw avx512bw /proc/cpuinfo && grep -qw avx512vl /proc/cpuinfo && grep -qw avx512_vpopcntdq /proc/cpuinfo && grep -qw bmi2 /proc/cpuinfo; then
+            make test smoke
+          else
+            echo '::notice::Required ISA unavailable; runtime checks skipped.'
+          fi

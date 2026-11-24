@@ -1,0 +1,9 @@
+# Architecture
+
+- Logical 64-bit addresses map to independently encoded blocks. Current releases use packed physical extents and compact indexes, with raw fallback for incompressible data.
+- RAM-exclusive and disk-backed regions share an address space; RAM-exclusive data are volatile. Cached disk pages are not extra capacity.
+- Grouped point updates modify encoded data directly when possible; representation-changing updates decode, re-encode and relocate.
+- Bulk V25 operation sorts live physical extents, coalesces adjacent extents and modifies encoded values directly, then synchronizes. Exclusive access is required.
+- V25 samples memory limits to size windows. Continuous resource adjustment, crash recovery and automatic hot/cold migration are not complete.
+
+See the historical release notes for implementation-specific limits; experimental formats are not promised compatible.
