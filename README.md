@@ -15,7 +15,9 @@ The research goal is to physically store, individually address and rapidly modif
 | **All-time capacity with physical inversion** | **373,561,491,456 bits** | [V31 full run](releases/v31/original/full32.txt) |
 | Goal completion | 93.3904% | 400B target |
 | Historical bulk speed record | 20.709 logical Gbit/s | [V14](releases/v14/README.md) |
-| Current experimental release | V32 | [Results and limitations](releases/v32/README.md) |
+| Current experimental release | V33 | [Adaptive storage](releases/v33/README.md) |
+
+V33 adds an **experimental adaptive storage path** for sparse, run-heavy and repetitive blocks. On 1.074B-bit matched trials, periodic data required 1.615% of raw space after updates and full inversion; the unchanged workload saved only 0.068% relative to the old codec. The V32 fast path remains default.
 
 V32 reduces scheduling workspace and improves mean bulk inversion throughput by **9–11%** in four matched comparisons. Its partial-read writer reduces submitted read bytes by **69.84%**, but is slower on the tested local storage. Both are opt-in. A near-capacity V32 attempt stopped at its memory-headroom guard before completing inversion; V31 remains the record.
 
@@ -70,7 +72,7 @@ The arguments are logical disk MiB, logical RAM MiB and backing path. See [confi
 | [`docs/`](docs/) | Design, methodology, limits, roadmap and release procedures |
 | [`CHANGELOG.md`](CHANGELOG.md) | Chronological development history |
 
-Historical source and raw measurements remain unchanged. The [`original/`](releases/v32/original/) snapshot is the reproducibility reference; historical `formatted/` views are separate. GitHub Actions builds the engine and runs tests when the runner's CPU supports the required ISA. A compile-only run is not runtime verification.
+Historical source and raw measurements remain unchanged. The [`original/`](releases/v33/original/) snapshot is the reproducibility reference; historical `formatted/` views are separate. GitHub Actions builds the engine and runs tests when the runner's CPU supports the required ISA. A compile-only run is not runtime verification.
 
 </details>
 

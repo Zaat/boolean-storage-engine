@@ -1,0 +1,13 @@
+codec33 block=16384 checks=1344 malformed_rejections=4 errors=0
+transitions33 block=16384 rounds=8 full_page_checks=1024 point_checks=2048 errors=0
+codec33 block=16384 checks=1344 malformed_rejections=4 errors=0
+codec33 block=16384 checks=1344 malformed_rejections=4 errors=0
+codec33 block=16384 checks=1344 malformed_rejections=4 errors=0
+legacy rejection 16 KiB passed
+codec33 block=32768 checks=1344 malformed_rejections=4 errors=0
+transitions33 block=32768 rounds=8 full_page_checks=1024 point_checks=2048 errors=0
+codec33 block=32768 checks=1344 malformed_rejections=4 errors=0
+codec33 block=32768 checks=1344 malformed_rejections=4 errors=0
+codec33 block=32768 checks=1344 malformed_rejections=4 errors=0
+legacy rejection 32 KiB passed
+cross geometry rejections passed

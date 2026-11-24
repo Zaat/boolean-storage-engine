@@ -38,3 +38,7 @@ V30 adds 48 checksummed original source/log/script entries, byte-equivalent init
 ## V32 addition
 
 The `original/` snapshot retains exact benchmark source and raw logs, including the interrupted near-capacity run. Maintained `src/` is Clang-formatted using the installed clangd 17.0.0 formatter, with semantic comments and token-equivalence checks. Historical originals and tags were not changed. Full regression suite passed after formatting. Both prior bucket and hybrid family text-recovery archives are on GitHub; see [legacy recovery](LEGACY_RECOVERY.md).
+
+## V33 addition
+
+Adaptive physical store and test harness, final source dependencies, early and final raw benchmark logs, mixed-mode/format checks, sanitizer and full regression evidence. Prior compression probes are archived separately in `research/compression/`.

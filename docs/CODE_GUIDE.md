@@ -6,7 +6,8 @@
 
 | Module | Responsibility |
 |---|---|
-| [`v32_hybrid.c`](../src/v32_hybrid.c) | Latest benchmark entry point, physical tier setup, mutation and readback orchestration |
+| [`v33_codec.h`](../src/v33_codec.h), [`v33_store.h`](../src/v33_store.h), [`v33_test.c`](../src/v33_test.c) | Experimental adaptive codec, physical store and correctness/benchmark harness |
+| [`v32_hybrid.c`](../src/v32_hybrid.c) | High-speed benchmark entry point, physical tier setup, mutation and readback orchestration |
 | [`v24_native.h`](../src/v24_native.h) | Packed extents, index, cache and allocator invariants |
 | [`hybrid_v18.c`](../src/hybrid_v18.c), [`v18_point.h`](../src/v18_point.h) | Base codec and compressed point access |
 | [`v27_ram.h`](../src/v27_ram.h) | RAM arena initialization and compaction |

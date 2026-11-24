@@ -1,0 +1,2 @@
+codec33 block=32768 checks=1344 malformed_rejections=4 errors=0
+transitions33 block=32768 rounds=8 full_page_checks=1024 point_checks=2048 errors=0
