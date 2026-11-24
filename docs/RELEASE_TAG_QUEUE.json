@@ -49,6 +49,13 @@
       "approved_for_tag": true,
       "runtime_verified": true,
       "verification": "PR #12; 28 matched physical storage trials, 84 full scans, 28,672 point flips and 28 physical inversions, zero errors. Both geometries passed mixed-mode transitions and cross-format rejection. ASan/UBSan and full local regression suite passed. CI 45387120753 compiled successfully, runtime skipped for unavailable ISA. 18 archived SHA-256 entries. V31 capacity record unchanged; separate adaptive experimental path."
+    },
+    {
+      "version": "v34",
+      "commit": "6f9d0bd75c7724846c480ecdb061983531be804f",
+      "approved_for_tag": true,
+      "runtime_verified": true,
+      "verification": "PR #13; 375,004,332,032 physically stored bits, 48,000 sampled reads, 4,000 point flips, full physical inversion and two complete zero-error scans; no new OOM, positive observed disk availability. Full local build/test/smoke; 960 new codec inversion roundtrips, three raw-width tests, two cross-format rejections. GitHub CI 45390892206 passed compile and runtime smoke, including 128/512 KiB physical inversion/readback. 70 archived SHA-256 entries."
     }
   ]
 }
