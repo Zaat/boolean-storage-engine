@@ -1,0 +1,3 @@
+fixed_memory_estimate=552996096 memory_limit=4294967296 available_disk=32029151232 reserved_disk=167772160
+logical_RAM_MiB_min=7835 logical_RAM_MiB_max=4515 feasible_estimate=False estimated_max_bits=372150504845
+Estimate only; run with no other large benchmark active. Compression and kernel overhead can vary.
