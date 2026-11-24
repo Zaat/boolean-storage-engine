@@ -14,6 +14,13 @@
       "approved_for_tag": true,
       "runtime_verified": true,
       "verification": "PR #4; full Linux 370,331,877,376-bit runtime checks before and after physical inversion, zero errors; 498 budget/boundary/queue tests, 320 codec checks and 5,120 arena checks. CI compiled successfully but runtime skipped due to unavailable ISA. Archived checksums in releases/v28/SHA256SUMS."
+    },
+    {
+      "version": "v29",
+      "commit": "d8b47d0441696c873981fdefdcbf02b6c2ec7470",
+      "approved_for_tag": true,
+      "runtime_verified": true,
+      "verification": "PR #5; Linux 372,336,754,688-bit full physical inversion and two complete readbacks, zero errors; four matched tests per AIO, verifier and sparse sync; repeated transactions, 320 codec, 5,120 arena, 498 budget checks. GitHub Actions run 45372923050 passed actual runtime smoke and regression tests. 45 archived checksums."
     }
   ]
 }
