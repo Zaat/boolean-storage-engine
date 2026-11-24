@@ -1,0 +1,8 @@
+{"phase": 0, "distribution": "zero", "allocated": 12288, "live": 4096, "free": 0, "reused": 0, "compacted": 0, "sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8", "errors": 0}
+{"phase": 1, "distribution": "random", "allocated": 4210688, "live": 4198400, "free": 4096, "reused": 0, "compacted": 0, "sha256": "e15e888d31d6a1cd1806d8c23ddd421816a7d40b7688c37c8d31c8c829b99675", "errors": 0}
+{"phase": 2, "distribution": "zero", "allocated": 12288, "live": 4096, "free": 0, "reused": 0, "compacted": 4198400, "sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8", "errors": 0}
+{"phase": 3, "distribution": "random", "allocated": 4210688, "live": 4198400, "free": 4096, "reused": 0, "compacted": 0, "sha256": "7d9a04cfd45d6329cde431b6323bce6b292a6e49b7cbc97ecde05c8fdcc53fcd", "errors": 0}
+{"phase": 4, "distribution": "zero", "allocated": 12288, "live": 4096, "free": 0, "reused": 0, "compacted": 4198400, "sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8", "errors": 0}
+{"phase": 5, "distribution": "random", "allocated": 4210688, "live": 4198400, "free": 4096, "reused": 0, "compacted": 0, "sha256": "de1e96f92d56854b347bf54f932b6ec16c01f363bcdc244783f688a024f86e51", "errors": 0}
+{"phase": 6, "distribution": "zero", "allocated": 12288, "live": 4096, "free": 0, "reused": 0, "compacted": 4198400, "sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8", "errors": 0}
+{"phase": 7, "distribution": "random", "allocated": 4210688, "live": 4198400, "free": 4096, "reused": 0, "compacted": 0, "sha256": "6c2987454566ecdde0918e3ef26a370231cb42d4a6f401252d19fda733e2b2a2", "errors": 0}

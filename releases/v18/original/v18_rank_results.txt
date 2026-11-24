@@ -1,0 +1,6 @@
+scalar=1 mode=3 encoded=50533 reads=2000000 seconds=0.252245 reads_per_s=7928813 errors=0 checksum=1021780
+scalar=0 mode=3 encoded=50533 reads=2000000 seconds=0.100433 reads_per_s=19913818 errors=0 checksum=1021780
+scalar=1 mode=3 encoded=50533 reads=2000000 seconds=0.240543 reads_per_s=8314535 errors=0 checksum=1021780
+scalar=0 mode=3 encoded=50533 reads=2000000 seconds=0.094536 reads_per_s=21155948 errors=0 checksum=1021780
+scalar=1 mode=3 encoded=50533 reads=2000000 seconds=0.258054 reads_per_s=7750326 errors=0 checksum=1021780
+scalar=0 mode=3 encoded=50533 reads=2000000 seconds=0.097784 reads_per_s=20453176 errors=0 checksum=1021780
