@@ -18,3 +18,7 @@ V26 is the first new GitHub-managed development release. Its original source dep
 ## V27 addition
 
 V27 adds 27 checksummed original source/log entries. Source and documentation published together. No clang-format binary available; new code uses the repository style.
+
+## V28 addition
+
+V28 adds 25 checksummed original source/log entries, budget tests and near-capacity runtime evidence.

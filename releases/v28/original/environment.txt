@@ -1,0 +1,9 @@
+2026-11-24T10:04:18Z
+Linux 5837f37769dc 6.18.57 #1 SMP Tue Oct 20 21:56:04 UTC 2026 x86_64 GNU/Linux
+gcc (Debian 14.2.0-19) 14.2.0
+CPU quota: 400000 100000
+Memory limit: 4294967296
+Compiler flags: -O3 -march=native -pthread -fopenmp
+Same deterministic SplitMix64 original workload, physical storage with entropy mode enabled.
+Full retry: MALLOC_ARENA_MAX=2 V25_CHUNK_MIB=2 ./v28hybrid auto auto fresh.bin
+The initial command was interrupted by tool timeout; no capacity claimed for that incomplete attempt.

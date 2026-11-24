@@ -1,0 +1,10 @@
+plan28 disk_free=32014114816 memory_current=615849984 memory_limit=4294967296 sample_ratio=0.763538122 planning_ratio=0.764038122 disk_reserve=67108864 ram_reserve=134217728 disk_mib=39850 ram_mib=4396 bits=371162349568
+init workers=4 bytes=41785753600 bits=334286028800 alloc=31909863424 index=20403200 seconds=26.640348
+ram_init_packed logical=4609540096 payload=3518030176 arena_virtual=4617340928 index=2250752 seconds=1.621220 cgroup=4200337408
+queued depth=64 merge=1 reads=21618 requests=21338 seconds=0.829006 reads_per_s=26077.01 submitted_read_bytes=356356096 errors=0
+mixed_read trial=0 reads=24000 disk=21618 ram=2382 seconds=0.854812 per_s=28076.33 errors=0
+queued depth=64 merge=1 reads=21567 requests=21305 seconds=0.529370 reads_per_s=40740.88 submitted_read_bytes=355520512 errors=0
+mixed_read trial=1 reads=24000 disk=21567 ram=2433 seconds=0.550460 per_s=43599.92 errors=0
+parallel_write q=64 workers=16 flips=3610 groups=3607 seconds=0.738476 flips_per_s=4888.45 direct=2641 fallback=969 submitted_read_bytes=45090922 payload_write_bytes=12183620 writes=3607
+ram_compact before=3518360888 after=3518036048 reclaimed=324840 reused=786464
+mixed_write flips=4000 disk=3610 ram=390 seconds=1.283250 per_s=3117.09 ram_direct=297 ram_fallback=93
