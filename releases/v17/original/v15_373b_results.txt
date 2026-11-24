@@ -1,0 +1,28 @@
+cgroup_current=1811849216 cgroup_limit=4294967296
+requested_bits=373000000000 stored_bits=373000503296 logical_ram=4815060992 workers=4 batch=128 disk_limit=31894945792
+phase_memory_current=4263624704
+phase=0 seconds=19.919689 ops=19.916468 encoded=35529637793 write=31870840832 read=0 logical_Gbps=18.725 backing_write_Gbps=12.800 modes=0/0/0/711442 errors=0
+phase_memory_current=4263399424
+phase=1 seconds=19.182527 ops=19.181687 encoded=35529637793 write=31870840832 read=31870840832 logical_Gbps=19.445 backing_write_Gbps=13.292 modes=0/0/0/711442 errors=0
+phase_memory_current=4264587264
+phase=2 seconds=15.633805 ops=15.633805 encoded=0 write=0 read=31870840832 logical_Gbps=23.859 backing_write_Gbps=0.000 modes=0/0/0/0 errors=0
+point_reads=6000 seconds=1.693952 reads_per_s=3542.01 read_bytes=290197504 errors=0 checksum=2939
+cache_single_hits=0 misses=5369
+parallel_point_reads=6000 workers=4 seconds=0.643691 reads_per_s=9321.24 read_bytes=290893824 errors=0 checksum=2930
+cache_parallel_workers=4 hits=0 misses=5382
+parallel_point_reads=6000 workers=8 seconds=0.349038 reads_per_s=17190.10 read_bytes=290893824 errors=0 checksum=2930
+cache_parallel_workers=8 hits=0 misses=5382
+parallel_point_reads=6000 workers=16 seconds=0.235613 reads_per_s=25465.47 read_bytes=290893824 errors=0 checksum=2930
+cache_parallel_workers=16 hits=0 misses=5382
+parallel_point_reads=6000 workers=32 seconds=0.179663 reads_per_s=33395.91 read_bytes=290893824 errors=0 checksum=2930
+cache_parallel_workers=32 hits=0 misses=5382
+parallel_point_reads=6000 workers=64 seconds=0.155217 reads_per_s=38655.67 read_bytes=290893824 errors=0 checksum=2930
+cache_parallel_workers=64 hits=0 misses=5382
+batch_groups=999
+point_writes=1000 workers=4 seconds=0.577609 updates_per_s=1731.28 read_bytes=48754688 write_bytes=15712256
+post_full_bits=373000503296 workers=4 seconds=18.171981 errors=0
+original_reclaimed_bytes=9621504
+extent_reused_bytes=98304 extent_reclaimed_bytes=9621504 coalesced=0
+point_verified_pages=999 relocated=241 point_errors=0 point_index_bytes=8537304 direct_flips=758
+total_seconds=77.063627 allocated=31883571200 compressed_ram=3669106827 index_bytes=5824952 peak_RSS_KiB=3633004 errors=0
+exit=0
