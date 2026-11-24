@@ -26,3 +26,7 @@ V28 adds 25 checksummed original source/log entries, budget tests and near-capac
 ## V29 addition
 
 V29 adds 45 checksummed original source/log/script entries; full-inversion and repeated sparse-sync evidence.
+
+## V30 addition
+
+V30 adds 48 checksummed original source/log/script entries, byte-equivalent initialization tests, and the new all-time physical-inversion capacity record.

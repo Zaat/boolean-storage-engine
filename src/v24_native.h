@@ -108,6 +108,25 @@ static int cmpoff(const void*a,const void*b){
     uint64_t x=*(const uint64_t*)a,y=*(const uint64_t*)b;
     return(x>y)-(x<y);
 }
+#ifdef V30_COMPACT_ORDER
+// Sort 32-bit page identifiers directly by their full 48-bit offsets.
+// qsort_r uses the store as context; no global comparator state.
+static int cmpindex30(const void *a, const void *b, void *ctx) {
+    const S *s = ctx;
+    uint32_t x = *(const uint32_t *)a, y = *(const uint32_t *)b;
+    uint64_t u = s->e[x].off, v = s->e[y].off;
+    return u != v ? (u > v) - (u < v) : (x > y) - (x < y);
+}
+typedef uint32_t Order30;
+#define ORDER_KEY(s,i) ((uint32_t)(i))
+#define ORDER_ID(x) (x)
+#define ORDER_SORT(p,n,s) qsort_r(p,n,sizeof(*(p)),cmpindex30,s)
+#else
+typedef uint64_t Order30;
+#define ORDER_KEY(s,i) ((((uint64_t)(s)->e[i].off/8)<<24)|(i))
+#define ORDER_ID(x) ((x)&0xffffffUL)
+#define ORDER_SORT(p,n,s) qsort(p,n,sizeof(*(p)),cmpoff)
+#endif
 static void layout(S*s,int compact){
     if(s->count>=(1ULL<<24)||s->end>=(1ULL<<43)){
         fprintf(stderr,"layout bounds\n");
@@ -123,19 +142,19 @@ static void layout(S*s,int compact){
         prev=off;
         count++;
     }
-    uint64_t *order=NULL;
+    Order30 *order=NULL;
     if(!sorted){
-        order=malloc(count*8);
+        order=malloc(count*sizeof(*order));
         if(!order)die("layout");
         size_t j=0;
-        for(uint64_t i=0;i<s->count;i++)if(!s->ram||!s->ram[i])order[j++]=(((uint64_t)s->e[i].off/8)<<24)|i;
-        qsort(order,count,8,cmpoff);
+        for(uint64_t i=0;i<s->count;i++)if(!s->ram||!s->ram[i])order[j++]=ORDER_KEY(s,i);
+        ORDER_SORT(order,count,s);
     }
     s->hn=0;
     uint64_t cur=s->base,k=0;
     for(size_t j=0;j<count;j++){
         uint64_t i;
-        if(order)i=order[j]&0xffffff;
+        if(order)i=ORDER_ID(order[j]);
         else{
             while(s->ram&&s->ram[k])k++;
             i=k++;
@@ -162,14 +181,14 @@ static void layout(S*s,int compact){
 }
 // Packed RAM is a RAM-only store. Relocation does not invalidate cache keys.
 static void ram_compact(S *s) {
-    uint64_t *order = malloc(s->count * sizeof(*order));
+    Order30 *order = malloc(s->count * sizeof(*order));
     if (!order) die("RAM compact order");
     for (uint64_t i = 0; i < s->count; i++)
-        order[i] = (((uint64_t)s->e[i].off / 8) << 24) | i;
-    qsort(order, s->count, sizeof(*order), cmpoff);
+        order[i] = ORDER_KEY(s,i);
+    ORDER_SORT(order,s->count,s);
     uint64_t cur = 0;
     for (uint64_t j = 0; j < s->count; j++) {
-        E *e = s->e + (order[j] & 0xffffffUL);
+        E *e = s->e + ORDER_ID(order[j]);
         size_t cap = CAP(e);
         if (e->off < cur || e->off > s->arena_end || cap > s->arena_end - e->off)
             die("RAM compact extent");

@@ -1,0 +1,3 @@
+init workers=4 bytes=4294967296 bits=34359738368 alloc=3279826944 index=2097152 seconds=6.396216
+init_bench mode=legacy logical_mib=4096 seconds=6.397378 peak_RSS_KiB=15272
+e36e562c40bb4a63513c4e3cc28b5003be01e413d62ef77060de71ca24666ab5
