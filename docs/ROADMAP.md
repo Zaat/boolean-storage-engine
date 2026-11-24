@@ -2,6 +2,10 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Benchmarks](BENCHMARKS.md) · [Research and decision evidence](CAPACITY_RESEARCH.md)
 
+## Release numbering and 1.0 graduation
+
+Continue experimental releases V42 through V99 as needed, with each release documenting actual improvements and verification. After V99, the next release is **1.0** only if the primary 400,000,000,000 simultaneous physically stored Boolean goal has been achieved and fully verified under the established correctness protocol (addressable and mutable data, complete pre/post physical inversion scans, zero errors). Record the execution environment; do not confuse cloud scalability with a constrained sandbox record. If the goal is not met by V99, continue pre-1.0 development rather than declaring 1.0 prematurely. This is a graduation rule, not a requirement to artificially create versions or postpone a capacity achievement. No change to the sandbox-first priority or personal-device restrictions.
+
 ## Objectives and record integrity
 
 **375,004,332,032 fully verified simultaneous bits** (V34, 93.7511% of 400B). Two separate record tracks:
