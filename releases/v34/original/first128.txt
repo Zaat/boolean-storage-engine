@@ -1,0 +1,3 @@
+init30 workers=4 bytes=41970302976 bits=335762423808 alloc=31979577344 index=2561664 staging=17975424 seconds=30.727791 peak_RSS_KiB=15872
+RAM ingestion headroom guard: current=4282605568 limit=4294967296 block=37152
+exit_status=2

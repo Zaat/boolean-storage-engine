@@ -1,0 +1,28 @@
+mkdir -p build
+mkdir -p build
+mkdir -p build
+mkdir -p build
+cc -O3 -march=native -pthread -fopenmp -DBLOCK_SHIFT=17 src/v34_hybrid.c -o build/v34hybrid128
+cc -O3 -march=native -pthread -fopenmp -DBLOCK_SHIFT=19 src/v34_hybrid.c -o build/v34hybrid512
+cc -O3 -march=native -pthread -fopenmp -DBLOCK_SHIFT=16 src/v25_codec_test.c -o build/v34codec64
+cc -O3 -march=native -pthread -fopenmp -DBLOCK_SHIFT=17 src/v25_codec_test.c -o build/v34codec128
+mkdir -p build
+cc -O3 -march=native -pthread -fopenmp -DBLOCK_SHIFT=19 src/v25_codec_test.c -o build/v34codec512
+mkdir -p build
+cc -O3 -march=native -pthread -fopenmp -DBLOCK_SHIFT=16 src/v34_geometry_test.c -o build/v34geometry64
+mkdir -p build
+cc -O3 -march=native -pthread -fopenmp -DBLOCK_SHIFT=17 src/v34_geometry_test.c -o build/v34geometry128
+src/v34_geometry_test.c: In function 'main':
+src/v34_geometry_test.c:20:5: error: implicit declaration of function 'v19_get'; did you mean 'v19_put'? [-Wimplicit-function-declaration]
+   20 |     v19_get(d, 0, (uint8_t *)readback, PS);
+      |     ^~~~~~~
+      |     v19_put
+make: *** [Makefile:68: build/v34geometry64] Error 1
+make: *** Waiting for unfinished jobs....
+src/v34_geometry_test.c: In function 'main':
+src/v34_geometry_test.c:20:5: error: implicit declaration of function 'v19_get'; did you mean 'v19_put'? [-Wimplicit-function-declaration]
+   20 |     v19_get(d, 0, (uint8_t *)readback, PS);
+      |     ^~~~~~~
+      |     v19_put
+make: *** [Makefile:74: build/v34geometry128] Error 1
+exit_status=2

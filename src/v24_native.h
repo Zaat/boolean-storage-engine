@@ -2,8 +2,9 @@
 #ifndef BLOCK_SHIFT
 #define BLOCK_SHIFT 14
 #endif
-#if BLOCK_SHIFT != 14 && BLOCK_SHIFT != 15
-#error "native packed store supports 16 or 32 KiB blocks"
+#if BLOCK_SHIFT != 14 && BLOCK_SHIFT != 15 && BLOCK_SHIFT != 16 && BLOCK_SHIFT != 17 &&            \
+    BLOCK_SHIFT != 19
+#error "native packed store supports 16, 32, 64, 128 or 512 KiB blocks"
 #endif
 #define main v18_benchmark_main
 #include "hybrid_v18.c"
@@ -13,12 +14,18 @@
 #define PAD(n) (((n) + 7) & ~7UL)
 // Eight-byte extent entry. Disk offsets identify physical encoded bytes;
 // RAM arena offsets use the same field but belong to a separate address space.
+#if BLOCK_SHIFT >= 16
+#define EXTENT_LENGTH_BITS (BLOCK_SHIFT + 1)
+#else
+#define EXTENT_LENGTH_BITS 16
+#endif
+#define EXTENT_OFFSET_BITS (64 - EXTENT_LENGTH_BITS)
 typedef struct {
-    uint64_t off : 48, n : 16;
+    uint64_t off : EXTENT_OFFSET_BITS, n : EXTENT_LENGTH_BITS;
 } E;
 _Static_assert(sizeof(E) == 8, "compact extent");
 #define CAP(e) PAD((e)->n)
-#define E_RAM ((1ULL << 48) - 1)
+#define E_RAM ((1ULL << EXTENT_OFFSET_BITS) - 1)
 typedef struct {
     uint64_t key;
     uint32_t n, lo, hi;
@@ -30,7 +37,9 @@ typedef struct {
 typedef struct {
     uint64_t magic, bytes, count;
 } Head;
-#if BLOCK_SHIFT == 15
+#if BLOCK_SHIFT >= 16
+#define MAGIC19 (0x0033344b43415000ULL | BLOCK_SHIFT)
+#elif BLOCK_SHIFT == 15
 #define MAGIC19 0x0035324b43415056ULL
 #else
 #define MAGIC19 0x0034324b43415056ULL
@@ -93,6 +102,16 @@ static void addhole(S *s, uint64_t o, uint64_t n) {
             die("holes");
     }
     s->holes[s->hn++] = (V19Hole){o, n};
+#if BLOCK_SHIFT >= 16
+    /* Return only whole filesystem sectors completely inside a retired
+     * extent. Boundary sectors still belong to neighboring live extents. */
+    if (!s->ram_arena && s->fd >= 0 && getenv("V34_PUNCH")) {
+        uint64_t start = (o + 4095) & ~4095ULL, end = (o + n) & ~4095ULL;
+        if (end > start &&
+            fallocate(s->fd, FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE, start, end - start))
+            die("punch retired extent");
+    }
+#endif
 }
 static uint64_t take(S *s, size_t n) {
     size_t best = s->hn;

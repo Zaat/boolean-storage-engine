@@ -6,6 +6,7 @@
 
 | Module | Responsibility |
 |---|---|
+| [`v34_hybrid.c`](../src/v34_hybrid.c), [`v34_tight.h`](../src/v34_tight.h) | Capacity-oriented geometry, single-slot RAM updates and serial direct sector inversion |
 | [`v33_codec.h`](../src/v33_codec.h), [`v33_store.h`](../src/v33_store.h), [`v33_test.c`](../src/v33_test.c) | Experimental adaptive codec, physical store and correctness/benchmark harness |
 | [`v32_hybrid.c`](../src/v32_hybrid.c) | High-speed benchmark entry point, physical tier setup, mutation and readback orchestration |
 | [`v24_native.h`](../src/v24_native.h) | Packed extents, index, cache and allocator invariants |

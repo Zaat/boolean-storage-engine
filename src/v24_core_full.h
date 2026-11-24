@@ -7,7 +7,7 @@
 #include <omp.h>
 #define BATCH21 512
 #define STRIDE21 (PS + 128)
-#define RANGE21 (64UL << 10)
+#define RANGE21 ((PS >= (64UL << 10)) ? (PS + 8192) : (64UL << 10))
 static void stream21(const char *path, uint64_t bytes, int workers) {
     int f = open(path, O_RDWR | O_CREAT | O_EXCL, 0600);
     if (f < 0)
@@ -355,6 +355,18 @@ static void write22(S *s, const char *path, const uint64_t *ix, size_t m, int q,
             traffic += x->len;
             writes++;
         }
+#if BLOCK_SHIFT >= 16
+        if (getenv("V34_PUNCH")) {
+            struct statvfs fs;
+            uint64_t worst = 1UL << 20;
+            for (int j = 0; j < n; ++j)
+                worst += w[j].len + 8192;
+            if (fstatvfs(s->fd, &fs) || (uint64_t)fs.f_bavail * fs.f_frsize < worst) {
+                fprintf(stderr, "disk relocation headroom guard\n");
+                exit(2);
+            }
+        }
+#endif
 #pragma omp parallel for num_threads(workers) schedule(static)
         for (int j = 0; j < n; j++) {
             W22 *x = w + j;
@@ -363,6 +375,13 @@ static void write22(S *s, const char *path, const uint64_t *ix, size_t m, int q,
         groups += n;
         if (direct && fdatasync(s->fd))
             die("batch sync");
+#if BLOCK_SHIFT >= 16
+        if (fdatasync(s->fd))
+            die("large geometry batch sync");
+        for (int j = 0; j < n; ++j)
+            posix_fadvise(s->fd, w[j].off & ~4095ULL,
+                          ((w[j].off % 4096) + w[j].len + 4095) & ~4095UL, POSIX_FADV_DONTNEED);
+#endif
     }
     close(f);
     v19_sync(s);

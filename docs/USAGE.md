@@ -4,7 +4,7 @@
 
 ## Build and smoke test
 
-The maintained engine targets Linux x86-64 with GCC, pthreads, OpenMP, Linux AIO and AVX-512/BMI2/VPOPCNTDQ. The current `Makefile` builds both block geometries, codec tests, allocator tests and experimental paths.
+The maintained engine targets Linux x86-64 with GCC, pthreads, OpenMP, Linux AIO and AVX-512/BMI2/VPOPCNTDQ. The current `Makefile` builds default and experimental block geometries, codec tests, allocator tests and experimental paths.
 
 ```sh
 make build
@@ -26,6 +26,18 @@ V32_STREAM=1 V32_PREFIX_WRITE=1 ./build/v32hybrid32 16 4 "$work/experimental.bin
 ## Adaptive compression prototype — V33
 
 `./build/v33test32 "$work/adaptive.bin" 16` compares legacy and adaptive representations on seven distributions, using 16 MiB per tier. `v33test16` uses the 16 KiB geometry. The `transition` argument tests repeated mixed-mode overwrites and disk reopen. The new format is separate from V32; both old readers and other geometries reject it. The test creates and removes its own fresh backing path. See [V33 results and commands](../releases/v33/README.md).
+
+## Capacity geometry — V34
+
+Use disposable paths and start small. The larger formats and direct sector scheduler are experimental and can reduce point-operation throughput.
+
+```sh
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+MALLOC_ARENA_MAX=2 V34_TIGHT=1 V34_PUNCH=1 V22_DIRECT=1 V29_VERIFY_KIB=1024 V25_CHUNK_MIB=2 ./build/v34hybrid512 64 16 "$work/capacity512.bin"
+```
+
+`v34hybrid128` supports the 128 KiB geometry. The 375B run used nearly all available disk and RAM and is **not** a safe default configuration. See [V34 notes](../releases/v34/README.md) for exact evidence and limits.
 
 ## Choose a configuration
 

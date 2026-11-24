@@ -42,3 +42,7 @@ The `original/` snapshot retains exact benchmark source and raw logs, including 
 ## V33 addition
 
 Adaptive physical store and test harness, final source dependencies, early and final raw benchmark logs, mixed-mode/format checks, sanitizer and full regression evidence. Prior compression probes are archived separately in `research/compression/`.
+
+## V34 addition
+
+70 checksummed source, script and log artifacts. 375,004,332,032-bit physical capacity verified before and after complete inversion; guarded attempts, intermediate 128 KiB run, final regression and original successful source retained. Maintained source formatted using clangd with token equivalence; capacity graphic rendered and inspected at 900 and 450 pixels.

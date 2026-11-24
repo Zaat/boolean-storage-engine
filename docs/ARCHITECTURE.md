@@ -61,3 +61,7 @@ The [adaptive prototype](../releases/v33/README.md) reuses the packed allocator 
 ## Limits and guarantees
 
 The current design assumes a **single owner** and exclusive mutation phases. A persistent index and clean synchronization do not provide a write-ahead log or crash recovery. RAM-only pages are lost on process exit. Continuous resource adjustment, transparent hot/cold migration, portable ISA support and crash-atomic writes remain future work. Experimental historical formats are not guaranteed compatible; consult each release's documentation.
+
+## V34 capacity geometry
+
+The optional 64, 128 and 512 KiB builds use a distinct format magic per geometry and trade offset width for length width inside the same eight-byte extent entry. A 512 KiB raw extent fits the 20-bit length field. The direct inversion path serializes aligned sector read-modify-write groups to preserve boundary bytes and avoid dirty-cache windows. `V34_PUNCH=1` returns fully retired aligned filesystem sectors; it never punches shared boundary sectors and the inversion skips free gaps. The RAM tier uses direct stable-length flips, a one-slot fallback cache and bounded compaction at 512 KiB geometry. These options are experimental; see [V34 evidence](../releases/v34/README.md).

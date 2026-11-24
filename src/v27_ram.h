@@ -10,7 +10,7 @@ static void ram_init_packed(S *r, uint64_t bytes, uint64_t baseword) {
     if (bytes > (1ULL << 47) || r->count >= (1ULL << 24))
         exit(2);
     r->e = calloc(r->count, sizeof(E));
-    r->cn = 16;
+    r->cn = PS >= 524288 ? 1 : 16;
     r->c = calloc(r->cn, sizeof(CSlot));
     if (!r->e || !r->c)
         die("RAM index");
@@ -22,14 +22,35 @@ static void ram_init_packed(S *r, uint64_t bytes, uint64_t baseword) {
         mmap(NULL, r->arena_capacity, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (r->ram_arena == MAP_FAILED)
         die("RAM arena mmap");
-    enum { RAM_BATCH27 = 256 };
+#if BLOCK_SHIFT >= 16
+    /* Request THP for this arena only. Linux may fall back to 4 KiB pages. */
+    int huge = madvise(r->ram_arena, r->arena_capacity, MADV_HUGEPAGE);
+    printf("ram arena hugepage advice=%d\n", huge);
+#endif
+    enum { RAM_BATCH27 = (PS >= 524288 ? 1 : PS >= 65536 ? 8 : 256) };
     uint8_t *encoded = malloc(RAM_BATCH27 * (PS + 128));
     if (!encoded)
         die("RAM staging");
     double t = now();
     for (uint64_t i = 0; i < r->count; i += RAM_BATCH27) {
         size_t n = r->count - i < RAM_BATCH27 ? r->count - i : RAM_BATCH27;
-#pragma omp parallel for num_threads(4) schedule(static)
+#if BLOCK_SHIFT >= 16
+        uint64_t limit = memcg("memory.max"), cur = memcg("memory.current");
+        if (limit && (cur >= limit || limit - cur < (12UL << 20))) {
+            fprintf(stderr,
+                    "RAM ingestion headroom guard: current=%lu limit=%lu block=%lu payload=%lu\n",
+                    cur, limit, i, r->arena_end);
+            FILE *stats = fopen("/sys/fs/cgroup/memory.stat", "r");
+            if (stats) {
+                char line[256];
+                while (fgets(line, sizeof line, stats))
+                    fputs(line, stderr);
+                fclose(stats);
+            }
+            exit(2);
+        }
+#endif
+#pragma omp parallel for num_threads(PS >= 524288 ? 1 : 4) schedule(static)
         for (size_t k = 0; k < n; k++) {
             uint64_t p[W], l[W];
             uint8_t sign[MASK + 64];
@@ -45,7 +66,7 @@ static void ram_init_packed(S *r, uint64_t bytes, uint64_t baseword) {
             if (r->arena_end > r->arena_capacity - 64)
                 exit(2);
         }
-#pragma omp parallel for num_threads(4) schedule(static)
+#pragma omp parallel for num_threads(PS >= 524288 ? 1 : 4) schedule(static)
         for (size_t k = 0; k < n; k++) {
             E *e = r->e + i + k;
             memcpy(ram_ptr(r, i + k), encoded + k * (PS + 128), e->n);
