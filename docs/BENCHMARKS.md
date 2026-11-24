@@ -15,3 +15,5 @@ V28: [release notes](../releases/v28/README.md), automatic plan, 370.33B verifie
 V29: [release notes](../releases/v29/README.md), 372.337B verified before and after physical inversion; matched AIO, verifier and sparse-index comparisons. AIO regressed; sparse synchronization opt-in. No all-time capacity record.
 
 V30: [release notes](../releases/v30/README.md), new all-time capacity record 373,100,118,016 bits with full physical inversion and complete before/after readback; first attempt stopped at the bulk headroom guard, second passed at identical capacity. Matched initializer evidence and exact file hashes archived.
+
+V31: [release notes](../releases/v31/README.md), 373,561,491,456-bit new physical capacity record with 32 KiB blocks, full physical inversion and two complete zero-error readbacks. Entropy audit and mapped I/O experiment archived. 16 KiB remains default for ordinary use.

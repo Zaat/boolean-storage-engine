@@ -1,5 +1,10 @@
 // Single-owner native packed store; clean-sync persistence, NOT crash atomic.
+#ifndef BLOCK_SHIFT
 #define BLOCK_SHIFT 14
+#endif
+#if BLOCK_SHIFT != 14 && BLOCK_SHIFT != 15
+#error "native packed store supports 16 or 32 KiB blocks"
+#endif
 #define main v18_benchmark_main
 #include "hybrid_v18.c"
 #undef main
@@ -27,7 +32,11 @@ typedef struct {
     uint64_t magic,bytes,count;
 }
 Head;
+#if BLOCK_SHIFT == 15
+#define MAGIC19 0x0035324b43415056ULL
+#else
 #define MAGIC19 0x0034324b43415056ULL
+#endif
 // This implementation is single threaded per shard. Errors fail closed via process exit.
 typedef struct {
     int fd;

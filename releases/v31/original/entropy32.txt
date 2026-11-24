@@ -1,0 +1,1 @@
+entropy31 pages=4096 words=16777216 categories=2098050/2096890/4191633/4194876/4195767 modes=0/0/0/4096 encoded_bytes=102314613 padded_bytes=102329064 index_bytes=32768 entropy_bits_per_word=48.747687462 actual_bits_per_word=48.794300079 packed_index_bits_per_word=48.809925079 errors=0

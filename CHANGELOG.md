@@ -2,6 +2,10 @@
 
 Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
 
+## [V31](releases/v31/README.md)
+
+Optional 32 KiB blocks with distinct format magic, entropy audit, and bounded mapped inversion experiment. New all-time 373,561,491,456-bit capacity record with full physical inversion and zero-error readbacks. 16 KiB and V25 bulk remain default.
+
 ## [V30](releases/v30/README.md)
 
 Streaming disk index, compact temporary ordering, post-init RAM replan, phase-boundary cache advice. New all-time 373,100,118,016-bit capacity record, with complete physical inversion and two full readbacks.
