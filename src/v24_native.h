@@ -34,6 +34,9 @@ typedef struct {
     uint64_t bytes,count,base,end;
     E *e;
     uint8_t **ram;
+    // Optional RAM-only packed arena; E.off is a byte offset into this mapping.
+    uint8_t *ram_arena;
+    uint64_t arena_end, arena_capacity;
     uint64_t ram_bytes,ram_count;
     V19Hole *holes;
     size_t hn,hcap;
@@ -44,6 +47,10 @@ typedef struct {
     uint8_t tmp[PS+64],sign[MASK+64];
 }
 S;
+static uint8_t *ram_ptr(S *s, uint64_t i) {
+    if (s->ram_arena) return s->ram_arena + s->e[i].off;
+    return s->ram ? s->ram[i] : NULL;
+}
 static void nread(S*s,void*p,size_t n,uint64_t o){
     while(n){
         ssize_t r=pread(s->fd,p,n,o);
@@ -153,12 +160,83 @@ static void layout(S*s,int compact){
     }
     if(compact)s->compacts++;
 }
+// Packed RAM is a RAM-only store. Relocation does not invalidate cache keys.
+static void ram_compact(S *s) {
+    uint64_t *order = malloc(s->count * sizeof(*order));
+    if (!order) die("RAM compact order");
+    for (uint64_t i = 0; i < s->count; i++)
+        order[i] = (((uint64_t)s->e[i].off / 8) << 24) | i;
+    qsort(order, s->count, sizeof(*order), cmpoff);
+    uint64_t cur = 0;
+    for (uint64_t j = 0; j < s->count; j++) {
+        E *e = s->e + (order[j] & 0xffffffUL);
+        size_t cap = CAP(e);
+        if (e->off < cur || e->off > s->arena_end || cap > s->arena_end - e->off)
+            die("RAM compact extent");
+        memmove(s->ram_arena + cur, s->ram_arena + e->off, cap);
+        e->off = cur;
+        cur += cap;
+    }
+    free(order);
+    if (cur != s->ram_bytes) die("RAM compact accounting");
+    // Release only entire unused OS pages. Keep the last live page intact.
+    uint64_t ps = sysconf(_SC_PAGESIZE);
+    uint64_t a = (cur + 64 + ps - 1) / ps * ps;
+    uint64_t b = s->arena_end / ps * ps;
+    if (b > a && madvise(s->ram_arena + a, b - a, MADV_DONTNEED))
+        die("RAM compact madvise");
+    s->arena_end = cur;
+    s->hn = 0;
+    s->compacts++;
+}
+static uint64_t ram_take(S *s, size_t cap) {
+    for (int attempt = 0; attempt < 2; attempt++) {
+        size_t best = s->hn;
+        for (size_t j = 0; j < s->hn; j++)
+            if (s->holes[j].len >= cap &&
+                (best == s->hn || s->holes[j].len < s->holes[best].len)) {
+                best = j;
+                if (s->holes[j].len == cap) break;
+            }
+        if (best < s->hn) {
+            V19Hole *h = s->holes + best;
+            uint64_t off = h->off;
+            h->off += cap;
+            h->len -= cap;
+            if (!h->len) *h = s->holes[--s->hn];
+            s->reused += cap;
+            return off;
+        }
+        if (cap <= s->arena_capacity - s->arena_end - 64) {
+            uint64_t off = s->arena_end;
+            s->arena_end += cap;
+            return off;
+        }
+        if (attempt == 0) ram_compact(s);
+    }
+    fprintf(stderr, "RAM arena exhausted\n");
+    exit(2);
+}
 static void store(S*s,CSlot*c){
     if(c->key==NONE||c->lo==UINT32_MAX)return;
     uint64_t i=c->key;
     E*e=s->e+i;
     size_t cap=PAD(c->n);
-    if(s->ram&&s->ram[i]){
+    if (s->ram_arena) {
+        size_t old = CAP(e);
+        if (cap > old) {
+            uint64_t off = ram_take(s, cap);
+            // Compaction may have moved this page; consult its current offset.
+            addhole(s, e->off, old);
+            e->off = off;
+        } else if (cap < old) {
+            addhole(s, e->off + cap, old - cap);
+        }
+        memcpy(ram_ptr(s, i), c->data, c->n);
+        memset(ram_ptr(s, i) + c->n, 0, cap - c->n);
+        s->ram_bytes = s->ram_bytes - old + cap;
+        e->n = c->n;
+    }else if(s->ram&&s->ram[i]){
         uint8_t*p=realloc(s->ram[i],cap);
         if(!p)die("ram resize");
         s->ram[i]=p;
@@ -196,7 +274,7 @@ static CSlot*slot(S*s,uint64_t i){
     c->lo=UINT32_MAX;
     c->hi=0;
     memset(c->data+e->n,0,64);
-    if(s->ram&&s->ram[i])memcpy(c->data,s->ram[i],e->n);
+    if(ram_ptr(s,i))memcpy(c->data,ram_ptr(s,i),e->n);
     else nread(s,c->data,e->n,e->off);
     return c;
 }
@@ -339,6 +417,7 @@ void v19_bits(S*s,int flip,const uint64_t*ix,size_t n,uint8_t*out){
 // Exclusive authoritative compressed pages in RAM; disk extents reclaimed by compaction.
 // No persistent checkpoint while RAM tier populated; sync returns all pages to disk.
 void v19_tier(S*s,uint64_t pages){
+    if (s->ram_arena) { fprintf(stderr, "RAM-only arena cannot migrate to disk\n"); exit(2); }
     if(pages>s->count)pages=s->count;
     invalidate(s);
     if(!s->ram){
@@ -403,6 +482,7 @@ void v19_info(S*s,uint64_t*out){
 }
 void v19_close(S*s){
     close(s->fd);
+    if (s->ram_arena) munmap(s->ram_arena, s->arena_capacity);
     if(s->ram)for(uint64_t i=0;i<s->count;i++)free(s->ram[i]);
     free(s->ram);
     free(s->e);

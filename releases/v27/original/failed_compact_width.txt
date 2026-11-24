@@ -1,0 +1,9 @@
+init workers=4 bytes=134217728 bits=1073741824 alloc=102506496 index=65536 seconds=0.498933
+ram_init_packed logical=2147483648 payload=1638863776 arena_virtual=2151677952 index=1048576 seconds=0.759271 cgroup=2262695936
+queued depth=128 merge=1 reads=1364 requests=1080 seconds=0.062391 reads_per_s=21862.20 submitted_read_bytes=20323648 errors=0
+mixed_read trial=0 reads=24000 disk=1364 ram=22636 seconds=0.070698 per_s=339474.24 errors=0
+queued depth=128 merge=1 reads=1391 requests=1098 seconds=0.067597 reads_per_s=20577.98 submitted_read_bytes=20668416 errors=0
+mixed_read trial=1 reads=24000 disk=1391 ram=22609 seconds=0.079001 per_s=303794.53 errors=0
+parallel_write q=128 workers=16 flips=220 groups=218 seconds=0.020857 flips_per_s=10547.84 direct=160 fallback=60 submitted_read_bytes=2723227 payload_write_bytes=754853 writes=218
+
+Failure detail: first 2 GiB packed RAM trial rejected an invalid extent in compaction (exit 1). The 48-bit bitfield was shifted without widening. Fixed explicit uint64_t cast; two subsequent packed trials and the full stress test passed.

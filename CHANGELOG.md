@@ -2,6 +2,10 @@
 
 Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
 
+## [V27](releases/v27/README.md)
+
+Packed RAM arena, best-fit extent reuse and in-place compaction; 38.65B verified with two full physical inversions. No new capacity record.
+
 ## [V26](releases/v26/README.md)
 
 Aligned asynchronous direct physical inversion and byte-budgeted buffered inversion; both experimental. Counterbalanced comparisons, disk reopen after bulk operations and expanded smoke tests. No new capacity record; V25 scheduler remains default.

@@ -1,0 +1,11 @@
+init workers=4 bytes=134217728 bits=1073741824 alloc=102506496 index=65536 seconds=0.245254
+ram_init_packed logical=2147483648 payload=1638863776 arena_virtual=2151677952 index=1048576 seconds=1.475100 cgroup=2262585344
+queued depth=128 merge=1 reads=1364 requests=1080 seconds=0.374215 reads_per_s=3644.96 submitted_read_bytes=20323648 errors=0
+mixed_read trial=0 reads=24000 disk=1364 ram=22636 seconds=0.384407 per_s=62433.88 errors=0
+queued depth=128 merge=1 reads=1391 requests=1098 seconds=0.173648 reads_per_s=8010.46 submitted_read_bytes=20668416 errors=0
+mixed_read trial=1 reads=24000 disk=1391 ram=22609 seconds=0.182912 per_s=131210.78 errors=0
+parallel_write q=128 workers=16 flips=220 groups=218 seconds=0.022719 flips_per_s=9683.38 direct=160 fallback=60 submitted_read_bytes=2723227 payload_write_bytes=754853 writes=218
+ram_compact before=1641737560 after=1638936968 reclaimed=2800592 reused=9248264
+mixed_write flips=4000 disk=220 ram=3780 seconds=0.248514 per_s=16095.68 ram_direct=2795 ram_fallback=985
+verify bits=18253611008 seconds=1.394560 errors=0 flips_consumed=4000 peak_RSS_KiB=1613968 cgroup=2276507648
+final disk_alloc=102801408 ram_payload=1638936968 index=1114112 arena_used=1638936968 arena_holes=0 arena_virtual=2151677952

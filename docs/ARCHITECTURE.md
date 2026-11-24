@@ -5,6 +5,7 @@
 - Grouped point updates modify encoded data directly when possible; representation-changing updates decode, re-encode and relocate.
 - Bulk V25 operation sorts live physical extents, coalesces adjacent extents and modifies encoded values directly, then synchronizes. Exclusive access is required.
 - V26 optionally uses disjoint aligned direct AIO windows, draining before exact buffered boundary writes, or persistent buffered workers with byte-budgeted sync waves. No disk-format change; V25 scheduler remains default.
+- V27 RAM-only arenas use compact offset indexes, reusable holes and in-place compaction; no per-page pointers. Virtual reservation is not physical backing.
 - V25 samples memory limits to size windows. Continuous resource adjustment, crash recovery and automatic hot/cold migration are not complete.
 
 See the historical release notes for implementation-specific limits; experimental formats are not promised compatible.
