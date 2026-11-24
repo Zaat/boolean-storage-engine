@@ -1,0 +1,10 @@
+policy=0 seconds=3.230226 updates_per_s=1238.303 hits=0 bypass=4000 evictions=0 written=212992000 relocations=0 file_bytes=54525952 live_bytes=54525952 errors=0
+policy=1 seconds=1.397150 updates_per_s=2862.971 hits=1835 bypass=0 evictions=2037 written=115281920 relocations=0 file_bytes=54525952 live_bytes=54525952 errors=0
+policy=2 seconds=1.449902 updates_per_s=2758.806 hits=1700 bypass=1740 evictions=432 written=122470400 relocations=0 file_bytes=54525952 live_bytes=54525952 errors=0
+unified_bulk block=65536 seconds=0.576285 logical_Gbps=0.932 written=54525952 errors=0
+coalesced_bulk block=65536 seconds=0.077541 logical_Gbps=6.924 written=54525952 groups=7 errors=0
+distribution=0 file_bytes=54476800 live_bytes=4194304 errors=0
+distribution=1 file_bytes=71327744 live_bytes=71303168 errors=0
+distribution=2 file_bytes=71294976 live_bytes=37748736 errors=0
+distribution=3 file_bytes=71262208 live_bytes=4194304 errors=0
+compaction_before=71262208 after=4194304 errors=0

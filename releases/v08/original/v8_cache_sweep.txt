@@ -1,0 +1,23 @@
+block_shift=20
+policy=0 seconds=7.307369 updates_per_s=547.393 hits=0 bypass=4000 evictions=0 written=3237990400 relocations=1 file_bytes=52600832 live_bytes=51793920 errors=0
+policy=1 seconds=3.861747 updates_per_s=1035.801 hits=2032 bypass=0 evictions=1960 written=1592504320 relocations=1 file_bytes=52600832 live_bytes=51793920 errors=0
+policy=2 seconds=3.455995 updates_per_s=1157.409 hits=2042 bypass=1393 evictions=557 written=1584435200 relocations=1 file_bytes=52600832 live_bytes=51793920 errors=0
+unified_bulk block=1048576 seconds=0.100802 logical_Gbps=5.326 written=51793920 errors=0
+distribution=0 file_bytes=51793920 live_bytes=262144 errors=0
+distribution=1 file_bytes=68636672 live_bytes=67371008 errors=0
+distribution=2 file_bytes=68136960 live_bytes=35389440 errors=0
+distribution=3 file_bytes=67588096 live_bytes=262144 errors=0
+compaction_before=67588096 after=262144 errors=0
+block_shift=18
+policy=0 seconds=2.657833 updates_per_s=1504.985 hits=0 bypass=4000 evictions=0 written=818302976 relocations=1 file_bytes=52584448 live_bytes=52383744 errors=0
+policy=1 seconds=1.347902 updates_per_s=2967.575 hits=2005 bypass=0 evictions=1963 written=408186880 relocations=1 file_bytes=52584448 live_bytes=52383744 errors=0
+policy=2 seconds=1.342970 updates_per_s=2978.473 hits=1975 bypass=1478 evictions=515 written=414326784 relocations=1 file_bytes=52584448 live_bytes=52383744 errors=0
+unified_bulk block=262144 seconds=0.177668 logical_Gbps=3.022 written=52383744 errors=0
+distribution=0 file_bytes=52383744 live_bytes=1048576 errors=0
+distribution=1 file_bytes=68624384 live_bytes=68157440 errors=0
+distribution=2 file_bytes=68497408 live_bytes=35651584 errors=0
+distribution=3 file_bytes=68362240 live_bytes=1048576 errors=0
+compaction_before=68362240 after=1048576 errors=0
+block_shift=16
+policy=0 seconds=2.522007 updates_per_s=1586.038 hits=0 bypass=4000 evictions=0 written=212992000 relocations=0 file_bytes=54525952 live_bytes=54525952 errors=0
+policy=1 seconds=1.262619 updates_per_s=3168.018 hits=1835 bypass=0 evictions=2037 written=115281920 relocations=0 file_bytes=54525952 live_bytes=54525952 errors=0

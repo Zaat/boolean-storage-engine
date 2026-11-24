@@ -1,0 +1,6 @@
+requested_bits=366000000000 stored_bits=366003355648 logical_ram=4351590400 workers=4 batch=16 disk_limit=31895203840
+phase=0 seconds=14.134507 ops=14.128813 encoded=35207246560 write=31863611392 read=0 logical_Gbps=25.894 backing_write_Gbps=18.035 modes=0/43631/0 errors=0
+phase=1 seconds=18.376859 ops=18.376115 encoded=35207246560 write=31863611392 read=31863611392 logical_Gbps=19.917 backing_write_Gbps=13.871 modes=0/43631/0 errors=0
+phase=2 seconds=12.186614 ops=12.186613 encoded=0 write=0 read=31863611392 logical_Gbps=30.033 backing_write_Gbps=0.000 modes=0/0/0 errors=0
+total_seconds=44.698145 allocated=31863619584 compressed_ram=3348698168 index_bytes=239996 peak_RSS_KiB=3373284 errors=0
+exit_status=0
