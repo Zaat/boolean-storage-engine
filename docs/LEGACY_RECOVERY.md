@@ -42,3 +42,7 @@ The earlier chat contains multiple numbering families. Do not conflate them with
 ## V30-era text recovery
 
 The complete located bucket family (V01–V09) is now archived under [`legacy/bucket/`](../legacy/bucket/). All 28 recovered source/log files match the reported original UTF-8 byte lengths after restoring a final LF where needed. Original raw bytes and source checksums remain unavailable, so this is a **text-recovered archive**, not a verified byte-exact restoration. No fresh compilation or benchmark is claimed. The separate original hybrid family remains pending. Keep historical capacity claims separate from native physical storage records.
+
+## V31-era original hybrid text recovery
+
+Recovered all 20 located source/log artifacts across original hybrid V01–V07 under [`legacy/hybrid/`](../legacy/hybrid/). Each recovered byte length matches the recorded size; original raw checksums unavailable. V03 has a log only, with standalone source still missing. No new builds or benchmarks claimed. Earlier precursor experiments remain separately inventoried above.

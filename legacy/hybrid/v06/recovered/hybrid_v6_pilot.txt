@@ -1,0 +1,35 @@
+WORKERS=7
+bits=17179869184 logical_bytes=2147483648 ram_bytes=67108864 disk_logical_bytes=2080374784 disk_reserved_bytes=1641545728 blocks=1984 workers=7 reserve_s=0.000556 cgroup_initial=508432384
+phase=0 complete ops_s=0.989471 sync_s=0.002465 total_s=0.991936 logical_processed=2147483648 encoded_bytes=1625280032 cgroup=576364544
+phase=1 complete ops_s=2.545498 sync_s=0.001128 total_s=2.546626 logical_processed=2147483648 encoded_bytes=1625280032 cgroup=576110592
+phase=2 complete ops_s=0.866118 sync_s=0.000000 total_s=0.866118 logical_processed=2147483648 encoded_bytes=0 cgroup=582766592
+errors=0 checksum=632fcec9e6b04bd8 file_allocated_bytes=1641549824 peak_RSS_KiB=96008 sampled_cgroup_peak=606257152
+exit_status=0
+WORKERS=8
+bits=17179869184 logical_bytes=2147483648 ram_bytes=67108864 disk_logical_bytes=2080374784 disk_reserved_bytes=1641545728 blocks=1984 workers=8 reserve_s=0.001073 cgroup_initial=507887616
+phase=0 complete ops_s=1.674758 sync_s=0.001879 total_s=1.676637 logical_processed=2147483648 encoded_bytes=1625280032 cgroup=576831488
+phase=1 complete ops_s=1.575775 sync_s=0.000658 total_s=1.576433 logical_processed=2147483648 encoded_bytes=1625280032 cgroup=576225280
+phase=2 complete ops_s=0.941611 sync_s=0.000000 total_s=0.941611 logical_processed=2147483648 encoded_bytes=0 cgroup=583864320
+errors=0 checksum=632fcec9e6b04bd8 file_allocated_bytes=1641549824 peak_RSS_KiB=100204 sampled_cgroup_peak=610414592
+exit_status=0
+WORKERS=9
+bits=17179869184 logical_bytes=2147483648 ram_bytes=67108864 disk_logical_bytes=2080374784 disk_reserved_bytes=1641545728 blocks=1984 workers=9 reserve_s=0.001410 cgroup_initial=508530688
+phase=0 complete ops_s=1.588520 sync_s=0.001209 total_s=1.589728 logical_processed=2147483648 encoded_bytes=1625280032 cgroup=576552960
+phase=1 complete ops_s=1.550785 sync_s=0.000618 total_s=1.551403 logical_processed=2147483648 encoded_bytes=1625280032 cgroup=576970752
+phase=2 complete ops_s=0.933904 sync_s=0.000000 total_s=0.933904 logical_processed=2147483648 encoded_bytes=0 cgroup=585236480
+errors=0 checksum=632fcec9e6b04bd8 file_allocated_bytes=1641549824 peak_RSS_KiB=104564 sampled_cgroup_peak=615088128
+exit_status=0
+WORKERS=10
+bits=17179869184 logical_bytes=2147483648 ram_bytes=67108864 disk_logical_bytes=2080374784 disk_reserved_bytes=1641545728 blocks=1984 workers=10 reserve_s=0.000936 cgroup_initial=508256256
+phase=0 complete ops_s=1.647697 sync_s=0.001097 total_s=1.648795 logical_processed=2147483648 encoded_bytes=1625280032 cgroup=576634880
+phase=1 complete ops_s=1.576349 sync_s=0.000598 total_s=1.576947 logical_processed=2147483648 encoded_bytes=1625280032 cgroup=577159168
+phase=2 complete ops_s=0.922981 sync_s=0.000000 total_s=0.922981 logical_processed=2147483648 encoded_bytes=0 cgroup=586006528
+errors=0 checksum=632fcec9e6b04bd8 file_allocated_bytes=1641549824 peak_RSS_KiB=108808 sampled_cgroup_peak=619171840
+exit_status=0
+WORKERS=12
+bits=17179869184 logical_bytes=2147483648 ram_bytes=67108864 disk_logical_bytes=2080374784 disk_reserved_bytes=1641545728 blocks=1984 workers=12 reserve_s=0.001012 cgroup_initial=508313600
+phase=0 complete ops_s=1.638629 sync_s=0.001221 total_s=1.639849 logical_processed=2147483648 encoded_bytes=1625280032 cgroup=577433600
+phase=1 complete ops_s=1.563615 sync_s=0.000607 total_s=1.564222 logical_processed=2147483648 encoded_bytes=1625280032 cgroup=577736704
+phase=2 complete ops_s=0.922161 sync_s=0.000000 total_s=0.922162 logical_processed=2147483648 encoded_bytes=0 cgroup=588136448
+errors=0 checksum=632fcec9e6b04bd8 file_allocated_bytes=1641549824 peak_RSS_KiB=117444 sampled_cgroup_peak=628240384
+exit_status=0

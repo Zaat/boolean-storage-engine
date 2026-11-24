@@ -1,0 +1,17 @@
+disk=31799996416 ram=3623878656 bits=283391000576 threads=4 chunk=8388608 direct=1 reserve_s=0.037607 cgroup_initial=505212928
+phase=0 progress_bytes=11249123328 elapsed=5.073 cgroup=539471872
+phase=0 progress_bytes=21869101056 elapsed=10.098 cgroup=539111424
+phase=0 progress_bytes=32705966080 elapsed=15.170 cgroup=1859723264
+phase=0 complete ops_s=15.831914 sync_s=0.003786 total_s=15.835701 cgroup=4137218048
+phase=1 progress_bytes=5158993920 elapsed=5.066 cgroup=4171407360
+phase=1 progress_bytes=11089739776 elapsed=10.087 cgroup=4170452992
+phase=1 progress_bytes=17330864128 elapsed=15.106 cgroup=4171456512
+phase=1 progress_bytes=24075304960 elapsed=20.141 cgroup=4171350016
+phase=1 progress_bytes=30249320448 elapsed=25.185 cgroup=4170653696
+phase=1 complete ops_s=26.764340 sync_s=0.002779 total_s=26.767119 cgroup=4136808448
+phase=2 progress_bytes=12079595520 elapsed=5.016 cgroup=4171685888
+phase=2 progress_bytes=19134414848 elapsed=10.040 cgroup=4170735616
+phase=2 progress_bytes=30316429312 elapsed=15.057 cgroup=4169920512
+phase=2 complete ops_s=16.396516 sync_s=0.000000 total_s=16.396516 cgroup=4136341504
+errors=0 checksum=062f3dc81d84bcd3 file_allocated_bytes=31800000512 peak_RSS_KiB=3573040 sampled_cgroup_peak=4174893056
+exit_status=0

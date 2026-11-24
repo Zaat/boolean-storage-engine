@@ -1,0 +1,10 @@
+#define main full_heap_main
+#include "hybrid_heap_v4_tight.c"
+#undef main
+#define BLOCKS 64
+#define UPDATES 32
+static uint64_t loc(uint64_t b,unsigned i){return (uint64_t)i*(BLK*8/UPDATES)+(mix(b*UPDATES+i+0x123456789ULL)%(BLK*8/UPDATES));}
+static void toggle(uint64_t *raw,uint64_t b,unsigned i){uint64_t k=loc(b,i);raw[k/64]^=1ULL<<(k%64);}
+static void init_pilot(uint64_t*raw,uint8_t *buf){for(uint64_t b=0;b<BLOCKS;b++){for(size_t j=0;j<WORDS;j++)raw[j]=orig(b*WORDS+j);encode(raw,WORDS,buf);io(buf,SLOT,b*SLOT,1);}if(fdatasync(fd))die("sync");}
+static uint64_t verify_pilot(uint64_t*raw,uint8_t*buf){uint64_t er=0;for(uint64_t b=0;b<BLOCKS;b++){io(buf,SLOT,b*SLOT,0);decode(raw,WORDS,buf);unsigned i=0;uint64_t k=loc(b,0);for(size_t j=0;j<WORDS;j++){uint64_t want=orig(b*WORDS+j);if(i<UPDATES&&j==k/64){want^=1ULL<<(k%64);if(++i<UPDATES)k=loc(b,i);}er+=__builtin_popcountll(raw[j]^want);}}return er;}
+int main(void){setvbuf(stdout,NULL,_IOLBF,0);char path[]="/mnt/data/heap_batch_pilot_XXXXXX";fd=mkstemp(path);if(fd<0)die("mkstemp");if(unlink(path))die("unlink");if(fcntl(fd,F_SETFL,fcntl(fd,F_GETFL)|O_DIRECT))die("O_DIRECT");int e=posix_fallocate(fd,0,BLOCKS*SLOT);if(e){errno=e;die("fallocate");}uint64_t *raw;uint8_t *buf;if(posix_memalign((void**)&raw,4096,BLK)||posix_memalign((void**)&buf,4096,SLOT))die("memalign");for(int method=0;method<2;method++){init_pilot(raw,buf);double t=now();uint64_t calls=0;if(method==0){for(unsigned i=0;i<UPDATES;i++)for(unsigned j=0;j<BLOCKS;j++){uint64_t b=(j*17+i*13)%BLOCKS;io(buf,SLOT,b*SLOT,0);decode(raw,WORDS,buf);toggle(raw,b,i);encode(raw,WORDS,buf);io(buf,SLOT,b*SLOT,1);calls+=2;}}else{for(uint64_t b=0;b<BLOCKS;b++){io(buf,SLOT,b*SLOT,0);decode(raw,WORDS,buf);for(unsigned i=0;i<UPDATES;i++)toggle(raw,b,i);encode(raw,WORDS,buf);io(buf,SLOT,b*SLOT,1);calls+=2;}}if(fdatasync(fd))die("sync");double sec=now()-t;uint64_t er=verify_pilot(raw,buf);printf("method=%s bits=%lu updates=%u time_s=%.6f io_calls=%"PRIu64" io_bytes=%"PRIu64" errors=%"PRIu64"\n",method?"grouped":"individual",(unsigned long)BLOCKS*BLK*8,BLOCKS*UPDATES,sec,calls,calls*SLOT,er);if(er)return 2;}free(raw);free(buf);close(fd);return 0;}
