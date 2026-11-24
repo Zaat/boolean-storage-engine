@@ -1,0 +1,8 @@
+init workers=4 bytes=41838182400 bits=334705459200 alloc=31949889536 index=20428800 seconds=26.627458
+ram_init logical=4789895168 payload=3655693024 padding_guard=0 seconds=1.436768 cgroup=4243869696
+queued depth=128 merge=1 reads=21538 requests=21300 seconds=0.867524 reads_per_s=24826.98 submitted_read_bytes=355188736 errors=0
+mixed_read trial=0 reads=24000 disk=21538 ram=2462 seconds=0.880696 per_s=27251.17 errors=0
+queued depth=128 merge=1 reads=21535 requests=21258 seconds=0.334660 reads_per_s=64348.90 submitted_read_bytes=354971648 errors=0
+mixed_read trial=1 reads=24000 disk=21535 ram=2465 seconds=0.337660 per_s=71077.45 errors=0
+invalid extent
+exit_status=2

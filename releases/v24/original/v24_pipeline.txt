@@ -1,0 +1,48 @@
+mode=base
+init workers=4 bytes=1073741824 bits=8589934592 alloc=819986432 index=524288 seconds=1.713302
+ram_init logical=67108864 payload=51210976 padding_guard=0 seconds=0.042699 cgroup=535150592
+queued depth=128 merge=1 reads=22565 requests=13515 seconds=1.021878 reads_per_s=22081.89 submitted_read_bytes=293942256 errors=0
+mixed_read trial=0 reads=24000 disk=22565 ram=1435 seconds=1.024940 per_s=23416.01 errors=0
+queued depth=128 merge=1 reads=22611 requests=13557 seconds=0.484607 reads_per_s=46658.38 submitted_read_bytes=294461440 errors=0
+mixed_read trial=1 reads=24000 disk=22611 ram=1389 seconds=0.485294 per_s=49454.56 errors=0
+parallel_write pipeline=0 q=128 workers=16 flips=3758 groups=3657 seconds=0.282078 flips_per_s=13322.55 direct=2753 fallback=1005 submitted_read_bytes=45711570 payload_write_bytes=12492436 writes=3657
+mixed_write flips=4000 disk=3758 ram=242 seconds=0.284541 per_s=14057.71 ram_direct=176 ram_fallback=66
+verify bits=9126805504 seconds=0.840639 errors=0 flips_consumed=4000 peak_RSS_KiB=75712 cgroup=592191488
+final disk_alloc=822779904 ram_payload=51215136 index=589824
+exit_status=0
+mode=pipe
+init workers=4 bytes=1073741824 bits=8589934592 alloc=819986432 index=524288 seconds=2.316382
+ram_init logical=67108864 payload=51210976 padding_guard=0 seconds=0.026436 cgroup=534900736
+queued depth=128 merge=1 reads=22565 requests=13515 seconds=0.658813 reads_per_s=34250.99 submitted_read_bytes=293942256 errors=0
+mixed_read trial=0 reads=24000 disk=22565 ram=1435 seconds=0.659352 per_s=36399.39 errors=0
+queued depth=128 merge=1 reads=22611 requests=13557 seconds=0.579352 reads_per_s=39028.09 submitted_read_bytes=294461440 errors=0
+mixed_read trial=1 reads=24000 disk=22611 ram=1389 seconds=0.579946 per_s=41383.18 errors=0
+parallel_write pipeline=1 q=128 workers=16 flips=3758 groups=3657 seconds=0.296899 flips_per_s=12657.52 direct=2753 fallback=1005 submitted_read_bytes=45711570 payload_write_bytes=12492436 writes=3657
+mixed_write flips=4000 disk=3758 ram=242 seconds=0.300053 per_s=13330.98 ram_direct=176 ram_fallback=66
+verify bits=9126805504 seconds=0.835515 errors=0 flips_consumed=4000 peak_RSS_KiB=75784 cgroup=592629760
+final disk_alloc=822779904 ram_payload=51215136 index=589824
+exit_status=0
+mode=base
+init workers=4 bytes=1073741824 bits=8589934592 alloc=819986432 index=524288 seconds=2.152108
+ram_init logical=67108864 payload=51210976 padding_guard=0 seconds=0.024332 cgroup=535465984
+queued depth=128 merge=1 reads=22565 requests=13515 seconds=0.380572 reads_per_s=59292.37 submitted_read_bytes=293942256 errors=0
+mixed_read trial=0 reads=24000 disk=22565 ram=1435 seconds=0.381211 per_s=62957.24 errors=0
+queued depth=128 merge=1 reads=22611 requests=13557 seconds=0.567319 reads_per_s=39855.89 submitted_read_bytes=294461440 errors=0
+mixed_read trial=1 reads=24000 disk=22611 ram=1389 seconds=0.573820 per_s=41824.96 errors=0
+parallel_write pipeline=0 q=128 workers=16 flips=3758 groups=3657 seconds=0.261060 flips_per_s=14395.13 direct=2753 fallback=1005 submitted_read_bytes=45711570 payload_write_bytes=12492436 writes=3657
+mixed_write flips=4000 disk=3758 ram=242 seconds=0.263219 per_s=15196.45 ram_direct=176 ram_fallback=66
+verify bits=9126805504 seconds=0.930362 errors=0 flips_consumed=4000 peak_RSS_KiB=75792 cgroup=593289216
+final disk_alloc=822779904 ram_payload=51215136 index=589824
+exit_status=0
+mode=pipe
+init workers=4 bytes=1073741824 bits=8589934592 alloc=819986432 index=524288 seconds=2.281707
+ram_init logical=67108864 payload=51210976 padding_guard=0 seconds=0.020138 cgroup=534917120
+queued depth=128 merge=1 reads=22565 requests=13515 seconds=1.172788 reads_per_s=19240.47 submitted_read_bytes=293942256 errors=0
+mixed_read trial=0 reads=24000 disk=22565 ram=1435 seconds=1.176601 per_s=20397.74 errors=0
+queued depth=128 merge=1 reads=22611 requests=13557 seconds=0.591859 reads_per_s=38203.33 submitted_read_bytes=294461440 errors=0
+mixed_read trial=1 reads=24000 disk=22611 ram=1389 seconds=0.596203 per_s=40254.73 errors=0
+parallel_write pipeline=1 q=128 workers=16 flips=3758 groups=3657 seconds=0.288388 flips_per_s=13031.07 direct=2753 fallback=1005 submitted_read_bytes=45711570 payload_write_bytes=12492436 writes=3657
+mixed_write flips=4000 disk=3758 ram=242 seconds=0.291961 per_s=13700.44 ram_direct=176 ram_fallback=66
+verify bits=9126805504 seconds=0.970841 errors=0 flips_consumed=4000 peak_RSS_KiB=75704 cgroup=596824064
+final disk_alloc=822779904 ram_payload=51215136 index=589824
+exit_status=0
