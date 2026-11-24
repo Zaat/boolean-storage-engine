@@ -1,14 +1,47 @@
 # Boolean Storage Engine
 
-Experimental Linux x86-64 compressed, mutable Boolean storage. The primary goal is **400,000,000,000 physically backed, individually addressable bits**, with fast point reads/writes and bulk modification under constrained RAM and disk. No lazy inversion or generated-value substitution in physical capacity tests.
+**A compact, mutable Boolean store for constrained RAM and disk.**
 
-## Current milestone
+The research goal is to physically store, individually address and rapidly modify **400 billion Booleans**. The engine combines lossless encoding, packed physical extents, a volatile RAM arena and SIMD processing and grouped I/O. It never substitutes generated values or lazy inversion for physically stored data.
 
-**373,561,491,456 bits** verified in V31 (32 KiB blocks) before and after a full physical inversion, exceeding V30 by 461,373,440 bits. See [V31 release and evidence](releases/v31/README.md). V24 previously exceeded V15 by 24,117,248 bits. V25 added physical SIMD bulk inversion; V26 added optional aligned AIO and buffered inversion. V27 adds packed RAM allocation and compaction, verified at 38.65B with two physical inversions; no new capacity record. See [V24 raw log](releases/v24/original/v24_full.txt) and [V27 notes](releases/v27/README.md). V28 adds automatic resource planning and verified 370.33B through a full physical inversion; see [V28 notes](releases/v28/README.md). V29 adds tunable verification windows and optional sparse index synchronization; 372.337B fully inverted and verified. See [V29 notes](releases/v29/README.md). The workload is compressible; 400B arbitrary bits require 50 GB before overhead.
+[Architecture](docs/ARCHITECTURE.md) · [Benchmarks](docs/BENCHMARKS.md) · [Quick start](#quick-start) · [Release notes](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md)
+
+![Capacity progression: V28 370.332B, V29 372.337B, V30 373.100B, V31 373.561B; 93.39% of the 400B target](docs/assets/capacity.svg)
+
+## Where we stand
+
+| Metric | Verified result | Evidence |
+|---|---:|---|
+| **All-time capacity with physical inversion** | **373,561,491,456 bits** | [V31 full run](releases/v31/original/full32.txt) |
+| Goal completion | 93.3904% | 400B target |
+| Historical bulk speed record | 20.709 logical Gbit/s | [V14](releases/v14/README.md) |
+| Current experimental release | V32 | [Results and limitations](releases/v32/README.md) |
+
+V32 reduces scheduling workspace and improves mean bulk inversion throughput by **9–11%** in four matched comparisons. Its partial-read writer reduces submitted read bytes by **69.84%**, but is slower on the tested local storage. Both are opt-in. A near-capacity V32 attempt stopped at its memory-headroom guard before completing inversion; V31 remains the record.
+
+> **Research status:** These results use a specific compressible workload, not arbitrary random data. 400B incompressible bits require 50 GB before overhead. RAM-only extents are volatile; clean disk synchronization is not crash atomicity. The engine is a single-owner experimental benchmark, not a production database.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Logical bit address] --> B[Compact block index]
+    B --> C[Disk-backed extents]
+    B --> D[Authoritative RAM arena]
+    C --> E[Lossless block codec]
+    D --> E
+    E --> F[Read / physical update]
+```
+
+- **Packed representation:** independently encoded blocks with raw fallback, 8-byte extent entries and 16/32 KiB block geometries.
+- **Physical mutation:** change encoded bits directly where possible; otherwise decode, modify and re-encode. SIMD inversion rewrites the data, not a flag.
+- **Resource awareness:** automatic initial tier sizing, reclaimable RAM holes, bounded workspaces and explicit memory guards.
+
+Read the [architecture guide](docs/ARCHITECTURE.md) for the ownership, layout and I/O details.
 
 ## Quick start
 
-Linux x86-64, GCC, pthreads, OpenMP, Linux AIO and CPU support for AVX-512/BMI2 (including VPOPCNTDQ for current code). Use only fresh disposable backing paths. The benchmark is research code, not a production storage service. RAM-exclusive pages are volatile; clean-close persistence is not crash atomicity.
+**Requirements:** Linux x86-64, GCC, pthreads, OpenMP, Linux AIO and AVX-512/BMI2 with VPOPCNTDQ. Use fresh disposable backing files only.
 
 ```sh
 make build
@@ -16,8 +49,37 @@ make test
 make smoke
 ```
 
-The current build uses `src/` (V31, optional 32 KiB capacity build, streaming initialization, resource-aware sizing, packed RAM arena and proven V25 bulk scheduler by default). Historical artifacts are in `releases/`, including original source and logs; `formatted/` contains whitespace-only C/header views where token checks passed. Use the original per-release notes for exact historical commands. See [architecture](docs/ARCHITECTURE.md), [benchmark methodology](docs/BENCHMARKS.md), [release history](CHANGELOG.md), and [legacy recovery inventory](docs/LEGACY_RECOVERY.md).
+Run a small 16 KiB-format experiment in a temporary directory:
 
-## Next milestone
+```sh
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+./build/v32hybrid 16 4 "$work/store.bin"
+```
 
-V32: improve bulk throughput and cold point updates; assess authorized resource expansion and storage overhead. 400B remains the objective.
+The arguments are logical disk MiB, logical RAM MiB and backing path. See [configuration and reproducibility](docs/USAGE.md) for the 32 KiB build, optional paths and automatic resource planning.
+
+<details>
+<summary><strong>Repository map and evidence</strong></summary>
+
+| Path | Purpose |
+|---|---|
+| [`src/`](src/) | Maintained, formatted native research code and tests |
+| [`releases/`](releases/) | Numbered snapshots, source, raw benchmark logs and SHA-256 manifests |
+| [`legacy/`](legacy/) | Earlier bucket/hybrid families; recovered text with provenance |
+| [`docs/`](docs/) | Design, methodology, limits, roadmap and release procedures |
+| [`CHANGELOG.md`](CHANGELOG.md) | Chronological development history |
+
+Historical source and raw measurements remain unchanged. The [`original/`](releases/v32/original/) snapshot is the reproducibility reference; historical `formatted/` views are separate. GitHub Actions builds the engine and runs tests when the runner's CPU supports the required ISA. A compile-only run is not runtime verification.
+
+</details>
+
+## Explore the project
+
+| Start here | For deeper reading |
+|---|---|
+| [Design and data flow](docs/ARCHITECTURE.md) | [Code navigation and conventions](docs/CODE_GUIDE.md) |
+| [Results and records](docs/BENCHMARKS.md) | [Release evidence and methodology](releases/v32/README.md) |
+| [400B roadmap](docs/ROADMAP.md) | [Archive status](docs/ARCHIVE_STATUS.md) · [Legacy recovery](docs/LEGACY_RECOVERY.md) |
+
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)

@@ -1,19 +1,77 @@
-# Benchmark methodology
+# Benchmarks and evidence
 
-Keep raw logs, exact source, build flags, seed/data distribution, environment limits, worker counts, logical capacity, allocated bytes, RSS/cgroup peak and timing. Distinguish logical throughput from filesystem-submitted bytes and actual device traffic. Label cold/direct, buffered/cache-resident, independent and batched access separately. Compare matched repeated trials when possible; historical cross-session numbers are not controlled comparisons. Record all failures and timeouts.
+[Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Reproduction](USAGE.md) · [Release history](../CHANGELOG.md)
 
-A capacity claim requires initialization, physical modification and complete readback, with zero errors. Newer hybrid tests also check randomized reads/writes and complete post-update scans. Clean reopen verifies persistent disk data only, not volatile RAM or power-loss safety. Do not run huge allocation tests on shared or production machines.
+## Records
 
-V24 record: `releases/v24/original/v24_full.txt`. V25's incomplete larger SIMD attempt remains in the logs. No historical benchmark has been rerun by this packaging operation.
+| Category | Result | Evidence |
+|---|---:|---|
+| Fully verified capacity, including physical inversion | **373,561,491,456 bits** | [V31](../releases/v31/README.md) |
+| Historical logical bulk throughput | **20.709 Gbit/s** | [V14](../releases/v14/README.md), 372B run |
+| V32 near-capacity attempt | 373,586,657,280 bits materialized; incomplete inversion | [V32 raw log](../releases/v32/original/full32.txt) |
 
-V26: see [release methodology and raw results](../releases/v26/README.md). Direct AIO and buffered wave paths passed complete readback, with explicit post-inversion reopen checks in final smoke tests. Report order effects and both arithmetic and time-weighted rates; do not promote a peak trial to a sustained record. Capacity record remains V24.
+![Recent verified capacity progression](assets/capacity.svg)
 
-V27: see [release notes](../releases/v27/README.md). Four matched RAM allocator trials, larger out-of-core comparison, stress test and failed offset-width attempt retained. No new capacity record.
+### Recent full-inversion capacity
 
-V28: [release notes](../releases/v28/README.md), automatic plan, 370.33B verified before and after physical inversion; failed timeout attempt retained. No matched speed comparison or new capacity record.
+| Release | Booleans | Outcome |
+|---|---:|---|
+| [V28](../releases/v28/README.md) | 370,331,877,376 | Complete |
+| [V29](../releases/v29/README.md) | 372,336,754,688 | Complete |
+| [V30](../releases/v30/README.md) | 373,100,118,016 | Complete |
+| [V31](../releases/v31/README.md) | 373,561,491,456 | Complete |
+| [V32](../releases/v32/README.md) | 373,586,657,280 | Pre-inversion verification only; excluded from record |
 
-V29: [release notes](../releases/v29/README.md), 372.337B verified before and after physical inversion; matched AIO, verifier and sparse-index comparisons. AIO regressed; sparse synchronization opt-in. No all-time capacity record.
+## Latest matched comparisons — V32
 
-V30: [release notes](../releases/v30/README.md), new all-time capacity record 373,100,118,016 bits with full physical inversion and complete before/after readback; first attempt stopped at the bulk headroom guard, second passed at identical capacity. Matched initializer evidence and exact file hashes archived.
+Four counterbalanced bulk trials at 36.51B bits (two per geometry, two inversion methods per trial). All 12 readbacks passed.
 
-V31: [release notes](../releases/v31/README.md), 373,561,491,456-bit new physical capacity record with 32 KiB blocks, full physical inversion and two complete zero-error readbacks. Entropy audit and mapped I/O experiment archived. 16 KiB remains default for ordinary use.
+| Logical bulk rate | Previous buffered | Streaming | Change |
+|---|---:|---:|---:|
+| 16 KiB | 7.166 Gbit/s | 7.832 Gbit/s | +9.30% |
+| 32 KiB | 6.711 Gbit/s | 7.458 Gbit/s | +11.12% |
+
+Four separate 32 KiB point-update comparisons at the same size:
+
+| Metric | Whole-block writer | Partial-read writer |
+|---|---:|---:|
+| Mean disk updates/s | 9,480 | 3,924 |
+| Submitted read bytes | 93,048,643 | 28,064,625 |
+| Submitted payload writes | 25,018,931 | 25,018,931 |
+
+Both paths remain opt-in. Read the [V32 release notes](../releases/v32/README.md) for limitations, raw logs and commands. These figures are not measured physical SSD traffic or absolute speed records.
+
+## How to interpret a result
+
+| Metric | Meaning |
+|---|---|
+| Logical capacity | Individually addressable, physically backed bits; RAM/disk cache is not counted twice |
+| Logical throughput | Logical bits inverted per second, not raw device bandwidth |
+| Submitted I/O | Bytes requested from the OS; not SSD/NAND writes or physical reads |
+| Cold/direct vs buffered | Separate access modes; cached and batched results are labeled |
+| Peak RSS and cgroup | Process memory and total charged memory are different measures |
+
+A new full-inversion record requires initialization, physical point modifications, complete readback, physical inversion and a second complete readback with zero errors. Clean reopen checks disk persistence, not volatile RAM recovery or crash safety. Earlier record protocols may differ; historical comparisons are not controlled matched experiments.
+
+<details>
+<summary><strong>Reproducibility and reporting protocol</strong></summary>
+
+- Preserve exact source, build flags, raw logs, seed/distribution, worker counts and environment limits.
+- Record logical capacity, actual allocation, RSS/cgroup peak, I/O bytes, timing and every error/timeout.
+- Compare matched repeated trials with counterbalanced order where possible. Report arithmetic means and time-weighted rates when relevant; do not promote a peak trial to sustained throughput.
+- Keep both successful and failed experiments. Do not rerun huge allocations on shared or production storage.
+- V25's incomplete larger SIMD run, V27's failed offset-width experiment, V28's timeout, V30's first headroom-guard abort, and V32's headroom-guard abort remain archived. Historical snapshots are not claimed to have been rerun by packaging.
+
+</details>
+
+## Earlier experimental evidence
+
+| Release | Key evidence |
+|---|---|
+| [V24](../releases/v24/README.md) | Previous compact-index record; [raw log](../releases/v24/original/v24_full.txt) |
+| [V26](../releases/v26/README.md) | Aligned AIO and buffered waves; reopen tests, counterbalanced rates |
+| [V27](../releases/v27/README.md) | Four allocator trials, out-of-core comparison, stress tests |
+| [V28](../releases/v28/README.md) | Automatic plan and full inversion, timeout retained |
+| [V29](../releases/v29/README.md) | Matched AIO, verifier and sparse-index comparisons; regressions retained |
+| [V30](../releases/v30/README.md) | Matched initializer time/memory and exact image hashes |
+| [V31](../releases/v31/README.md) | Entropy audit, geometry and mapped I/O comparisons |

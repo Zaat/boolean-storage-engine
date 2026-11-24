@@ -3,7 +3,8 @@
 #include <assert.h>
 
 int main(int argc, char **argv) {
-    if (argc != 3) return 2;
+    if (argc != 3)
+        return 2;
     setenv("V9_ENTROPY", "1", 1);
     uint64_t bytes = 32ULL << 20;
     stream21(argv[1], bytes, 4);
@@ -24,28 +25,33 @@ int main(int argc, char **argv) {
     v19_close(b);
 
     // Full-width offsets, deliberately unsorted, tied offsets use page ID.
-    E entries[] = {{(1ULL<<42)+128, 16}, {32, 16}, {(1ULL<<47)+8, 16}, {32, 16}, {1ULL<<40, 16}};
+    E entries[] = {
+        {(1ULL << 42) + 128, 16}, {32, 16}, {(1ULL << 47) + 8, 16}, {32, 16}, {1ULL << 40, 16}};
     S fake = {0};
     fake.e = entries;
-    Order30 order[] = {0,1,2,3,4};
+    Order30 order[] = {0, 1, 2, 3, 4};
     ORDER_SORT(order, 5, &fake);
-    Order30 expected[] = {1,3,4,0,2};
+    Order30 expected[] = {1, 3, 4, 0, 2};
     assert(sizeof(Order30) == 4 && !memcmp(order, expected, sizeof(order)));
 
     uint64_t cases = 0;
-    for (uint64_t avail=64; avail<=8192; avail*=2) {
-        for (uint64_t reserve=64; reserve<=512; reserve*=2) {
-            for (uint64_t cap=16; cap<=16384; cap*=4) {
-                uint64_t n = ram_mib30(avail*MIB28, reserve*MIB28, cap, .764);
-                assert(n<=cap);
-                if (n) assert(n*MIB28*(.764+sizeof(E)/(double)PS)+reserve*MIB28<=avail*MIB28);
-                else assert(avail<=reserve);
+    for (uint64_t avail = 64; avail <= 8192; avail *= 2) {
+        for (uint64_t reserve = 64; reserve <= 512; reserve *= 2) {
+            for (uint64_t cap = 16; cap <= 16384; cap *= 4) {
+                uint64_t n = ram_mib30(avail * MIB28, reserve * MIB28, cap, .764);
+                assert(n <= cap);
+                if (n)
+                    assert(n * MIB28 * (.764 + sizeof(E) / (double)PS) + reserve * MIB28 <=
+                           avail * MIB28);
+                else
+                    assert(avail <= reserve);
                 cases++;
             }
         }
     }
-    assert(!ram_mib30(128*MIB28, 64*MIB28, 100, 0));
-    assert(!ram_mib30(128*MIB28, 64*MIB28, 100, 1.1));
-    printf("compact_order bytes=%zu cases=5 replan_cases=%lu boundary_cases=2 errors=0\n",sizeof(Order30),cases);
+    assert(!ram_mib30(128 * MIB28, 64 * MIB28, 100, 0));
+    assert(!ram_mib30(128 * MIB28, 64 * MIB28, 100, 1.1));
+    printf("compact_order bytes=%zu cases=5 replan_cases=%lu boundary_cases=2 errors=0\n",
+           sizeof(Order30), cases);
     return 0;
 }

@@ -1,0 +1,30 @@
+# Code guide
+
+[Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Contributing](../CONTRIBUTING.md)
+
+## Read the engine in this order
+
+| Module | Responsibility |
+|---|---|
+| [`v32_hybrid.c`](../src/v32_hybrid.c) | Latest benchmark entry point, physical tier setup, mutation and readback orchestration |
+| [`v24_native.h`](../src/v24_native.h) | Packed extents, index, cache and allocator invariants |
+| [`hybrid_v18.c`](../src/hybrid_v18.c), [`v18_point.h`](../src/v18_point.h) | Base codec and compressed point access |
+| [`v27_ram.h`](../src/v27_ram.h) | RAM arena initialization and compaction |
+| [`v28_budget.h`](../src/v28_budget.h), [`v30_init.h`](../src/v30_init.h) | Resource planning and streaming initialization |
+| [`v25_bulk.h`](../src/v25_bulk.h), [`v32_bulk.h`](../src/v32_bulk.h) | Default and experimental bulk schedulers |
+| [`v29_write.h`](../src/v29_write.h), [`v32_write.h`](../src/v32_write.h) | Optional direct/sparse and partial-read mutation paths |
+| [`v32_write_test.c`](../src/v32_write_test.c) | Locator correctness and repeated update/reopen tests |
+
+The versioned headers and include-based composition preserve experimental lineage. A clean public API and decomposition into independent translation units are planned engineering work, not part of the formatting change.
+
+## Style and comments
+
+- Use the repository's **ClangFormat** configuration: four spaces, 100-column target, readable control flow, no include reordering or automatic splitting of log strings.
+- Explain *why*, especially extent ownership, synchronization order, bounds, on-disk compatibility, fallback paths and safety guards. Avoid narrating obvious assignments.
+- Document input units, output meaning, ownership and failure behavior when non-obvious. Mark measured bytes as logical, submitted or physical device traffic.
+- Avoid mixing broad formatting changes with behavior changes. Compare source tokens, preprocess active configurations, compile and rerun runtime tests. Assertions may report different source lines or expression whitespace after formatting.
+- Preserve exact `releases/*/original/` evidence; do not retroactively format historical source/logs. Formatting applies to maintained code and explicitly labeled presentation copies only.
+
+## Documentation standard
+
+Lead with the verified result and decision. Use a short overview, descriptive headings, compact tables and meaningful diagrams. Keep methods, raw logs, assumptions, negative findings, reproduction commands and caveats reachable from the summary. Use bold/italics sparingly, avoid decorative badges and avoid unsupported performance claims. Update a capacity visualization only after the full verification gate passes.
