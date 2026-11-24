@@ -21,6 +21,13 @@
       "approved_for_tag": true,
       "runtime_verified": true,
       "verification": "PR #5; Linux 372,336,754,688-bit full physical inversion and two complete readbacks, zero errors; four matched tests per AIO, verifier and sparse sync; repeated transactions, 320 codec, 5,120 arena, 498 budget checks. GitHub Actions run 45372923050 passed actual runtime smoke and regression tests. 45 archived checksums."
+    },
+    {
+      "version": "v30",
+      "commit": "65ed0be8853fcaff488fc7e0c95d8eee7267a08a",
+      "approved_for_tag": true,
+      "runtime_verified": true,
+      "verification": "PR #7; Linux full physical inversion and before/after readback of 373,100,118,016 bits, zero errors, no new OOM events; four byte-identical matched initializer trials, 194 replan/boundary checks, full regression suite passed. GitHub Actions run 45374718742 compiled successfully but runtime skipped because runner lacked required ISA. 48 archived SHA-256 entries."
     }
   ]
 }
