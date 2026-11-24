@@ -13,3 +13,5 @@
 - Create transfer chunks, patches, benchmark backing files and other disposable artifacts in a dedicated task-specific temporary directory, not Downloads or Desktop. Track the exact files created and arrange cleanup on success and failure.
 - Preserve source, documentation, raw benchmark logs and checksums in the repository before removing their temporary copies. Verify the remote commit or tag and a clean working tree before cleaning up transfer files.
 - Delete only task-owned temporary files and directories; never sweep unrelated user files. If a failure requires retaining a temporary artifact, report its exact location and purpose. Include cleanup verification in the end-of-task checklist.
+
+- Prefer moving task-owned files to the operating system Trash (or Recycle Bin) when available. Permanent deletion is acceptable when the available tools do not support Trash. Never automatically empty the Trash.
