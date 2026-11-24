@@ -1,0 +1,88 @@
+# Release history
+
+Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
+
+## [V25](releases/v25/README.md)
+
+Native SIMD physical bulk inversion; V24 capacity remains the record.
+
+## [V24](releases/v24/README.md)
+
+Compact index; 373,024,620,544 bits verified, all-time capacity record.
+
+## [V23](releases/v23/README.md)
+
+Native unified volatile RAM and disk; 369.37B verified.
+
+## [V22](releases/v22/README.md)
+
+Parallel writes; 326.42B disk-only verified.
+
+## [V21](releases/v21/README.md)
+
+Queued I/O and parallel initialization; 274.88B disk-only verified.
+
+## [V20](releases/v20/README.md)
+
+Native disk streaming and out-of-core readback; 68.72B verified.
+
+## [V19](releases/v19/README.md)
+
+Native packed backend, direct write-back and exclusive tier migration prototype.
+
+## [V18](releases/v18/README.md)
+
+SIMD indexing and packed helper storage.
+
+## [V17](releases/v17/README.md)
+
+Compressed persistent helper and mixed backends.
+
+## [V16](releases/v16/README.md)
+
+Initial automatic I/O budgeting and sharded helper prototype.
+
+## [V15](releases/v15/README.md)
+
+Memory-aware buffers and original-slot reclamation; 373,000,503,296 bits verified.
+
+## [V14](releases/v14/README.md)
+
+Shared caching and grouped writes; 372B verification; interrupted 373B attempt retained.
+
+## [V13](releases/v13/README.md)
+
+Shared resources, extent reuse and reader scaling; 372B verification.
+
+## [V12](releases/v12/README.md)
+
+Parallel writers and full post-update verification.
+
+## [V11](releases/v11/README.md)
+
+Indexed point access and direct compressed-bit modification; 371B verification.
+
+## [V10](releases/v10/README.md)
+
+Indexed LRU and grouped updates; adaptive persistent state-store research.
+
+## [V9](releases/v09/README.md)
+
+Entropy codec, packed sub-blocks and 370B verification.
+
+## [V8](releases/v08/README.md)
+
+Sub-block caching and grouped I/O; 366B verification; experimental entropy coding.
+
+## [V7](releases/v07/README.md)
+
+Configurable AIO and cache; 365B verification and 20 Gbit/s logical modification.
+
+## [V6](releases/v06/README.md)
+
+Packed variable extents and compressed RAM; 360B verification; AIO and extent caching.
+
+## [V5](releases/v05/README.md)
+
+Packed masks and signs; 340B verification; worker and cache experiments.
+

@@ -1,0 +1,12 @@
+# Archive status
+
+- 21 numbered release snapshots (V5–V25), plus V10-R research.
+- 236 original-file entries, including dependencies repeated across snapshots.
+- 94 C/C++ source/header copies passed the conservative lexical whitespace check; 0 retained original formatting because the check failed.
+- Historical Python files are unchanged. Clang-format is not installed in the reconstruction environment; repository includes configuration for future standard formatting.
+- Tags are reconstructed snapshots, not fabricated historical commits.
+- Older-chat sources are inventoried separately; raw download denied in this session.
+
+## Packaging validation
+
+The formatted V25 source compiled locally and passed the 320 codec round trips plus a fresh 167,772,160-bit hybrid smoke run (48,000 sampled reads, 4,000 flips, three full readback passes). See `V25_PACKAGING_SMOKE.txt`. Other archival versions were not rerun.
