@@ -46,3 +46,7 @@ Both complete passes, zero errors/relocations/base-file allocation growth. Model
 ## Next gate
 
 Keep legacy B1 untouched. Prioritize inexpensive fast transition coding for B2b/B2c (physically recompress inverted words for equivalent workload, do not claim anchor-only inversion as same), then parallel initialization/inversion with bounded I/O, grouped reads and compact microblock index. Preserve 4 KiB adaptive as practical correlated/mixed baseline and 64 KiB as density-oriented option. For B4 get real independent dataset with manifest, source universe and hashes; assess arbitrary region alignment. Assess capacity planning and time budget before progressive larger synthetic tests. Don't promote solely on compression ratio: compare actual total time, write traffic, memory, pool saturation and full verification. Original goal 400B legacy and V99 -> 1.0 graduation remains unchanged unless user separately revises it.
+
+## Project-goal tracking
+
+See the mandatory [release progress scorecard](../../docs/PROGRESS.md) and [active roadmap](../../docs/ROADMAP.md). Official B1 record remains 375,004,332,032 (99.7352% of 376B; 93.7511% of 400B), unchanged by V47. Secondary capacity records and projections are kept separate. Future releases must update both documents in their inherited branch.
