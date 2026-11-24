@@ -1,0 +1,5 @@
+requested_bits=340000000000 stored_bits=340007059456 ram_bytes=3145728000 disk_reserved=30746214400 workers=10
+phase=0 seconds=26.081325 ops=26.079465 encoded=30285673064 write=30746214400 read=0 logical_Gbps=13.036 backing_write_Gbps=9.431 modes=0/37532/0 errors=0
+phase=1 seconds=25.124443 ops=25.123691 encoded=30285673064 write=30746214400 read=30746214400 logical_Gbps=13.533 backing_write_Gbps=9.790 modes=0/37532/0 errors=0
+phase=2 seconds=14.240129 ops=14.240129 encoded=0 write=0 read=30746214400 logical_Gbps=23.877 backing_write_Gbps=0.000 modes=0/0/0 errors=0
+total_seconds=65.446339 allocated=30746218496 peak_RSS_KiB=3115016 errors=0

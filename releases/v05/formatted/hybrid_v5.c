@@ -1,0 +1,263 @@
+#define _GNU_SOURCE
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <pthread.h>
+#include <sys/stat.h>
+#include <sys/resource.h>
+#include <sys/mman.h>
+#include <immintrin.h>
+#include <time.h>
+#include <stdatomic.h>
+#include <errno.h>
+#define BLK (1UL<<20)
+#define W (BLK/8)
+#define MASK (W/8)
+#define SLOT (800UL<<10)
+#define BATCH 4
+static uint64_t blocks,ramblocks, *heap;
+static int fd,phase,nt;
+static atomic_ulong errors,encoded,written,readbytes;
+static atomic_uint modes[3];
+static double now(){
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC,&t);
+    return t.tv_sec+t.tv_nsec*1e-9;
+}
+static uint64_t mix(uint64_t x){
+    x+=0x9e3779b97f4a7c15ULL;
+    x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;
+    x=(x^(x>>27))*0x94d049bb133111ebULL;
+    return x^(x>>31);
+}
+static uint64_t orig(uint64_t i){
+    uint64_t x=mix(i);
+    return ((x&3)==0)?((x&4)?UINT64_MAX:0):x;
+}
+static void die(const char *s){
+    perror(s);
+    exit(1);
+}
+// Header: mode, literal count, sign-byte count, reserved. Then masks, signs, literals.
+// All values supported; return RAW if compression is not worthwhile.
+size_t encode(const uint64_t *p,uint8_t *out,uint64_t *lit,uint8_t *sign){
+    uint32_t *h=(uint32_t*)out;
+    uint8_t *mask=out+16;
+    size_t k=0,b=0;
+    const __m512i zero=_mm512_setzero_si512(),ones=_mm512_set1_epi64(-1);
+    memset(sign,0,MASK+1);
+    for(size_t j=0;j<W;j+=8){
+        __m512i v=_mm512_loadu_si512(p+j);
+        unsigned z=_mm512_cmpeq_epi64_mask(v,zero),o=_mm512_cmpeq_epi64_mask(v,ones),u=z|o,l=255^u;
+        mask[j/8]=l;
+        unsigned s=_pext_u32(o,u);
+        unsigned shift=b&7;
+        uint16_t bits=s<<shift;
+        sign[b/8]|=bits;
+        sign[b/8+1]|=bits>>8;
+        b+=__builtin_popcount(u);
+        _mm512_mask_compressstoreu_epi64(lit+k,l,v);
+        k+=__builtin_popcount(l);
+    }
+    size_t sb=(b+7)/8, off=(16+MASK+sb+7)&~7UL, n=off+k*8;
+    if(k==0 && (b==W)){
+        int uniform=1;
+        uint64_t x=p[0];
+        for(size_t j=1;j<W;j++)if(p[j]!=x){
+            uniform=0;
+            break;
+        }
+        if(uniform){
+            h[0]=2;
+            h[1]=x!=0;
+            h[2]=0;
+            h[3]=0;
+            return 16;
+        }
+    }
+    if(n>=BLK+16){
+        h[0]=0;
+        h[1]=h[2]=h[3]=0;
+        memcpy(out+16,p,BLK);
+        return BLK+16;
+    }
+    h[0]=1;
+    h[1]=k;
+    h[2]=sb;
+    h[3]=0;
+    memcpy(out+16+MASK,sign,sb);
+    memset(out+16+MASK+sb,0,off-16-MASK-sb);
+    memcpy(out+off,lit,k*8);
+    return n;
+}
+void decode(const uint8_t *in,uint64_t *p){
+    const uint32_t *h=(const uint32_t*)in;
+    if(h[0]==0){
+        memcpy(p,in+16,BLK);
+        return;
+    }
+    if(h[0]==2){
+        memset(p,h[1]?255:0,BLK);
+        return;
+    }
+    const uint8_t *mask=in+16,*sign=mask+MASK;
+    const uint64_t *lit=(const uint64_t*)(in+((16+MASK+h[2]+7)&~7UL));
+    size_t k=0,b=0;
+    const __m512i ones=_mm512_set1_epi64(-1);
+    for(size_t j=0;j<W;j+=8){
+        unsigned l=mask[j/8],u=255^l;
+        unsigned bits=sign[b/8]|((unsigned)sign[b/8+1]<<8);
+        unsigned o=_pdep_u32(bits>>(b&7),u);
+        __m512i v=_mm512_maskz_mov_epi64(o,ones);
+        v=_mm512_mask_expandloadu_epi64(v,l,lit+k);
+        _mm512_storeu_si512(p+j,v);
+        k+=__builtin_popcount(l);
+        b+=__builtin_popcount(u);
+    }
+}
+// Physically invert every stored value: signs and literal payloads, not a lazy flag.
+static size_t invert_encoded(uint8_t *slot){
+    uint32_t *h=(uint32_t*)slot;
+    if(h[0]==2){
+        h[1]^=1;
+        return 16;
+    }
+    if(h[0]==0){
+        uint64_t *p=(uint64_t*)(slot+16);
+        for(size_t j=0;j<W;j++)p[j]=~p[j];
+        return BLK+16;
+    }
+    size_t count=h[1],sb=h[2],off=(16+MASK+sb+7)&~7UL;
+    uint8_t *sign=slot+16+MASK;
+    for(size_t j=0;j<sb;j++)sign[j]=~sign[j];
+    if((W-count)&7)sign[sb-1]&=(1U<<((W-count)&7))-1;
+    uint64_t *p=(uint64_t*)(slot+off);
+    for(size_t j=0;j<count;j++)p[j]=~p[j];
+    return off+count*8;
+}
+static void io(void *p,size_t n,uint64_t off,int wr){
+    size_t d=0;
+    while(d<n){
+        ssize_t r=wr?pwrite(fd,(char*)p+d,n-d,off+d):pread(fd,(char*)p+d,n-d,off+d);
+        if(r<0&&errno==EINTR)continue;
+        if(r<=0){
+            if(!r)errno=EIO;
+            die(wr?"pwrite":"pread");
+        }
+        d+=r;
+    }
+    atomic_fetch_add(wr?&written:&readbytes,n);
+}
+static void *worker(void *arg){
+    uint64_t id=(uintptr_t)arg,db=blocks-ramblocks,start=db*id/nt,end=db*(id+1)/nt;
+    uint64_t *p,*lit;
+    uint8_t *batch,*tmp,*sign;
+    if(posix_memalign((void**)&batch,4096,BATCH*SLOT)||posix_memalign((void**)&p,64,BLK)||posix_memalign((void**)&lit,64,BLK)||posix_memalign((void**)&tmp,64,BLK+64)||posix_memalign((void**)&sign,64,MASK+64))die("alloc");
+    unsigned long errs=0,enc=0;
+    unsigned mc[3]={
+        0
+    };
+    for(uint64_t i=start;i<end;i+=BATCH){
+        size_t count=end-i<BATCH?end-i:BATCH;
+        if(phase)io(batch,count*SLOT,i*SLOT,0);
+        for(size_t a=0;a<count;a++){
+            uint64_t index=(ramblocks+i+a)*W;
+            uint8_t *slot=batch+a*SLOT;
+            if(phase==1){
+                enc+=invert_encoded(slot);
+                mc[((uint32_t*)slot)[0]]++;
+                continue;
+            }
+            if(!phase){
+                for(size_t j=0;j<W;j++)p[j]=orig(index+j);
+            }else{
+                decode(slot,p);
+                for(size_t j=0;j<W;j++)errs+=p[j]!=~orig(index+j);
+            }
+            if(phase<2){
+                size_t n=encode(p,tmp,lit,sign);
+                if(n>SLOT){
+                    fprintf(stderr,"slot capacity exceeded block %lu: %zu\n",i+a,n);
+                    exit(2);
+                }
+                mc[((uint32_t*)tmp)[0]]++;
+                enc+=n;
+                memcpy(slot,tmp,n);
+                memset(slot+n,0,SLOT-n);
+            }
+        }
+        if(phase<2)io(batch,count*SLOT,i*SLOT,1);
+    }
+    uint64_t rs=ramblocks*id/nt,re=ramblocks*(id+1)/nt;
+    for(uint64_t i=rs;i<re;i++){
+        uint64_t *q=heap+i*W;
+        if(!phase){
+            for(size_t j=0;j<W;j++)q[j]=orig(i*W+j);
+        }else if(phase==1){
+            for(size_t j=0;j<W;j++)q[j]=~q[j];
+        }else{
+            for(size_t j=0;j<W;j++)errs+=q[j]!=~orig(i*W+j);
+        }
+    }
+    atomic_fetch_add(&errors,errs);
+    atomic_fetch_add(&encoded,enc);
+    for(int i=0;i<3;i++)atomic_fetch_add(&modes[i],mc[i]);
+    free(batch);
+    free(p);
+    free(lit);
+    free(tmp);
+    free(sign);
+    return NULL;
+}
+int main(int argc,char **argv){
+    if(argc!=5){
+        fprintf(stderr,"usage: %s bits RAM_MiB workers path\n",argv[0]);
+        return 1;
+    }
+    uint64_t bits=strtoull(argv[1],0,10);
+    blocks=bits/(BLK*8);
+    uint64_t tail=bits%(BLK*8);
+    if(tail)blocks++;
+    ramblocks=strtoull(argv[2],0,10);
+    nt=atoi(argv[3]);
+    if(ramblocks>blocks||nt<1||nt>64)return 1;
+    heap=mmap(NULL,ramblocks*BLK,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
+    if(ramblocks&&heap==MAP_FAILED)die("mmap");
+    fd=open(argv[4],O_CREAT|O_EXCL|O_RDWR|O_DIRECT,0600);
+    if(fd<0)die("open");
+    if(unlink(argv[4]))die("unlink");
+    uint64_t fs=(blocks-ramblocks)*SLOT;
+    int rc=posix_fallocate(fd,0,fs);
+    if(rc){
+        errno=rc;
+        die("fallocate");
+    }
+    printf("requested_bits=%lu stored_bits=%lu ram_bytes=%lu disk_reserved=%lu workers=%d\n",bits,blocks*BLK*8,ramblocks*BLK,fs,nt);
+    fflush(stdout);
+    double all=now();
+    for(phase=0;phase<3;phase++){
+        atomic_store(&encoded,0);
+        atomic_store(&written,0);
+        atomic_store(&readbytes,0);
+        for(int j=0;j<3;j++)atomic_store(&modes[j],0);
+        pthread_t th[64];
+        double t=now();
+        for(int j=0;j<nt;j++)if(pthread_create(&th[j],0,worker,(void*)(uintptr_t)j))die("pthread");
+        for(int j=0;j<nt;j++)pthread_join(th[j],0);
+        double ops=now()-t;
+        if(phase<2&&fdatasync(fd))die("fdatasync");
+        double dt=now()-t;
+        printf("phase=%d seconds=%.6f ops=%.6f encoded=%lu write=%lu read=%lu logical_Gbps=%.3f backing_write_Gbps=%.3f modes=%u/%u/%u errors=%lu\n",phase,dt,ops,(unsigned long)encoded,(unsigned long)written,(unsigned long)readbytes,blocks*BLK*8/dt/1e9,written*8/dt/1e9,modes[0],modes[1],modes[2],(unsigned long)errors);
+        fflush(stdout);
+    }
+    struct stat s;
+    fstat(fd,&s);
+    struct rusage r;
+    getrusage(RUSAGE_SELF,&r);
+    printf("total_seconds=%.6f allocated=%lu peak_RSS_KiB=%ld errors=%lu\n",now()-all,s.st_blocks*512UL,r.ru_maxrss,(unsigned long)errors);
+    close(fd);
+    return errors?3:0;
+}

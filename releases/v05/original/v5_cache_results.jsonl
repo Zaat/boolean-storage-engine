@@ -1,0 +1,7 @@
+{"distribution_test": [{"distribution": "constant", "mode": "C", "bytes": 2}, {"distribution": "sparse", "mode": "Z", "bytes": 549}, {"distribution": "mixed", "mode": "Z", "bytes": 8319}, {"distribution": "random", "mode": "R", "bytes": 16385}, {"distribution": "constant_again", "mode": "C", "bytes": 2}]}
+{"workload": "90% hot", "policy": "direct", "seconds": 5.568015, "updates_per_s": 2874, "hits": 0, "encodes": 16000, "decodes": 16000, "evictions": 0, "encoded_bytes": 17061346, "errors": 0}
+{"workload": "90% hot", "policy": "LRU", "seconds": 0.531714, "updates_per_s": 30091, "hits": 14395, "encodes": 1605, "decodes": 1605, "evictions": 1541, "encoded_bytes": 17061346, "errors": 0}
+{"workload": "90% hot", "policy": "adaptive", "seconds": 0.575671, "updates_per_s": 27794, "hits": 14362, "encodes": 1638, "decodes": 1638, "evictions": 118, "encoded_bytes": 17061346, "errors": 0}
+{"workload": "uniform random", "policy": "direct", "seconds": 3.932832, "updates_per_s": 4068, "hits": 0, "encodes": 16000, "decodes": 16000, "evictions": 0, "encoded_bytes": 17086931, "errors": 0}
+{"workload": "uniform random", "policy": "LRU", "seconds": 3.721538, "updates_per_s": 4299, "hits": 497, "encodes": 15503, "decodes": 15503, "evictions": 15439, "encoded_bytes": 17086931, "errors": 0}
+{"workload": "uniform random", "policy": "adaptive", "seconds": 4.024258, "updates_per_s": 3976, "hits": 450, "encodes": 15550, "decodes": 15550, "evictions": 1679, "encoded_bytes": 17086931, "errors": 0}
