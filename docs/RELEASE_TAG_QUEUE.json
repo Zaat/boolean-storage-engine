@@ -42,6 +42,13 @@
       "approved_for_tag": true,
       "runtime_verified": true,
       "verification": "PR #10; four matched streaming inversion comparisons and four matched prefix-write comparisons passed, 7,680 locator cases and eight reopen transactions passed. Full-capacity attempt stopped at headroom guard before inversion; V31 retains capacity record. Formatting: 33 files token-equivalent, 18 preprocessed configurations verified except assertion diagnostic spelling/lines; full local regression suite passed. GitHub CI run 45379715076 compiled successfully, runtime skipped for unavailable ISA. 61 archived SHA-256 entries."
+    },
+    {
+      "version": "v33",
+      "commit": "0ca6d4cd3af679f4a77832f0ee657bc467b4c895",
+      "approved_for_tag": true,
+      "runtime_verified": true,
+      "verification": "PR #12; 28 matched physical storage trials, 84 full scans, 28,672 point flips and 28 physical inversions, zero errors. Both geometries passed mixed-mode transitions and cross-format rejection. ASan/UBSan and full local regression suite passed. CI 45387120753 compiled successfully, runtime skipped for unavailable ISA. 18 archived SHA-256 entries. V31 capacity record unchanged; separate adaptive experimental path."
     }
   ]
 }
