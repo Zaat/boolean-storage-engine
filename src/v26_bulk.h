@@ -138,7 +138,7 @@ static void bulk26(S *d, S *r, const char *path, int workers, size_t requested, 
     posix_fadvise(d->fd, 0, 0, POSIX_FADV_DONTNEED);
     #pragma omp parallel for num_threads(workers)
     for (uint64_t i = 0; i < r->count; i++)
-        if (invert_encoded(r->ram[i]) != r->e[i].n) exit(3);
+        if (invert_encoded(ram_ptr(r,i)) != r->e[i].n) exit(3);
     double dt = now() - t;
     uint64_t traffic = windows * chunk + edge_bytes;
     printf("bulk26 workers=%d q=%d chunk=%zu windows=%lu direct_pages=%lu edge_pages=%lu seconds=%.6f logical_Gbps=%.3f write_bytes=%lu\n",

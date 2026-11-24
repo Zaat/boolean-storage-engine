@@ -105,7 +105,7 @@ static void bulk25(S*d,S*r,int workers,size_t requested,int recode){
     }
     #pragma omp parallel for num_threads(workers) schedule(static)
     for(uint64_t i=0;i<r->count;i++){
-        uint8_t *p=r->ram[i];
+        uint8_t *p=ram_ptr(r,i);
         size_t n;
         if(recode){
             uint64_t page[W],lit[W];

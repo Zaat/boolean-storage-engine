@@ -389,5 +389,38 @@
       "v26_hybrid.c": "502c57f49468946c0e416ca0154e8437dbb6e5b9057eabc2c1e01b4c4d8a681f",
       "v9_cache.h": "b041e48f3e511a0571ad320bf7a1e6f66c5ae0f10e6fdb1b7f175f916f232e47"
     }
+  },
+  {
+    "version": "v27",
+    "original_files": 27,
+    "sha256": {
+      "arena_stress.txt": "636580431d7d7fffe9b4ba83e3bdcd079fbd2918d1656f66c9a7c6f37f8e3cf8",
+      "codec.txt": "d119336f0aad191224397a938af1f78c4e5c60e6f72c17b35438555e5ac9c54d",
+      "environment.txt": "2cae3e3e36dc91a248873bbad377d22fd00c75b669909caddceb33ff0c92811b",
+      "failed_compact_width.txt": "cbef123ebca3007cd84b4b4ca749326a05882c3e7dae44b8e71ff5e9e15f0023",
+      "final_smoke.txt": "53cb1a90eb4de69100cc9aeac1e37baee1196b56cd329f165b8fd9c3d20dd29d",
+      "hybrid_v18.c": "fccf9d4377056fd5427f3520d6c9fee0152e4c03c97195b3f2585772605009bc",
+      "outofcore.txt": "49855a63cb7ef5fa8887490d275d2504824c2cdad3f9a0b4fd6a10b063aec4e1",
+      "ram_1_legacy.txt": "b20e0f376d48527e78ae3ce8e555595689680342c273fc9a5decb8882a92d0c3",
+      "ram_2_packed.txt": "4486ec50fcdfa97cf84610182c878c3e36ef64f49d36b1d385fe2a7b155b500d",
+      "ram_3_legacy.txt": "66eb7535e88ea5de53d98bf11ffd00062458bd5438517e0b6c483426466c881b",
+      "ram_4_packed.txt": "a044faeafca8a8ee65e4816fc3106303fd5ae8a65a9af571b35185ca623f45b8",
+      "smoke.txt": "a32b54c6ac2e05daac1090d29fd738e96e4e6766d63119bb5472b789b8a6eb04",
+      "smoke_direct.txt": "fa4b97df7bb421fb23e0f15ae4e829e4418d5aaff09db85f01eb389fcc0b9f4f",
+      "v18_point.h": "ccb2e34135c6df03d9214b8356db4388bb360d4647307e1a6d88052289f7456a",
+      "v24_core_full.h": "96594a105b67d4fc64d5c44f4ce75b09fa4e8ea6c63dfa4a73e79ba74a55efca",
+      "v24_large.h": "440fd2cd9fb521313a06b9f6019c5d92f0b3c6c8b8afa4ef951be5034e6594d2",
+      "v24_native.h": "59531af0e8fc9cb0407ac7024a8c258968a82e248a2128c304917ad158ad9208",
+      "v25_bulk.h": "806e4ac50ee99e55a503ce4ef3fa8360f621e4c36bfea2e6668266cf5a56e10b",
+      "v25_codec_test.c": "bd899fa8301d84eef633f5e816ae213bd02412be75dd79e6b5f3078ae9fa11cb",
+      "v25_hybrid.c": "52c730d70ca5bbf3bc07a09fae454e336806524f46ca25e2d1e0bb90dbba5781",
+      "v26_buffered.h": "dd37319c5773d5b61add6507b6b0776e6c313923b8a39492497d1731e4ad97e3",
+      "v26_bulk.h": "c8693dcfd91f91d068a6e69e5b077fa27b41e207c16eacae6292e01bae54fb7e",
+      "v26_hybrid.c": "502c57f49468946c0e416ca0154e8437dbb6e5b9057eabc2c1e01b4c4d8a681f",
+      "v27_arena_test.c": "c0ccc325f0e488e0b8c347f9fbfc456e6cad88910d4cca2e65d9170a9f36046d",
+      "v27_hybrid.c": "cc773e0a6b1b87a62af05a3e03273dce0f0d7dce4924152b1fe78db313f68ee5",
+      "v27_ram.h": "475dee0ccb2efa2a468b52c2425ff5b700f09fc6071571f17aa0c1ab300c545f",
+      "v9_cache.h": "b041e48f3e511a0571ad320bf7a1e6f66c5ae0f10e6fdb1b7f175f916f232e47"
+    }
   }
 ]

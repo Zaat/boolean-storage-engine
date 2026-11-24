@@ -14,3 +14,7 @@ The formatted V25 source compiled locally and passed the 320 codec round trips p
 ## V26 addition
 
 V26 is the first new GitHub-managed development release. Its original source dependencies and raw logs are archived separately under `releases/v26/original/`. Previous counts above describe the historical V25 reconstruction. New source follows the existing project style; no automatic clang-format was available in the benchmark environment.
+
+## V27 addition
+
+V27 adds 27 checksummed original source/log entries. Source and documentation published together. No clang-format binary available; new code uses the repository style.
