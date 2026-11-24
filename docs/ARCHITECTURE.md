@@ -15,3 +15,5 @@ See the historical release notes for implementation-specific limits; experimenta
 - V29 adds bounded verification windows and optional aligned direct-AIO point-update reads or sparse clean-close index sync. Reopening validates the full extent layout. No change to physical format or crash guarantees.
 
 - V30 streams the original disk index in bounded batches, optionally uses compact 32-bit page ordering, and recalculates RAM capacity after the disk index is opened. Cache advice and allocator trim at the verification phase boundary preserve bulk workspace. Disk format and codec unchanged.
+
+- V31 supports 16 KiB (default) and optional 32 KiB block geometry with distinct disk magic. The compressed-word format is unchanged; incompatible geometry is rejected on open. Bounded mapped physical inversion is opt-in and syncs before unmapping.

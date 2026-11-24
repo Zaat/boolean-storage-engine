@@ -1,0 +1,4 @@
+init workers=4 bytes=33554432 bits=268435456 alloc=25624576 index=16384 seconds=0.147544
+init30 workers=4 bytes=33554432 bits=268435456 alloc=25624576 index=16384 staging=3180672 seconds=0.094119 peak_RSS_KiB=13224
+init_equivalence bytes=25624512 blocks=2048 errors=0
+compact_order bytes=4 cases=5 replan_cases=192 boundary_cases=2 errors=0

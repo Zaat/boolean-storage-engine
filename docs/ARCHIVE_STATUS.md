@@ -30,3 +30,7 @@ V29 adds 45 checksummed original source/log/script entries; full-inversion and r
 ## V30 addition
 
 V30 adds 48 checksummed original source/log/script entries, byte-equivalent initialization tests, and the new all-time physical-inversion capacity record.
+
+## V31 addition
+
+63 checksummed original source/log/script artifacts, entropy audit, cross-format tests and new full-inversion capacity record.

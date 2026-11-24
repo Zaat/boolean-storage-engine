@@ -1,0 +1,8 @@
+init30 workers=2 bytes=1048576 bits=8388608 alloc=798720 index=512 staging=3180672 seconds=0.003865 peak_RSS_KiB=2600
+format31 block_bytes=16384 magic=34324b43415056 mode=create errors=0
+format31 block_bytes=16384 magic=34324b43415056 mode=open errors=0
+init30 workers=2 bytes=1048576 bits=8388608 alloc=798720 index=256 staging=5294208 seconds=0.006344 peak_RSS_KiB=2600
+format31 block_bytes=32768 magic=35324b43415056 mode=create errors=0
+format31 block_bytes=32768 magic=35324b43415056 mode=open errors=0
+cross_open reader_KiB=16 file_KiB=32 exit=2
+cross_open reader_KiB=32 file_KiB=16 exit=2
