@@ -1,0 +1,6 @@
+profile=5 seed=d1b54a32d192ed03 bits=268435456 ones=132847581 uniform_words=595239 transitions=54266360 padded_payload=29392480 base_alloc=29396992 modes=0,64,0,0 encode_sec=0.013215 zstd_frame_bytes=19863259 zstd_sec=0.101710 lz4_frame_bytes=24665677 lz4_sec=0.051940
+mutate seconds=0.019447 direct=3431 records=569 disk_growth=0 sidecar_alloc=12288
+verify inv=0 errors=0 read_errors=0 flips=4000 reads=52000 seconds=0.058236 point_seconds=0.011241
+invert_sec=0.012083
+verify inv=1 errors=0 read_errors=0 flips=4000 reads=52000 seconds=0.060521 point_seconds=0.011168
+PASS profile=5 seed=d1b54a32d192ed03 final_alloc=29396992 pool_alloc=12288 rss_KiB=4288
