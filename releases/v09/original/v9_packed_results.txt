@@ -1,0 +1,90 @@
+shift=18 mode=aligned
+policy=0 seconds=5.083322 updates_per_s=786.887 hits=0 bypass=4000 evictions=0 written=813731840 relocations=159 file_bytes=68419584 live_bytes=52072448 errors=0
+policy=1 seconds=1.714518 updates_per_s=2333.018 hits=2005 bypass=0 evictions=1963 written=404541440 relocations=159 file_bytes=68624384 live_bytes=52072448 errors=0
+policy=2 seconds=1.813664 updates_per_s=2205.481 hits=1975 bypass=1478 evictions=515 written=410583040 relocations=159 file_bytes=68419584 live_bytes=52072448 errors=0
+unified_bulk block=262144 seconds=0.204618 logical_Gbps=2.624 written=52072448 errors=0
+coalesced_bulk block=262144 seconds=0.118126 logical_Gbps=4.545 written=52072448 groups=85 errors=0
+parallel_bulk block=262144 workers=1 seconds=0.138468 logical_Gbps=3.877 written=52072448 groups=85 errors=0
+parallel_bulk block=262144 workers=2 seconds=0.079565 logical_Gbps=6.748 written=52072448 groups=85 errors=0
+parallel_bulk block=262144 workers=4 seconds=0.075080 logical_Gbps=7.151 written=52072448 groups=85 errors=0
+distribution=0 file_bytes=68218880 live_bytes=1048576 errors=0
+distribution=1 file_bytes=80056320 live_bytes=68157440 errors=0
+distribution=2 file_bytes=79929344 live_bytes=35651584 errors=0
+distribution=3 file_bytes=79794176 live_bytes=1048576 errors=0
+compaction_before=79794176 after=1048576 errors=0
+exit_status=0
+shift=18 mode=packed
+policy=0 seconds=0.492945 updates_per_s=8114.489 hits=0 bypass=4000 evictions=0 written=804588184 relocations=988 file_bytes=64241400 live_bytes=51490064 errors=0
+policy=1 seconds=0.336760 updates_per_s=11877.888 hits=2005 bypass=0 evictions=1963 written=400536424 relocations=597 file_bytes=63843112 live_bytes=51490064 errors=0
+policy=2 seconds=0.315912 updates_per_s=12661.740 hits=1975 bypass=1478 evictions=515 written=406542832 relocations=588 file_bytes=63438264 live_bytes=51490064 errors=0
+unified_bulk block=262144 seconds=0.036646 logical_Gbps=14.650 written=51490064 errors=0
+coalesced_bulk block=262144 seconds=0.039692 logical_Gbps=13.526 written=51490064 groups=136 errors=0
+parallel_bulk block=262144 workers=1 seconds=0.031695 logical_Gbps=16.939 written=51490064 groups=136 errors=0
+parallel_bulk block=262144 workers=2 seconds=0.024118 logical_Gbps=22.260 written=51490064 groups=136 errors=0
+parallel_bulk block=262144 workers=4 seconds=0.024423 logical_Gbps=21.982 written=51490064 groups=136 errors=0
+distribution=0 file_bytes=63235848 live_bytes=4096 errors=0
+distribution=1 file_bytes=77773848 live_bytes=67112960 errors=0
+distribution=2 file_bytes=77648920 live_bytes=35131392 errors=0
+distribution=3 file_bytes=77511704 live_bytes=4096 errors=0
+compaction_before=77511704 after=4096 errors=0
+exit_status=0
+shift=16 mode=aligned
+policy=0 seconds=2.683603 updates_per_s=1490.534 hits=0 bypass=4000 evictions=0 written=212938752 relocations=2 file_bytes=54616064 live_bytes=54517760 errors=0
+policy=1 seconds=1.334643 updates_per_s=2997.057 hits=1835 bypass=0 evictions=2037 written=115261440 relocations=2 file_bytes=54616064 live_bytes=54517760 errors=0
+policy=2 seconds=1.380505 updates_per_s=2897.491 hits=1700 bypass=1740 evictions=432 written=122441728 relocations=2 file_bytes=54616064 live_bytes=54517760 errors=0
+unified_bulk block=65536 seconds=0.574405 logical_Gbps=0.935 written=54517760 errors=0
+coalesced_bulk block=65536 seconds=0.086708 logical_Gbps=6.192 written=54517760 groups=9 errors=0
+parallel_bulk block=65536 workers=1 seconds=0.083013 logical_Gbps=6.467 written=54517760 groups=9 errors=0
+parallel_bulk block=65536 workers=2 seconds=0.070215 logical_Gbps=7.646 written=54517760 groups=9 errors=0
+parallel_bulk block=65536 workers=4 seconds=0.074371 logical_Gbps=7.219 written=54517760 groups=9 errors=0
+distribution=0 file_bytes=54566912 live_bytes=4194304 errors=0
+distribution=1 file_bytes=71417856 live_bytes=71303168 errors=0
+distribution=2 file_bytes=71385088 live_bytes=37748736 errors=0
+distribution=3 file_bytes=71352320 live_bytes=4194304 errors=0
+compaction_before=71352320 after=4194304 errors=0
+exit_status=0
+shift=16 mode=packed
+policy=0 seconds=0.196963 updates_per_s=20308.401 hits=0 bypass=4000 evictions=0 written=200777984 relocations=997 file_bytes=56916392 live_bytes=51302752 errors=0
+policy=1 seconds=0.153770 updates_per_s=26012.951 hits=1835 bypass=0 evictions=2037 written=108492360 relocations=749 file_bytes=57171088 live_bytes=51302752 errors=0
+policy=2 seconds=0.153869 updates_per_s=25996.056 hits=1700 bypass=1740 evictions=432 written=115246200 relocations=706 file_bytes=57372192 live_bytes=51302752 errors=0
+unified_bulk block=65536 seconds=0.049327 logical_Gbps=10.884 written=51302752 errors=0
+coalesced_bulk block=65536 seconds=0.040908 logical_Gbps=13.124 written=51302752 groups=298 errors=0
+parallel_bulk block=65536 workers=1 seconds=0.033929 logical_Gbps=15.824 written=51302752 groups=298 errors=0
+parallel_bulk block=65536 workers=2 seconds=0.026101 logical_Gbps=20.569 written=51302752 groups=298 errors=0
+parallel_bulk block=65536 workers=4 seconds=0.025124 logical_Gbps=21.368 written=51302752 groups=298 errors=0
+distribution=0 file_bytes=57321064 live_bytes=16384 errors=0
+distribution=1 file_bytes=75437176 live_bytes=67125248 errors=0
+distribution=2 file_bytes=75405944 live_bytes=35143680 errors=0
+distribution=3 file_bytes=75371640 live_bytes=16384 errors=0
+compaction_before=75371640 after=16384 errors=0
+exit_status=0
+shift=14 mode=aligned
+policy=0 seconds=2.098698 updates_per_s=1905.943 hits=0 bypass=4000 evictions=0 written=64413696 relocations=35 file_bytes=66187264 live_bytes=65773568 errors=0
+policy=1 seconds=1.372963 updates_per_s=2913.408 hits=1300 bypass=0 evictions=2188 written=43470848 relocations=35 file_bytes=66187264 live_bytes=65773568 errors=0
+policy=2 seconds=1.140156 updates_per_s=3508.292 hits=1470 bypass=1950 evictions=68 written=40714240 relocations=35 file_bytes=66187264 live_bytes=65773568 errors=0
+unified_bulk block=16384 seconds=1.856506 logical_Gbps=0.289 written=65773568 errors=0
+coalesced_bulk block=16384 seconds=0.139729 logical_Gbps=3.842 written=65773568 groups=37 errors=0
+parallel_bulk block=16384 workers=1 seconds=0.144446 logical_Gbps=3.717 written=65773568 groups=37 errors=0
+parallel_bulk block=16384 workers=2 seconds=0.110927 logical_Gbps=4.840 written=65773568 groups=37 errors=0
+parallel_bulk block=16384 workers=4 seconds=0.102636 logical_Gbps=5.231 written=65773568 groups=37 errors=0
+distribution=0 file_bytes=66174976 live_bytes=16777216 errors=0
+distribution=1 file_bytes=84361216 live_bytes=83886080 errors=0
+distribution=2 file_bytes=84353024 live_bytes=50331648 errors=0
+distribution=3 file_bytes=84344832 live_bytes=16777216 errors=0
+compaction_before=84344832 after=16777216 errors=0
+exit_status=0
+shift=14 mode=packed
+policy=0 seconds=0.129897 updates_per_s=30793.538 hits=0 bypass=4000 evictions=0 written=50165528 relocations=997 file_bytes=52940288 live_bytes=51277472 errors=0
+policy=1 seconds=0.120991 updates_per_s=33060.199 hits=1300 bypass=0 evictions=2188 written=33852432 relocations=890 file_bytes=53093024 live_bytes=51277472 errors=0
+policy=2 seconds=0.129297 updates_per_s=30936.640 hits=1470 bypass=1950 evictions=68 written=31708144 relocations=787 file_bytes=52862296 live_bytes=51277472 errors=0
+unified_bulk block=16384 seconds=0.070801 logical_Gbps=7.583 written=51277472 errors=0
+coalesced_bulk block=16384 seconds=0.069156 logical_Gbps=7.763 written=51277472 groups=396 errors=0
+parallel_bulk block=16384 workers=1 seconds=0.059463 logical_Gbps=9.029 written=51277472 groups=396 errors=0
+parallel_bulk block=16384 workers=2 seconds=0.061565 logical_Gbps=8.720 written=51277472 groups=396 errors=0
+parallel_bulk block=16384 workers=4 seconds=0.040296 logical_Gbps=13.323 written=51277472 groups=396 errors=0
+distribution=0 file_bytes=52849376 live_bytes=65536 errors=0
+distribution=1 file_bytes=71135376 live_bytes=67174400 errors=0
+distribution=2 file_bytes=71127568 live_bytes=35192832 errors=0
+distribution=3 file_bytes=71118992 live_bytes=65536 errors=0
+compaction_before=71118992 after=65536 errors=0
+exit_status=0
