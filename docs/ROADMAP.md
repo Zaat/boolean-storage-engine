@@ -34,6 +34,15 @@ Recent snapshot: ~35.778 GB combined available backing before overhead; rounded 
 
 Every release: source, build flags, format version, tests, command line, raw logs, SHA256, environment, measured physical allocation, cgroup counters, actual mutation/read count, full verification and cleanup results. Explicitly label standalone probe vs integrated run vs model estimate. Keep main stable until review; branch each experiment and update decision log. Recover exact source/logs from V35–V39 archives when available; do not reconstruct and call them original. V38 excluded from records and future execution.
 
+## Creative research lanes (bounded, not mandatory versions)
+
+- C1: Evaluate a short-lived larger Codespace within included quota. If 400B succeeds, consider a separate all-RAM throughput test and eventually 1T on an available 128 GB machine; no paid use, no assumption of eligibility. Do not delay V40 for cloud provisioning.
+- C2: Try separate tightly packed tag/sign/literal extents with shared growth, only if V40 leaves material relocation or lookup cost. Test compact approximate offsets and independent subsegments; no per-block blanket padding.
+- C3: Small held-out entropy audit, independently supplied data and raw bitset control. No generator exploitation. Stop if savings are too small to affect capacity. Publish the arbitrary-data ceiling separately from distribution-dependent compressed capacity.
+- C4: Consider Oracle Always Free only if existing cloud options fail and free-only access is proven. Remote object tier is a distinct experimental distributed architecture, not a constrained sandbox record; defer unless zero paid exposure and operational value can be established. No account creation, provisioning, or billing changes implied.
+
+See the fourth research pass in [CAPACITY_RESEARCH.md](CAPACITY_RESEARCH.md) for calculations and primary references. Pro subscription is a separate workflow-value decision; not a demonstrated way to increase sandbox backing.
+
 ## Completed milestones
 
 | Version | Delivered |
