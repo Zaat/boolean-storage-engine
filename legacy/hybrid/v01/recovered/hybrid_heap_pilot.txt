@@ -1,0 +1,26 @@
+disk=4294967296 ram=0 bits=34359738368 threads=1 chunk=33554432 direct=1 reserve_s=0.002104 cgroup_initial=510386176
+phase=0 complete ops_s=1.961714 sync_s=0.078907 total_s=2.040621 cgroup=510013440
+phase=1 progress_bytes=2046820352 elapsed=5.017 cgroup=544272384
+phase=1 complete ops_s=8.176017 sync_s=0.001169 total_s=8.177187 cgroup=510447616
+phase=2 complete ops_s=3.368284 sync_s=0.000000 total_s=3.368284 cgroup=508506112
+errors=0 checksum=8ba0645f02e05725 file_allocated_bytes=4294971392 peak_RSS_KiB=33552 sampled_cgroup_peak=547373056
+exit_status=0
+disk=4294967296 ram=0 bits=34359738368 threads=4 chunk=33554432 direct=1 reserve_s=0.002037 cgroup_initial=508370944
+phase=0 complete ops_s=3.291695 sync_s=0.002755 total_s=3.294450 cgroup=510017536
+phase=1 complete ops_s=4.765090 sync_s=0.006297 total_s=4.771387 cgroup=510066688
+phase=2 complete ops_s=2.175808 sync_s=0.000026 total_s=2.175834 cgroup=510177280
+errors=0 checksum=8ba0645f02e05725 file_allocated_bytes=4294971392 peak_RSS_KiB=132316 sampled_cgroup_peak=645185536
+exit_status=0
+disk=4294967296 ram=0 bits=34359738368 threads=4 chunk=8388608 direct=1 reserve_s=0.002568 cgroup_initial=509984768
+phase=0 complete ops_s=4.136277 sync_s=0.003065 total_s=4.139342 cgroup=510078976
+phase=1 complete ops_s=4.495713 sync_s=0.001994 total_s=4.497707 cgroup=510238720
+phase=2 complete ops_s=1.950832 sync_s=0.000000 total_s=1.950832 cgroup=509583360
+errors=0 checksum=8ba0645f02e05725 file_allocated_bytes=4294971392 peak_RSS_KiB=34112 sampled_cgroup_peak=543920128
+exit_status=0
+disk=4294967296 ram=0 bits=34359738368 threads=4 chunk=33554432 direct=0 reserve_s=0.014638 cgroup_initial=509407232
+phase=0 progress_bytes=2885681152 elapsed=5.030 cgroup=3627180032
+phase=0 complete ops_s=5.881717 sync_s=0.104085 total_s=5.985802 cgroup=4261339136
+phase=1 complete ops_s=4.077222 sync_s=0.249172 total_s=4.326394 cgroup=4260298752
+phase=2 complete ops_s=1.893555 sync_s=0.000000 total_s=1.893555 cgroup=4259799040
+errors=0 checksum=8ba0645f02e05725 file_allocated_bytes=4294971392 peak_RSS_KiB=132292 sampled_cgroup_peak=4294807552
+exit_status=0

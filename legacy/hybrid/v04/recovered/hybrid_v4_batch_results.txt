@@ -1,0 +1,3 @@
+method=individual bits=536870912 updates=2048 time_s=4.193335 io_calls=4096 io_bytes=3489660928 errors=0
+method=grouped bits=536870912 updates=2048 time_s=0.096312 io_calls=128 io_bytes=109051904 errors=0
+exit_status=0

@@ -1,0 +1,25 @@
+disk=2147483648 ram=0 bits=17179869184 threads=4 chunk=8388608 direct=1 reserve_s=0.004536 cgroup_initial=506667008
+phase=0 complete ops_s=1.000527 sync_s=0.004093 total_s=1.004621 cgroup=507097088
+phase=1 complete ops_s=3.050068 sync_s=0.000874 total_s=3.050941 cgroup=506753024
+phase=2 complete ops_s=1.188438 sync_s=0.000000 total_s=1.188438 cgroup=506777600
+errors=0 checksum=443e5b62d2319dfb file_allocated_bytes=2147487744 peak_RSS_KiB=34108 sampled_cgroup_peak=543670272
+disk=2147483648 ram=0 bits=17179869184 threads=5 chunk=8388608 direct=1 reserve_s=0.008367 cgroup_initial=506122240
+phase=0 complete ops_s=2.120305 sync_s=0.002851 total_s=2.123156 cgroup=506814464
+phase=1 complete ops_s=2.736500 sync_s=0.001576 total_s=2.738076 cgroup=507052032
+phase=2 complete ops_s=1.044353 sync_s=0.000000 total_s=1.044353 cgroup=507097088
+errors=0 checksum=443e5b62d2319dfb file_allocated_bytes=2147487744 peak_RSS_KiB=42408 sampled_cgroup_peak=549621760
+disk=2147483648 ram=0 bits=17179869184 threads=6 chunk=8388608 direct=1 reserve_s=0.004217 cgroup_initial=506634240
+phase=0 complete ops_s=1.947245 sync_s=0.001483 total_s=1.948728 cgroup=507453440
+phase=1 complete ops_s=2.313823 sync_s=0.002734 total_s=2.316557 cgroup=507334656
+phase=2 complete ops_s=1.155790 sync_s=0.000000 total_s=1.155791 cgroup=507240448
+errors=0 checksum=443e5b62d2319dfb file_allocated_bytes=2147487744 peak_RSS_KiB=50768 sampled_cgroup_peak=557805568
+disk=2147483648 ram=0 bits=17179869184 threads=5 chunk=4194304 direct=1 reserve_s=0.002440 cgroup_initial=506601472
+phase=0 complete ops_s=2.221510 sync_s=0.002050 total_s=2.223560 cgroup=507166720
+phase=1 complete ops_s=3.061747 sync_s=0.000758 total_s=3.062505 cgroup=507441152
+phase=2 complete ops_s=1.066092 sync_s=0.000000 total_s=1.066092 cgroup=507207680
+errors=0 checksum=443e5b62d2319dfb file_allocated_bytes=2147487744 peak_RSS_KiB=21956 sampled_cgroup_peak=528060416
+disk=2147483648 ram=0 bits=17179869184 threads=5 chunk=16777216 direct=1 reserve_s=0.002107 cgroup_initial=506449920
+phase=0 complete ops_s=2.037274 sync_s=0.002825 total_s=2.040099 cgroup=520622080
+phase=1 complete ops_s=2.564909 sync_s=0.002200 total_s=2.567108 cgroup=507138048
+phase=2 complete ops_s=1.082774 sync_s=0.000000 total_s=1.082775 cgroup=507498496
+errors=0 checksum=443e5b62d2319dfb file_allocated_bytes=2147487744 peak_RSS_KiB=83400 sampled_cgroup_peak=671186944
