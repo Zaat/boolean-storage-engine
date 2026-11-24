@@ -1,0 +1,19 @@
+init bits=19327352832 disk_bytes=1635842021 ram_bytes=204484653 seconds=2.174091
+scan inv=0 trial=0 method=scalar seconds=2.009599 bits=19327352832 errors=0 flips=4000
+scan inv=0 trial=0 method=simd seconds=0.900893 bits=19327352832 errors=0 flips=4000
+scan inv=0 trial=1 method=simd seconds=0.859222 bits=19327352832 errors=0 flips=4000
+scan inv=0 trial=1 method=scalar seconds=1.906214 bits=19327352832 errors=0 flips=4000
+scan inv=0 trial=2 method=scalar seconds=1.946948 bits=19327352832 errors=0 flips=4000
+scan inv=0 trial=2 method=simd seconds=0.873216 bits=19327352832 errors=0 flips=4000
+scan inv=0 trial=3 method=simd seconds=0.825511 bits=19327352832 errors=0 flips=4000
+scan inv=0 trial=3 method=scalar seconds=1.976603 bits=19327352832 errors=0 flips=4000
+physical_inversion bits=19327352832 seconds=0.373099
+scan inv=1 trial=0 method=scalar seconds=1.977452 bits=19327352832 errors=0 flips=4000
+scan inv=1 trial=0 method=simd seconds=0.774871 bits=19327352832 errors=0 flips=4000
+scan inv=1 trial=1 method=simd seconds=0.778520 bits=19327352832 errors=0 flips=4000
+scan inv=1 trial=1 method=scalar seconds=1.906402 bits=19327352832 errors=0 flips=4000
+scan inv=1 trial=2 method=scalar seconds=1.861750 bits=19327352832 errors=0 flips=4000
+scan inv=1 trial=2 method=simd seconds=0.791848 bits=19327352832 errors=0 flips=4000
+scan inv=1 trial=3 method=simd seconds=0.808243 bits=19327352832 errors=0 flips=4000
+scan inv=1 trial=3 method=scalar seconds=1.972709 bits=19327352832 errors=0 flips=4000
+PASS disk_alloc=1886162944 disk_end=1886154772 ram_live=204694652 peak_RSS_KiB=203392 corruption_detected_words=65536
