@@ -1,0 +1,5 @@
+{"pages": 0, "migration_s": 0.015394218000437832, "allocated": 51286016, "ram_bytes": 0, "ram_pages": 0, "errors": 0}
+{"pages": 2048, "migration_s": 0.030079798001679592, "allocated": 25763840, "ram_bytes": 25699336, "ram_pages": 2048, "errors": 0}
+{"pages": 512, "migration_s": 0.020822130998567445, "allocated": 45162496, "ram_bytes": 6443824, "ram_pages": 512, "errors": 0}
+{"pages": 0, "migration_s": 0.019109079999907408, "allocated": 51703808, "ram_bytes": 0, "ram_pages": 0, "errors": 0}
+{"reopen": true, "sha256": "149755d7e1e3621d8ab4bcd62c006ac388b529aac3142c602097a3081a6e3e05", "errors": 0}

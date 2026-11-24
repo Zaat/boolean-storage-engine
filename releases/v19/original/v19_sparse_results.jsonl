@@ -1,0 +1,4 @@
+{"force_recode": true, "ops": 3000, "rate": 52825.72832793734, "bytes_written": 50329030, "direct": 0, "fallback": 3000, "errors": 0, "sha256": "aff0f3c8cfef1c5e7b2c8c23e0a1f723d789d3510ff40dbe5e38f8a8a7fb8671"}
+{"force_recode": false, "ops": 3000, "rate": 94361.7175258692, "bytes_written": 22135983, "direct": 2263, "fallback": 737, "errors": 0, "sha256": "aff0f3c8cfef1c5e7b2c8c23e0a1f723d789d3510ff40dbe5e38f8a8a7fb8671"}
+{"force_recode": true, "ops": 3000, "rate": 45203.4485163278, "bytes_written": 50329030, "direct": 0, "fallback": 3000, "errors": 0, "sha256": "aff0f3c8cfef1c5e7b2c8c23e0a1f723d789d3510ff40dbe5e38f8a8a7fb8671"}
+{"force_recode": false, "ops": 3000, "rate": 75936.89613745421, "bytes_written": 22135983, "direct": 2263, "fallback": 737, "errors": 0, "sha256": "aff0f3c8cfef1c5e7b2c8c23e0a1f723d789d3510ff40dbe5e38f8a8a7fb8671"}

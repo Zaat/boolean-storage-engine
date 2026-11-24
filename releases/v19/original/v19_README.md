@@ -1,0 +1,21 @@
+# V19 native packed storage prototype
+
+V15's verified 373,000,503,296-bit capacity remains unchanged. No V19 full-capacity run. The conservative V15 budget estimator still predicts about 372.14B for this environment and the unchanged synthetic distribution; 400B does not fit under its configured safety margins. No generated-data or lazy inversion shortcuts. V19 tests use physically backed data, then remove temporary files.
+
+## Native backend
+`v19_native.c` includes V18 native codec and compressed bit indexing at 16 KiB logical block size. Native persistent 16-byte extent records, reusable holes, sorted-layout compaction, native grouped read/flip operations, bounded direct-mapped compressed write-back cache, direct encoded-bit updates with fallback to decode/recompress. Partial dirty ranges are written using buffered pwrite; byte counts are submitted write traffic, NOT measured physical device traffic. `v19_helper.py` exposes the same helper protocol via ctypes. One owner/thread per store, no network listener. Multiple helpers may run independently. `v19_tier()` moves a specified prefix of pages into exclusive compressed RAM, reclaims disk by in-place compaction, and can move them back. It is a checkpoint-controlled operation, not automatic live memory pressure adaptation. The caller must provision sufficient RAM/disk headroom; tiering is volatile until sync, and sync migrates all RAM pages back to disk. Total capacity beyond disk alone cannot be fully checkpointed without more backing. No transactional crash recovery, checksums of stored index, or robust untrusted-file validation; use SQLite when crash durability is required. In-place compaction and writes are not crash atomic. Free-list scans and layout sorting may become expensive on very large stores; full-scale performance untested. Dynamic I/O queue resizing and cold random access improvements remain pending.
+
+## Build and reproduce
+Requires Python 3, NumPy, GCC and Linux x86-64 with AVX-512/BMI2 as supported by the original codec.
+```
+gcc -O3 -march=native -pthread -fPIC -shared -DBLOCK_SHIFT=14 -Dmain=benchmark_main hybrid_v16.c -o v17_codec.so
+gcc -O3 -march=native -pthread -fPIC -shared v19_native.c -o v19_native.so
+python v19_benchmark.py --mode packed --helpers 2
+python v19_benchmark.py --mode native --helpers 2
+python v19_benchmark.py --mode native --kind random --helpers 2
+python v19_sparse_test.py
+python v19_tier_test.py
+python v15_budget.py 400000000000
+```
+
+`v19_matched.jsonl`: two alternating trials per backend with 32 MiB total logical dataset, same workload, 100k reads and 101k flips per run, same hash, timed write includes sync. V19 direct cache and native operations tested together, so individual attribution is not possible. `v19_random.jsonl`: one random-data trial. `v19_final_smoke.jsonl`: final aligned cache build smoke test. `v19_sparse_results.jsonl`: two matched trials each, 16 MiB logical payload, 3000 individual flips, final fsync and full reopen comparison. `v19_tier_results.jsonl`: 64 MiB dataset, 4 migrations, 12k sampled reads and flips per step, complete comparisons before/after changes, final reopen. Disk and RAM figures are actual file allocation and compressed RAM payload, excluding process overhead and OS page cache. All tests passed; buffered/cache-resident performance is not full-capacity throughput.
