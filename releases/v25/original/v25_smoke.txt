@@ -1,0 +1,14 @@
+init workers=4 bytes=536870912 bits=4294967296 alloc=409980928 index=262144 seconds=0.947778
+ram_init logical=67108864 payload=51238184 padding_guard=0 seconds=0.018047 cgroup=539226112
+queued depth=128 merge=1 reads=21180 requests=8397 seconds=1.066470 reads_per_s=19859.91 submitted_read_bytes=228761552 errors=0
+mixed_read trial=0 reads=24000 disk=21180 ram=2820 seconds=1.070877 per_s=22411.55 errors=0
+queued depth=128 merge=1 reads=21333 requests=8400 seconds=0.363238 reads_per_s=58730.16 submitted_read_bytes=229265408 errors=0
+mixed_read trial=1 reads=24000 disk=21333 ram=2667 seconds=0.364260 per_s=65887.00 errors=0
+parallel_write q=128 workers=16 flips=3561 groups=3379 seconds=0.277059 flips_per_s=12852.84 direct=2569 fallback=992 submitted_read_bytes=42243346 payload_write_bytes=12305147 writes=3379
+mixed_write flips=4000 disk=3561 ram=439 seconds=0.280442 per_s=14263.19 ram_direct=338 ram_fallback=101
+verify bits=4831838208 seconds=0.530517 errors=0 flips_consumed=4000 peak_RSS_KiB=75824 cgroup=629673984
+bulk25 mode=recode workers=4 chunk=1048576 groups=722 sorted=0 seconds=1.019933 logical_Gbps=4.737 disk_write_Gbps=3.214 write_bytes=409786544
+verify bits=4831838208 seconds=0.456934 errors=0 flips_consumed=4000 peak_RSS_KiB=75952 cgroup=617959424
+bulk25 mode=SIMD workers=4 chunk=1048576 groups=722 sorted=0 seconds=0.769951 logical_Gbps=6.276 disk_write_Gbps=4.258 write_bytes=409786544
+verify bits=4831838208 seconds=0.520087 errors=0 flips_consumed=4000 peak_RSS_KiB=75952 cgroup=613842944
+final disk_alloc=412651520 ram_payload=51245736 index=327680
