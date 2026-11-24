@@ -1,0 +1,8 @@
+policy=0 seconds=4.039271 updates_per_s=495.139 hits=0 bypass=2000 evictions=0 written=1618780160 relocations=1 file_bytes=52600832 live_bytes=51793920 errors=0
+policy=1 seconds=1.908521 updates_per_s=1047.932 hits=1017 bypass=0 evictions=975 written=795353088 relocations=1 file_bytes=52600832 live_bytes=51793920 errors=0
+policy=2 seconds=1.925968 updates_per_s=1038.439 hits=1022 bypass=696 evictions=274 written=791339008 relocations=1 file_bytes=52600832 live_bytes=51793920 errors=0
+distribution=0 file_bytes=51793920 live_bytes=262144 errors=0
+distribution=1 file_bytes=68636672 live_bytes=67371008 errors=0
+distribution=2 file_bytes=68136960 live_bytes=35389440 errors=0
+distribution=3 file_bytes=67588096 live_bytes=262144 errors=0
+exit_status=0

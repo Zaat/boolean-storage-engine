@@ -1,0 +1,84 @@
+rep=1 workers=7 queue=2
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=0 workers=7 batch=16 disk_limit=31895490560
+phase=0 seconds=0.643890 ops=0.642147 encoded=826305920 write=826449920 read=0 logical_Gbps=13.341 backing_write_Gbps=10.268 modes=0/1024/0 errors=0
+phase=1 seconds=1.077280 ops=1.076496 encoded=826305920 write=826449920 read=826449920 logical_Gbps=7.974 backing_write_Gbps=6.137 modes=0/1024/0 errors=0
+phase=2 seconds=0.656434 ops=0.656434 encoded=0 write=0 read=826449920 logical_Gbps=13.086 backing_write_Gbps=0.000 modes=0/0/0 errors=0
+total_seconds=2.377734 allocated=826454016 compressed_ram=0 index_bytes=5632 peak_RSS_KiB=178092 errors=0
+rep=1 workers=4 queue=4
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=0 workers=4 batch=16 disk_limit=31895486464
+phase=0 seconds=0.501691 ops=0.500719 encoded=826305920 write=826449920 read=0 logical_Gbps=17.122 backing_write_Gbps=13.179 modes=0/1024/0 errors=0
+phase=1 seconds=0.567081 ops=0.566279 encoded=826305920 write=826449920 read=826449920 logical_Gbps=15.148 backing_write_Gbps=11.659 modes=0/1024/0 errors=0
+phase=2 seconds=0.435341 ops=0.435341 encoded=0 write=0 read=826449920 logical_Gbps=19.732 backing_write_Gbps=0.000 modes=0/0/0 errors=0
+total_seconds=1.504208 allocated=826454016 compressed_ram=0 index_bytes=5632 peak_RSS_KiB=203120 errors=0
+rep=1 workers=7 queue=4
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=0 workers=7 batch=16 disk_limit=31895486464
+phase=0 seconds=0.525296 ops=0.524035 encoded=826305920 write=826449920 read=0 logical_Gbps=16.353 backing_write_Gbps=12.586 modes=0/1024/0 errors=0
+phase=1 seconds=0.695420 ops=0.693657 encoded=826305920 write=826449920 read=826449920 logical_Gbps=12.352 backing_write_Gbps=9.507 modes=0/1024/0 errors=0
+phase=2 seconds=0.461354 ops=0.461354 encoded=0 write=0 read=826449920 logical_Gbps=18.619 backing_write_Gbps=0.000 modes=0/0/0 errors=0
+total_seconds=1.682169 allocated=826454016 compressed_ram=0 index_bytes=5632 peak_RSS_KiB=354732 errors=0
+rep=1 workers=4 queue=2
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=0 workers=4 batch=16 disk_limit=31895486464
+phase=0 seconds=0.538890 ops=0.534683 encoded=826305920 write=826449920 read=0 logical_Gbps=15.940 backing_write_Gbps=12.269 modes=0/1024/0 errors=0
+phase=1 seconds=0.611858 ops=0.611084 encoded=826305920 write=826449920 read=826449920 logical_Gbps=14.039 backing_write_Gbps=10.806 modes=0/1024/0 errors=0
+phase=2 seconds=0.487138 ops=0.487138 encoded=0 write=0 read=826449920 logical_Gbps=17.633 backing_write_Gbps=0.000 modes=0/0/0 errors=0
+total_seconds=1.638040 allocated=826454016 compressed_ram=0 index_bytes=5632 peak_RSS_KiB=102256 errors=0
+rep=1 workers=7 queue=1
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=0 workers=7 batch=16 disk_limit=31895486464
+phase=0 seconds=0.593896 ops=0.592325 encoded=826305920 write=826449920 read=0 logical_Gbps=14.464 backing_write_Gbps=11.133 modes=0/1024/0 errors=0
+phase=1 seconds=0.544341 ops=0.543576 encoded=826305920 write=826449920 read=826449920 logical_Gbps=15.780 backing_write_Gbps=12.146 modes=0/1024/0 errors=0
+phase=2 seconds=0.463645 ops=0.463645 encoded=0 write=0 read=826449920 logical_Gbps=18.527 backing_write_Gbps=0.000 modes=0/0/0 errors=0
+total_seconds=1.601980 allocated=826454016 compressed_ram=0 index_bytes=5632 peak_RSS_KiB=106880 errors=0
+rep=1 workers=4 queue=8
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=0 workers=4 batch=16 disk_limit=31895486464
+phase=0 seconds=0.618671 ops=0.617309 encoded=826305920 write=826449920 read=0 logical_Gbps=13.885 backing_write_Gbps=10.687 modes=0/1024/0 errors=0
+phase=1 seconds=0.668318 ops=0.667594 encoded=826305920 write=826449920 read=826449920 logical_Gbps=12.853 backing_write_Gbps=9.893 modes=0/1024/0 errors=0
+phase=2 seconds=0.436611 ops=0.436611 encoded=0 write=0 read=826449920 logical_Gbps=19.674 backing_write_Gbps=0.000 modes=0/0/0 errors=0
+total_seconds=1.723703 allocated=826454016 compressed_ram=0 index_bytes=5632 peak_RSS_KiB=404848 errors=0
+rep=1 workers=10 queue=2
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=0 workers=10 batch=16 disk_limit=31895486464
+phase=0 seconds=0.603252 ops=0.602144 encoded=826305920 write=826449920 read=0 logical_Gbps=14.239 backing_write_Gbps=10.960 modes=0/1024/0 errors=0
+phase=1 seconds=0.611277 ops=0.610552 encoded=826305920 write=826449920 read=826449920 logical_Gbps=14.052 backing_write_Gbps=10.816 modes=0/1024/0 errors=0
+phase=2 seconds=0.457497 ops=0.457497 encoded=0 write=0 read=826449920 logical_Gbps=18.776 backing_write_Gbps=0.000 modes=0/0/0 errors=0
+total_seconds=1.672128 allocated=826454016 compressed_ram=0 index_bytes=5632 peak_RSS_KiB=254164 errors=0
+rep=2 workers=7 queue=1
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=0 workers=7 batch=16 disk_limit=31895482368
+phase=0 seconds=1.114101 ops=1.111849 encoded=826305920 write=826449920 read=0 logical_Gbps=7.710 backing_write_Gbps=5.934 modes=0/1024/0 errors=0
+phase=1 seconds=0.928543 ops=0.927730 encoded=826305920 write=826449920 read=826449920 logical_Gbps=9.251 backing_write_Gbps=7.120 modes=0/1024/0 errors=0
+phase=2 seconds=0.645935 ops=0.645935 encoded=0 write=0 read=826449920 logical_Gbps=13.298 backing_write_Gbps=0.000 modes=0/0/0 errors=0
+total_seconds=2.688762 allocated=826454016 compressed_ram=0 index_bytes=5632 peak_RSS_KiB=107136 errors=0
+rep=2 workers=4 queue=4
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=0 workers=4 batch=16 disk_limit=31895482368
+phase=0 seconds=0.542615 ops=0.541372 encoded=826305920 write=826449920 read=0 logical_Gbps=15.831 backing_write_Gbps=12.185 modes=0/1024/0 errors=0
+phase=1 seconds=0.657664 ops=0.656775 encoded=826305920 write=826449920 read=826449920 logical_Gbps=13.061 backing_write_Gbps=10.053 modes=0/1024/0 errors=0
+phase=2 seconds=0.594219 ops=0.594219 encoded=0 write=0 read=826449920 logical_Gbps=14.456 backing_write_Gbps=0.000 modes=0/0/0 errors=0
+total_seconds=1.794649 allocated=826454016 compressed_ram=0 index_bytes=5632 peak_RSS_KiB=202992 errors=0
+rep=2 workers=7 queue=2
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=0 workers=7 batch=16 disk_limit=31895482368
+phase=0 seconds=0.609059 ops=0.607760 encoded=826305920 write=826449920 read=0 logical_Gbps=14.104 backing_write_Gbps=10.855 modes=0/1024/0 errors=0
+phase=1 seconds=0.601084 ops=0.599868 encoded=826305920 write=826449920 read=826449920 logical_Gbps=14.291 backing_write_Gbps=10.999 modes=0/1024/0 errors=0
+phase=2 seconds=0.453127 ops=0.453127 encoded=0 write=0 read=826449920 logical_Gbps=18.957 backing_write_Gbps=0.000 modes=0/0/0 errors=0
+total_seconds=1.663430 allocated=826454016 compressed_ram=0 index_bytes=5632 peak_RSS_KiB=178096 errors=0
+rep=2 workers=4 queue=2
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=0 workers=4 batch=16 disk_limit=31895482368
+phase=0 seconds=0.592523 ops=0.591008 encoded=826305920 write=826449920 read=0 logical_Gbps=14.497 backing_write_Gbps=11.158 modes=0/1024/0 errors=0
+phase=1 seconds=0.549498 ops=0.547973 encoded=826305920 write=826449920 read=826449920 logical_Gbps=15.632 backing_write_Gbps=12.032 modes=0/1024/0 errors=0
+phase=2 seconds=0.463538 ops=0.463538 encoded=0 write=0 read=826449920 logical_Gbps=18.531 backing_write_Gbps=0.000 modes=0/0/0 errors=0
+total_seconds=1.605656 allocated=826454016 compressed_ram=0 index_bytes=5632 peak_RSS_KiB=102128 errors=0
+rep=2 workers=7 queue=4
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=0 workers=7 batch=16 disk_limit=31895482368
+phase=0 seconds=0.579508 ops=0.577384 encoded=826305920 write=826449920 read=0 logical_Gbps=14.823 backing_write_Gbps=11.409 modes=0/1024/0 errors=0
+phase=1 seconds=0.653729 ops=0.652243 encoded=826305920 write=826449920 read=826449920 logical_Gbps=13.140 backing_write_Gbps=10.114 modes=0/1024/0 errors=0
+phase=2 seconds=0.446239 ops=0.446239 encoded=0 write=0 read=826449920 logical_Gbps=19.250 backing_write_Gbps=0.000 modes=0/0/0 errors=0
+total_seconds=1.679579 allocated=826454016 compressed_ram=0 index_bytes=5632 peak_RSS_KiB=354732 errors=0
+rep=2 workers=10 queue=2
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=0 workers=10 batch=16 disk_limit=31895482368
+phase=0 seconds=0.586764 ops=0.585594 encoded=826305920 write=826449920 read=0 logical_Gbps=14.639 backing_write_Gbps=11.268 modes=0/1024/0 errors=0
+phase=1 seconds=0.573498 ops=0.572865 encoded=826305920 write=826449920 read=826449920 logical_Gbps=14.978 backing_write_Gbps=11.529 modes=0/1024/0 errors=0
+phase=2 seconds=0.455237 ops=0.455237 encoded=0 write=0 read=826449920 logical_Gbps=18.869 backing_write_Gbps=0.000 modes=0/0/0 errors=0
+total_seconds=1.615608 allocated=826454016 compressed_ram=0 index_bytes=5632 peak_RSS_KiB=254164 errors=0
+rep=2 workers=4 queue=8
+requested_bits=8589934592 stored_bits=8589934592 logical_ram=0 workers=4 batch=16 disk_limit=31895478272
+phase=0 seconds=0.547794 ops=0.546753 encoded=826305920 write=826449920 read=0 logical_Gbps=15.681 backing_write_Gbps=12.069 modes=0/1024/0 errors=0
+phase=1 seconds=0.665994 ops=0.665207 encoded=826305920 write=826449920 read=826449920 logical_Gbps=12.898 backing_write_Gbps=9.927 modes=0/1024/0 errors=0
+phase=2 seconds=0.437638 ops=0.437638 encoded=0 write=0 read=826449920 logical_Gbps=19.628 backing_write_Gbps=0.000 modes=0/0/0 errors=0
+total_seconds=1.651619 allocated=826454016 compressed_ram=0 index_bytes=5632 peak_RSS_KiB=404848 errors=0
