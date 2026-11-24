@@ -35,6 +35,13 @@
       "approved_for_tag": true,
       "runtime_verified": true,
       "verification": "PR #9; 32 KiB build physically stored and inverted 373,561,491,456 bits with two complete scans and zero errors, no new OOM events. 640 codec round trips across geometries, entropy checks, format rejection, initializer equivalence, arena/budget/sparse regressions and three final smoke runs passed. CI run 45376448759 compiled successfully, runtime skipped for unavailable ISA. 63 archived SHA-256 entries."
+    },
+    {
+      "version": "v32",
+      "commit": "c37b44a84b66ac70750099cecb0675b195b0ad96",
+      "approved_for_tag": true,
+      "runtime_verified": true,
+      "verification": "PR #10; four matched streaming inversion comparisons and four matched prefix-write comparisons passed, 7,680 locator cases and eight reopen transactions passed. Full-capacity attempt stopped at headroom guard before inversion; V31 retains capacity record. Formatting: 33 files token-equivalent, 18 preprocessed configurations verified except assertion diagnostic spelling/lines; full local regression suite passed. GitHub CI run 45379715076 compiled successfully, runtime skipped for unavailable ISA. 61 archived SHA-256 entries."
     }
   ]
 }
