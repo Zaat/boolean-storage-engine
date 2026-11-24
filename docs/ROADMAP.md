@@ -19,6 +19,11 @@ Current official B1 record: 375,004,332,032 bits; 99.7352% of 376B, 93.7511% of 
 
 Current next gate: V48 compare specialized transition codecs with V47's complete protocol, and explicitly reassess the primary B1 bottleneck. No artificial version increments, no unrelated optimization series. The official 400B graduation criterion is unchanged. No Newt testing.
 
+
+### Mandatory pre-release decision review (V48 onward)
+
+See [V48 decision review](V48_DECISION.md) for the current measured capacity deficit, prioritized gates, expected benefits, stop criteria and lessons. P0 exact native B1 recovery and capacity/time feasibility first; V48 transition/run-codec candidate is conditional secondary work, not a primary capacity claim. Before each new release document a causal hypothesis, quantified expected benefit, current bottleneck, cheaper alternatives, bounded resource/time budget, correctness and promotion criteria. Afterward compare expected and observed, record failures and accept/optional/reject decision, update PROGRESS.md and carry lessons forward. No automatic version bump for paperwork, no arbitrary optimization series. Reassess primary bottleneck each release while stalled. No change to 1.0 graduation or device restrictions.
+
 ## Release numbering and 1.0 graduation
 
 Continue experimental releases V42 through V99 as needed, with each release documenting actual improvements and verification. After V99, the next release is **1.0** only if the primary 400,000,000,000 simultaneous physically stored Boolean goal has been achieved and fully verified under the established correctness protocol (addressable and mutable data, complete pre/post physical inversion scans, zero errors). Record the execution environment; do not confuse cloud scalability with a constrained sandbox record. If the goal is not met by V99, continue pre-1.0 development rather than declaring 1.0 prematurely. This is a graduation rule, not a requirement to artificially create versions or postpone a capacity achievement. No change to the sandbox-first priority or personal-device restrictions.
