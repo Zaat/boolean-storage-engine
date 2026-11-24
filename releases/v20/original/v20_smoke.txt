@@ -1,0 +1,8 @@
+stream bytes=33554432 bits=268435456 alloc=25640960 index=32768 seconds=0.061637
+cold workers=1 reads=24000 seconds=6.283068 reads_per_s=3819.79 submitted_read_bytes=398256768 errors=0
+cold workers=2 reads=24000 seconds=5.690530 reads_per_s=4217.53 submitted_read_bytes=398256768 errors=0
+cold workers=4 reads=24000 seconds=3.113860 reads_per_s=7707.47 submitted_read_bytes=398256768 errors=0
+cold workers=8 reads=24000 seconds=1.798583 reads_per_s=13343.84 submitted_read_bytes=398256768 errors=0
+cold workers=16 reads=24000 seconds=1.260017 reads_per_s=19047.37 submitted_read_bytes=398256768 errors=0
+cold workers=32 reads=24000 seconds=0.882448 reads_per_s=27197.07 submitted_read_bytes=398256768 errors=0
+cold workers=1 reads=24000 seconds=7.925350 reads_per_s=3028.26 submitted_read_bytes=398256768 errors=0
