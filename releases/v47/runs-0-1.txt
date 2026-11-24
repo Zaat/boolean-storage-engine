@@ -1,0 +1,96 @@
+init profile=0 seed=0000000000000000 block=524288 adaptive=0 bits=268435456 frames=64 length=33555456 padded=33555456 index=1056 base_alloc=33558528 modes=64,0,0 seconds=0.038196 encode_check=0.011462
+mutate seconds=0.029523 direct=4000 records=0 base_read=33555456 base_write=4000 pool_alloc=4096
+verify inv=0 seconds=0.015395 point_seconds=0.000242 submitted_read=33555456 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.125339 reads=4096 submitted_read=2147549184 errors=0
+invert seconds=0.009547 submitted_write=33555456
+verify inv=1 seconds=0.016942 point_seconds=0.000195 submitted_read=33555456 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.102061 reads=4096 submitted_read=2147549184 errors=0
+PASS base_alloc=33558528 pool_alloc=4096 rss_KiB=3896
+init profile=0 seed=0000000000000000 block=4096 adaptive=1 bits=268435456 frames=8192 length=33554432 padded=33554432 index=131104 base_alloc=33689600 modes=0,8192,0 seconds=0.075552 encode_check=0.040471
+mutate seconds=0.031412 direct=4000 records=0 base_read=13037568 base_write=4000 pool_alloc=4096
+verify inv=0 seconds=0.017471 point_seconds=0.000512 submitted_read=33554432 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.004028 reads=4096 submitted_read=16777216 errors=0
+invert seconds=0.020564 submitted_write=33554432
+verify inv=1 seconds=0.017294 point_seconds=0.000456 submitted_read=33554432 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.003468 reads=4096 submitted_read=16777216 errors=0
+PASS base_alloc=33689600 pool_alloc=4096 rss_KiB=2560
+init profile=0 seed=0000000000000000 block=16384 adaptive=1 bits=268435456 frames=2048 length=33554432 padded=33554432 index=32800 base_alloc=33591296 modes=0,2048,0 seconds=0.067873 encode_check=0.031567
+mutate seconds=0.047565 direct=4000 records=0 base_read=28786688 base_write=4000 pool_alloc=4096
+verify inv=0 seconds=0.016388 point_seconds=0.000234 submitted_read=33554432 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.007432 reads=4096 submitted_read=67108864 errors=0
+invert seconds=0.016266 submitted_write=33554432
+verify inv=1 seconds=0.015123 point_seconds=0.000194 submitted_read=33554432 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.006916 reads=4096 submitted_read=67108864 errors=0
+PASS base_alloc=33591296 pool_alloc=4096 rss_KiB=2560
+init profile=0 seed=0000000000000000 block=65536 adaptive=1 bits=268435456 frames=512 length=33554432 padded=33554432 index=8224 base_alloc=33566720 modes=0,512,0 seconds=0.044061 encode_check=0.017943
+mutate seconds=0.045993 direct=4000 records=0 base_read=33554432 base_write=4000 pool_alloc=4096
+verify inv=0 seconds=0.014316 point_seconds=0.000160 submitted_read=33554432 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.016925 reads=4096 submitted_read=268435456 errors=0
+invert seconds=0.012249 submitted_write=33554432
+verify inv=1 seconds=0.015408 point_seconds=0.000196 submitted_read=33554432 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.018301 reads=4096 submitted_read=268435456 errors=0
+PASS base_alloc=33566720 pool_alloc=4096 rss_KiB=2688
+init profile=0 seed=d1b54a32d192ed03 block=524288 adaptive=0 bits=268435456 frames=64 length=33555456 padded=33555456 index=1056 base_alloc=33558528 modes=64,0,0 seconds=0.031532 encode_check=0.011492
+mutate seconds=0.025898 direct=4000 records=0 base_read=33555456 base_write=4000 pool_alloc=4096
+verify inv=0 seconds=0.015209 point_seconds=0.000520 submitted_read=33555456 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.104202 reads=4096 submitted_read=2147549184 errors=0
+invert seconds=0.010009 submitted_write=33555456
+verify inv=1 seconds=0.014100 point_seconds=0.000191 submitted_read=33555456 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.165262 reads=4096 submitted_read=2147549184 errors=0
+PASS base_alloc=33558528 pool_alloc=4096 rss_KiB=3908
+init profile=0 seed=d1b54a32d192ed03 block=4096 adaptive=1 bits=268435456 frames=8192 length=33554432 padded=33554432 index=131104 base_alloc=33689600 modes=0,8192,0 seconds=0.076529 encode_check=0.039757
+mutate seconds=0.035037 direct=4000 records=0 base_read=13037568 base_write=4000 pool_alloc=4096
+verify inv=0 seconds=0.018666 point_seconds=0.000518 submitted_read=33554432 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.004301 reads=4096 submitted_read=16777216 errors=0
+invert seconds=0.020683 submitted_write=33554432
+verify inv=1 seconds=0.016587 point_seconds=0.000464 submitted_read=33554432 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.004173 reads=4096 submitted_read=16777216 errors=0
+PASS base_alloc=33689600 pool_alloc=4096 rss_KiB=2560
+init profile=0 seed=d1b54a32d192ed03 block=16384 adaptive=1 bits=268435456 frames=2048 length=33554432 padded=33554432 index=32800 base_alloc=33591296 modes=0,2048,0 seconds=0.067529 encode_check=0.032031
+mutate seconds=0.024519 direct=4000 records=0 base_read=28786688 base_write=4000 pool_alloc=4096
+verify inv=0 seconds=0.015736 point_seconds=0.000220 submitted_read=33554432 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.006855 reads=4096 submitted_read=67108864 errors=0
+invert seconds=0.013100 submitted_write=33554432
+verify inv=1 seconds=0.014890 point_seconds=0.000229 submitted_read=33554432 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.007306 reads=4096 submitted_read=67108864 errors=0
+PASS base_alloc=33591296 pool_alloc=4096 rss_KiB=2560
+init profile=0 seed=d1b54a32d192ed03 block=65536 adaptive=1 bits=268435456 frames=512 length=33554432 padded=33554432 index=8224 base_alloc=33566720 modes=0,512,0 seconds=0.051933 encode_check=0.017724
+mutate seconds=0.030179 direct=4000 records=0 base_read=33554432 base_write=4000 pool_alloc=4096
+verify inv=0 seconds=0.017059 point_seconds=0.000177 submitted_read=33554432 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.021751 reads=4096 submitted_read=268435456 errors=0
+invert seconds=0.012576 submitted_write=33554432
+verify inv=1 seconds=0.016093 point_seconds=0.000183 submitted_read=33554432 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.018395 reads=4096 submitted_read=268435456 errors=0
+PASS base_alloc=33566720 pool_alloc=4096 rss_KiB=2688
+init profile=1 seed=0000000000000000 block=524288 adaptive=0 bits=268435456 frames=64 length=25560798 padded=25561040 index=1056 base_alloc=25563136 modes=64,0,0 seconds=0.111888 encode_check=0.067743
+mutate seconds=0.022638 direct=3021 records=978 base_read=25560798 base_write=3021 pool_alloc=16384
+verify inv=0 seconds=0.076974 point_seconds=0.036536 submitted_read=25560798 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.083439 reads=4096 submitted_read=1635143327 errors=0
+invert seconds=0.008619 submitted_write=25561040
+verify inv=1 seconds=0.075615 point_seconds=0.035520 submitted_read=25560798 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.080007 reads=4096 submitted_read=1635143327 errors=0
+PASS base_alloc=25563136 pool_alloc=16384 rss_KiB=3652
+init profile=1 seed=0000000000000000 block=4096 adaptive=1 bits=268435456 frames=8192 length=25725283 padded=25753864 index=131104 base_alloc=25886720 modes=8192,0,0 seconds=0.257030 encode_check=0.212864
+mutate seconds=0.020259 direct=3021 records=978 base_read=9995509 base_write=3021 pool_alloc=16384
+verify inv=0 seconds=0.045072 point_seconds=0.002596 submitted_read=25725283 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.004981 reads=4096 submitted_read=12858806 errors=0
+invert seconds=0.018144 submitted_write=25753864
+verify inv=1 seconds=0.044362 point_seconds=0.002519 submitted_read=25725283 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.004489 reads=4096 submitted_read=12858806 errors=0
+PASS base_alloc=25886720 pool_alloc=16384 rss_KiB=2560
+init profile=1 seed=0000000000000000 block=16384 adaptive=1 bits=268435456 frames=2048 length=25600866 padded=25608104 index=32800 base_alloc=25640960 modes=2048,0,0 seconds=0.237358 encode_check=0.197559
+mutate seconds=0.019240 direct=3021 records=978 base_read=21963762 base_write=3021 pool_alloc=16384
+verify inv=0 seconds=0.043154 point_seconds=0.003056 submitted_read=25600866 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.007855 reads=4096 submitted_read=51179122 errors=0
+invert seconds=0.012660 submitted_write=25608104
+verify inv=1 seconds=0.055776 point_seconds=0.003538 submitted_read=25600866 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.013173 reads=4096 submitted_read=51179122 errors=0
+PASS base_alloc=25640960 pool_alloc=16384 rss_KiB=2560
+init profile=1 seed=0000000000000000 block=65536 adaptive=1 bits=268435456 frames=512 length=25569928 padded=25571744 index=8224 base_alloc=25583616 modes=512,0,0 seconds=0.222385 encode_check=0.185175
+mutate seconds=0.023382 direct=3021 records=978 base_read=25569928 base_write=3021 pool_alloc=16384
+verify inv=0 seconds=0.046181 point_seconds=0.006310 submitted_read=25569928 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.014032 reads=4096 submitted_read=204467549 errors=0
+invert seconds=0.009789 submitted_write=25571744
+verify inv=1 seconds=0.049764 point_seconds=0.007109 submitted_read=25569928 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.015436 reads=4096 submitted_read=204467549 errors=0
+PASS base_alloc=25583616 pool_alloc=16384 rss_KiB=2688
