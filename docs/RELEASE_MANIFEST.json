@@ -360,5 +360,34 @@
       "v25_smoke.txt": "27a72dc3d81c2c96c798e8164b21eec716f70c35eb3e2250ca7fe5e43399dc0c",
       "v9_cache.h": "e250e4c673c201f10dc5398346845b182c25b87c28f0720969ebe33e8a4c3a47"
     }
+  },
+  {
+    "version": "v26",
+    "original_files": 23,
+    "sha256": {
+      "buffered1.txt": "ee2b2a8942084d0ef117fb2bd7d309406e47cf28d80f0b0a7f54d2184878ae14",
+      "buffered2.txt": "3a46a6cb8948eb1880f9504cea3092f150ce6fe1680979fc99a8140dad46a6e7",
+      "buffered_smoke.txt": "eae9132c562527b1fc80f585f85356a75e896f93662e67a12ea9815fbdbcc96e",
+      "direct_reopen.txt": "a3e7367879c4ae4cabb79065632831c6484f0ba2c3a65e15011829be27230be4",
+      "environment.txt": "f6f3c9e4fc606363d7501705421cbb9610da9d186d6f5217cf931da98e45ca07",
+      "final_smoke.txt": "0010ebd7fb17607fc7c6b3ce606633c673b1396bbce0576c64d9bb9f2d97db0c",
+      "hybrid_v18.c": "fccf9d4377056fd5427f3520d6c9fee0152e4c03c97195b3f2585772605009bc",
+      "smoke.txt": "1b992604e2501a1b0cc9aa67f18bc6d69bed34b72de42b48d6c5897747532d51",
+      "trial1.txt": "16babbc946625ae1f2e8f4b6b361cc25168e6aa87e0eeb7a44f0d90ab13c6d99",
+      "trial2.txt": "65f9fdfa25effd442d36ee43c6cfc1862d7746a341163aa8582847d2d25015ea",
+      "trial3.txt": "7bd884bc9c0a01f8d330d31c23b1c8caf55328ee427c566a65baa60fc73fd2b5",
+      "trial4.txt": "11079d1106e23af129232349ac357a00742e4616bff5c2f5b576fa4dbd671837",
+      "v18_point.h": "ccb2e34135c6df03d9214b8356db4388bb360d4647307e1a6d88052289f7456a",
+      "v24_core_full.h": "96594a105b67d4fc64d5c44f4ce75b09fa4e8ea6c63dfa4a73e79ba74a55efca",
+      "v24_large.h": "440fd2cd9fb521313a06b9f6019c5d92f0b3c6c8b8afa4ef951be5034e6594d2",
+      "v24_native.h": "be7cf46d18f7889ddf290fb5dd3263d34b6561fc66bc2ad92c8ae60c4dcacd42",
+      "v25_bulk.h": "1624af340a01b33dc6985e88e9a3e8196991fe6c9ba6a1cfe1b86b47df4dcf11",
+      "v25_codec_test.c": "bd899fa8301d84eef633f5e816ae213bd02412be75dd79e6b5f3078ae9fa11cb",
+      "v25_hybrid.c": "52c730d70ca5bbf3bc07a09fae454e336806524f46ca25e2d1e0bb90dbba5781",
+      "v26_buffered.h": "b8b4cb9ad047f90070ef78f904a9203a9c9657130e09b21b23638adba049103c",
+      "v26_bulk.h": "7002c6dd77aa064144089126696f84b82653085e0fe12f486b6d9e1641e49637",
+      "v26_hybrid.c": "502c57f49468946c0e416ca0154e8437dbb6e5b9057eabc2c1e01b4c4d8a681f",
+      "v9_cache.h": "b041e48f3e511a0571ad320bf7a1e6f66c5ae0f10e6fdb1b7f175f916f232e47"
+    }
   }
 ]

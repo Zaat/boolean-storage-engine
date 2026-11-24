@@ -5,3 +5,5 @@ Keep raw logs, exact source, build flags, seed/data distribution, environment li
 A capacity claim requires initialization, physical modification and complete readback, with zero errors. Newer hybrid tests also check randomized reads/writes and complete post-update scans. Clean reopen verifies persistent disk data only, not volatile RAM or power-loss safety. Do not run huge allocation tests on shared or production machines.
 
 V24 record: `releases/v24/original/v24_full.txt`. V25's incomplete larger SIMD attempt remains in the logs. No historical benchmark has been rerun by this packaging operation.
+
+V26: see [release methodology and raw results](../releases/v26/README.md). Direct AIO and buffered wave paths passed complete readback, with explicit post-inversion reopen checks in final smoke tests. Report order effects and both arithmetic and time-weighted rates; do not promote a peak trial to a sustained record. Capacity record remains V24.

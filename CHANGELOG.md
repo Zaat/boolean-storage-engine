@@ -2,6 +2,10 @@
 
 Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
 
+## [V26](releases/v26/README.md)
+
+Aligned asynchronous direct physical inversion and byte-budgeted buffered inversion; both experimental. Counterbalanced comparisons, disk reopen after bulk operations and expanded smoke tests. No new capacity record; V25 scheduler remains default.
+
 ## [V25](releases/v25/README.md)
 
 Native SIMD physical bulk inversion; V24 capacity remains the record.

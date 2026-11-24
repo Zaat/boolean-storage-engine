@@ -4,7 +4,7 @@ Experimental Linux x86-64 compressed, mutable Boolean storage. The primary goal 
 
 ## Current milestone
 
-**373,024,620,544 bits** verified in V24, exceeding V15 by 24,117,248 bits. V25 added native physical SIMD bulk inversion; no new capacity record. See [V24 raw log](releases/v24/original/v24_full.txt) and [V25 notes](releases/v25/README.md). The workload is compressible; 400B arbitrary bits require 50 GB before overhead.
+**373,024,620,544 bits** verified in V24, exceeding V15 by 24,117,248 bits. V25 added native physical SIMD bulk inversion; V26 adds optional aligned AIO and byte-budgeted buffered inversion, with no new capacity record. See [V24 raw log](releases/v24/original/v24_full.txt) and [V26 notes](releases/v26/README.md). The workload is compressible; 400B arbitrary bits require 50 GB before overhead.
 
 ## Quick start
 
@@ -16,8 +16,8 @@ make test
 make smoke
 ```
 
-The current build uses `src/` (formatted V25 snapshot). Historical artifacts are in `releases/`, including original source and logs; `formatted/` contains whitespace-only C/header views where token checks passed. Use the original per-release notes for exact historical commands. See [architecture](docs/ARCHITECTURE.md), [benchmark methodology](docs/BENCHMARKS.md), [release history](CHANGELOG.md), and [legacy recovery inventory](docs/LEGACY_RECOVERY.md).
+The current build uses `src/` (V26, proven V25 bulk scheduler by default). Historical artifacts are in `releases/`, including original source and logs; `formatted/` contains whitespace-only C/header views where token checks passed. Use the original per-release notes for exact historical commands. See [architecture](docs/ARCHITECTURE.md), [benchmark methodology](docs/BENCHMARKS.md), [release history](CHANGELOG.md), and [legacy recovery inventory](docs/LEGACY_RECOVERY.md).
 
 ## Next milestone
 
-V26: aligned asynchronous bulk I/O, memory-budget management, and 374–375B capacity if resources permit. 400B remains the objective.
+V27: repeated matched bulk benchmarks, packed RAM allocation and full-capacity memory budgeting. 400B remains the objective.

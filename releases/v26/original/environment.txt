@@ -1,0 +1,11 @@
+Benchmark environment (current Linux sandbox)
+Linux 6.18.57 x86_64 GNU/Linux
+gcc (Debian 14.2.0-19) 14.2.0
+memory.max=4294967296
+cpu.max=400000 100000
+memory.current=812822528
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          32G   19M   30G   1% /
+Architecture:                            x86_64
+CPU(s):                                  5
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C

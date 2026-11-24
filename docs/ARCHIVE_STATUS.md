@@ -10,3 +10,7 @@
 ## Packaging validation
 
 The formatted V25 source compiled locally and passed the 320 codec round trips plus a fresh 167,772,160-bit hybrid smoke run (48,000 sampled reads, 4,000 flips, three full readback passes). See `V25_PACKAGING_SMOKE.txt`. Other archival versions were not rerun.
+
+## V26 addition
+
+V26 is the first new GitHub-managed development release. Its original source dependencies and raw logs are archived separately under `releases/v26/original/`. Previous counts above describe the historical V25 reconstruction. New source follows the existing project style; no automatic clang-format was available in the benchmark environment.
