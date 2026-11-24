@@ -6,20 +6,22 @@ The research goal is to physically store, individually address and rapidly modif
 
 [Architecture](docs/ARCHITECTURE.md) · [Benchmarks](docs/BENCHMARKS.md) · [Quick start](#quick-start) · [Release notes](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md)
 
-![Capacity progression: V28 370.332B, V29 372.337B, V30 373.100B, V31 373.561B; 93.39% of the 400B target](docs/assets/capacity.svg)
+![Capacity progression: V28 370.332B, V29 372.337B, V30 373.100B, V31 373.561B, V34 375.004B; 93.75% of the 400B target](docs/assets/capacity.svg)
 
 ## Where we stand
 
 | Metric | Verified result | Evidence |
 |---|---:|---|
-| **All-time capacity with physical inversion** | **373,561,491,456 bits** | [V31 full run](releases/v31/original/full32.txt) |
-| Goal completion | 93.3904% | 400B target |
+| **All-time capacity with physical inversion** | **375,004,332,032 bits** | [V34 full run](releases/v34/original/full512.txt) |
+| Goal completion | 93.7511% | 400B target |
 | Historical bulk speed record | 20.709 logical Gbit/s | [V14](releases/v14/README.md) |
-| Current experimental release | V33 | [Adaptive storage](releases/v33/README.md) |
+| Current experimental release | V34 | [Capacity milestone](releases/v34/README.md) |
+
+**375B milestone achieved.** V34’s optional 512 KiB geometry, sector-preserving direct inversion, retired disk-extent hole punching and a single-slot RAM update cache passed full physical inversion and both complete scans. Peak RSS 3.466 GiB, 7.738 logical Gbit/s inversion, zero errors or new OOM events. The run is deliberately near the resource limit, not a recommended production configuration. [Read the results](releases/v34/README.md).
 
 V33 adds an **experimental adaptive storage path** for sparse, run-heavy and repetitive blocks. On 1.074B-bit matched trials, periodic data required 1.615% of raw space after updates and full inversion; the unchanged workload saved only 0.068% relative to the old codec. The V32 fast path remains default.
 
-V32 reduces scheduling workspace and improves mean bulk inversion throughput by **9–11%** in four matched comparisons. Its partial-read writer reduces submitted read bytes by **69.84%**, but is slower on the tested local storage. Both are opt-in. A near-capacity V32 attempt stopped at its memory-headroom guard before completing inversion; V31 remains the record.
+V32 reduces scheduling workspace and improves mean bulk inversion throughput by **9–11%** in four matched comparisons. Its partial-read writer reduces submitted read bytes by **69.84%**, but is slower on the tested local storage. Both are opt-in. A near-capacity V32 attempt stopped at its memory-headroom guard before completing inversion; V31 was the prior record.
 
 > **Research status:** These results use a specific compressible workload, not arbitrary random data. 400B incompressible bits require 50 GB before overhead. RAM-only extents are volatile; clean disk synchronization is not crash atomicity. The engine is a single-owner experimental benchmark, not a production database.
 
@@ -81,7 +83,7 @@ Historical source and raw measurements remain unchanged. The [`original/`](relea
 | Start here | For deeper reading |
 |---|---|
 | [Design and data flow](docs/ARCHITECTURE.md) | [Code navigation and conventions](docs/CODE_GUIDE.md) |
-| [Results and records](docs/BENCHMARKS.md) | [Release evidence and methodology](releases/v32/README.md) |
+| [Results and records](docs/BENCHMARKS.md) | [Release evidence and methodology](releases/v34/README.md) |
 | [400B roadmap](docs/ROADMAP.md) | [Archive status](docs/ARCHIVE_STATUS.md) · [Legacy recovery](docs/LEGACY_RECOVERY.md) |
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)

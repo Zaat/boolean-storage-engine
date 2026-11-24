@@ -1,0 +1,10 @@
+init30 workers=4 bytes=42005954560 bits=336047636480 alloc=31999098880 index=640960 staging=68700288 seconds=30.295263 peak_RSS_KiB=56244
+ram arena hugepage advice=0
+ram_init_packed logical=4869586944 payload=3709653000 arena_virtual=4870858432 index=74304 seconds=4.019036 cgroup=4281470976
+queued depth=2 merge=1 reads=21498 requests=18816 seconds=7.464994 reads_per_s=2879.84 submitted_read_bytes=7591452672 errors=0
+mixed_read trial=0 reads=24000 disk=21498 ram=2502 seconds=7.481690 per_s=3207.83 errors=0
+queued depth=2 merge=1 reads=21482 requests=18928 seconds=6.943147 reads_per_s=3093.99 submitted_read_bytes=7636807680 errors=0
+mixed_read trial=1 reads=24000 disk=21482 ram=2518 seconds=6.951392 per_s=3452.55 errors=0
+parallel_write q=2 workers=1 flips=3585 groups=3494 seconds=6.739358 flips_per_s=531.95 direct=2615 fallback=970 submitted_read_bytes=1409851392 payload_write_bytes=389073623 writes=3494
+RAM point-update headroom guard
+exit_status=2

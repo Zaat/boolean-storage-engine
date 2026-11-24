@@ -2,6 +2,10 @@
 
 Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
 
+## [V34](releases/v34/README.md)
+
+**375B milestone — 375,004,332,032 fully verified bits.** Optional 64/128/512 KiB geometries, narrow operational workspace, direct sector-preserving physical inversion, reclaim retired disk sectors, single-slot RAM updates and bounded compaction. Two complete scans and 4,000 point modifications passed, no new OOM events. Earlier 375B guard stops and 374.618B run retained. V32 remains the fast default.
+
 ## [V33](releases/v33/README.md)
 
 **Experimental adaptive block storage.** Compact mode-3 headers, sparse bit positions, run transitions and periodic templates with exact exceptions integrated into packed RAM/disk extents. 28 final matched storage trials and all full readbacks passed; structured distributions save 83–98% additional space, unchanged workload 0.068%. V32 fast path and V31 capacity record unchanged.

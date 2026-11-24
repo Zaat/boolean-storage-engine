@@ -1,34 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
   <title id="title">Road to 400 billion Booleans</title>
-  <desc id="desc">Fully inverted and verified capacity: V28 370.332, V29 372.337, V30 373.100, V31 373.561 billion. 93.3904 percent of goal.</desc>
+  <desc id="desc">V34 achieved 375.004 billion physically inverted, verified Booleans, 93.7511 percent of the 400 billion goal.</desc>
   <rect x="1" y="1" width="898" height="298" rx="16" fill="#f7f9fc" stroke="#dce4ed"/>
   <g font-family="Arial, Helvetica, sans-serif" fill="#172d43">
     <text x="28" y="34" font-size="13" font-weight="700" letter-spacing="1">PHYSICALLY STORED</text>
     <text x="28" y="53" font-size="13" font-weight="700" letter-spacing="1">FULL INVERSION VERIFIED</text>
-    <text x="28" y="98" font-size="36" font-weight="700">373.561B</text>
-    <text x="28" y="122" font-size="14" fill="#506477">V31 record / 400B target</text>
+    <text x="28" y="98" font-size="36" font-weight="700">375.004B</text>
+    <text x="28" y="122" font-size="14" fill="#506477">V34 record / 400B target</text>
     <rect x="28" y="144" width="300" height="12" rx="6" fill="#dbe4ee"/>
-    <rect x="28" y="144" width="280.171" height="12" rx="6" fill="#087d85"/>
-    <text x="28" y="187" font-size="23" font-weight="700" fill="#087d85">93.39%</text>
-    <text x="28" y="208" font-size="13" fill="#506477">26.44B remaining</text>
-    <text x="28" y="254" font-size="12" fill="#506477">V32 capacity attempt incomplete.</text>
-    <text x="28" y="272" font-size="12" fill="#506477">V31 remains the verified record.</text>
+    <rect x="28" y="144" width="281.253" height="12" rx="6" fill="#087d85"/>
+    <text x="28" y="187" font-size="23" font-weight="700" fill="#087d85">93.75%</text>
+    <text x="28" y="208" font-size="13" fill="#506477">25.00B remaining</text>
+    <text x="28" y="254" font-size="14" font-weight="700" fill="#087d85">375B milestone achieved</text>
+    <text x="28" y="274" font-size="12" fill="#506477">Zero verification errors.</text>
     <path d="M366 26V274" stroke="#dce4ed"/>
     <text x="392" y="34" font-size="16" font-weight="700">Recent verified capacity</text>
-    <text x="392" y="55" font-size="12" fill="#506477">Billions of bits · zoomed 370–374B axis</text>
-    <g stroke="#dce4ed" stroke-width="1">
-      <path d="M440 96H862M440 132H862M440 168H862M440 204H862M440 240H862"/>
-    </g>
-    <g font-size="12" fill="#506477" text-anchor="end">
-      <text x="429" y="100">374</text><text x="429" y="136">373</text><text x="429" y="172">372</text><text x="429" y="208">371</text><text x="429" y="244">370</text>
-    </g>
-    <path d="M478 228.05L591 155.87L704 128.40L817 111.80" fill="none" stroke="#087d85" stroke-width="3" stroke-linejoin="round"/>
-    <g fill="#087d85" stroke="#f7f9fc" stroke-width="2">
-      <circle cx="478" cy="228.05" r="5"/><circle cx="591" cy="155.87" r="5"/><circle cx="704" cy="128.40" r="5"/><circle cx="817" cy="111.80" r="6"/>
-    </g>
-    <g font-size="13" text-anchor="middle" font-weight="700">
-      <text x="478" y="214">370.332</text><text x="591" y="142">372.337</text><text x="704" y="114">373.100</text><text x="817" y="97">373.561</text>
-    </g>
-    <g font-size="12" fill="#506477" text-anchor="middle"><text x="478" y="264">V28</text><text x="591" y="264">V29</text><text x="704" y="264">V30</text><text x="817" y="264">V31</text></g>
+    <text x="392" y="55" font-size="12" fill="#506477">Billions of bits · zoomed 370–376B axis</text>
+    <path d="M440 240.00H862" stroke="#dce4ed"/><text x="429" y="244.00" font-size="12" fill="#506477" text-anchor="end">370</text>
+    <path d="M440 192.00H862" stroke="#dce4ed"/><text x="429" y="196.00" font-size="12" fill="#506477" text-anchor="end">372</text>
+    <path d="M440 144.00H862" stroke="#dce4ed"/><text x="429" y="148.00" font-size="12" fill="#506477" text-anchor="end">374</text>
+    <path d="M440 96.00H862" stroke="#dce4ed"/><text x="429" y="100.00" font-size="12" fill="#506477" text-anchor="end">376</text>
+    <path d="M475 232.03L560 183.92L645 165.60L730 154.52L815 119.90" fill="none" stroke="#087d85" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="475" cy="232.03" r="5" fill="#087d85" stroke="#f7f9fc" stroke-width="2"/><text x="475" y="218.03" font-size="12" text-anchor="middle" font-weight="700">370.332</text><text x="475" y="264" font-size="12" fill="#506477" text-anchor="middle">V28</text>
+    <circle cx="560" cy="183.92" r="5" fill="#087d85" stroke="#f7f9fc" stroke-width="2"/><text x="560" y="169.92" font-size="12" text-anchor="middle" font-weight="700">372.337</text><text x="560" y="264" font-size="12" fill="#506477" text-anchor="middle">V29</text>
+    <circle cx="645" cy="165.60" r="5" fill="#087d85" stroke="#f7f9fc" stroke-width="2"/><text x="645" y="151.60" font-size="12" text-anchor="middle" font-weight="700">373.100</text><text x="645" y="264" font-size="12" fill="#506477" text-anchor="middle">V30</text>
+    <circle cx="730" cy="154.52" r="5" fill="#087d85" stroke="#f7f9fc" stroke-width="2"/><text x="730" y="140.52" font-size="12" text-anchor="middle" font-weight="700">373.561</text><text x="730" y="264" font-size="12" fill="#506477" text-anchor="middle">V31</text>
+    <circle cx="815" cy="119.90" r="5" fill="#087d85" stroke="#f7f9fc" stroke-width="2"/><text x="815" y="105.90" font-size="12" text-anchor="middle" font-weight="700">375.004</text><text x="815" y="264" font-size="12" fill="#506477" text-anchor="middle">V34</text>
   </g>
 </svg>

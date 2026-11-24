@@ -6,7 +6,7 @@
 
 | Category | Result | Evidence |
 |---|---:|---|
-| Fully verified capacity, including physical inversion | **373,561,491,456 bits** | [V31](../releases/v31/README.md) |
+| Fully verified capacity, including physical inversion | **375,004,332,032 bits** | [V34](../releases/v34/README.md) |
 | Historical logical bulk throughput | **20.709 Gbit/s** | [V14](../releases/v14/README.md), 372B run |
 | V32 near-capacity attempt | 373,586,657,280 bits materialized; incomplete inversion | [V32 raw log](../releases/v32/original/full32.txt) |
 
@@ -22,7 +22,14 @@
 | [V31](../releases/v31/README.md) | 373,561,491,456 | Complete |
 | [V32](../releases/v32/README.md) | 373,586,657,280 | Pre-inversion verification only; excluded from record |
 
-## Latest adaptive storage experiments — V33
+| [V34](../releases/v34/README.md) | 374,618,456,064 | Complete, but reported disk availability exhausted |
+| [V34](../releases/v34/README.md) | **375,004,332,032** | Complete; positive observed disk availability |
+
+## V34 capacity milestone
+
+512 KiB geometry, 40,060 logical MiB on disk and 4,644 in RAM. 48,000 sampled reads, 4,000 point updates, full inversion at 7.738 Gbit/s and two complete scans (92.26 s and 101.05 s), zero errors. The larger geometry trades random-access throughput for capacity. See [full benchmark log](../releases/v34/original/full512.txt) and [failed-attempt evidence](../releases/v34/README.md).
+
+## Adaptive storage experiments — V33
 
 The 32 KiB adaptive prototype stores 1.074B logical bits per trial split equally between disk and RAM. All three scans per trial pass, including after point flips and physical inversion. Combined disk allocation and packed RAM payload/index after inversion: unchanged 76.251% of raw (baseline 76.303%), sparse 1.531%, long runs 0.226%, periodic 1.615%, near-periodic 10.216%. These are distribution-specific, not a new capacity record or high-speed scheduler comparison. See [V33 results](../releases/v33/README.md) and [raw codec research](../research/compression/README.md).
 
