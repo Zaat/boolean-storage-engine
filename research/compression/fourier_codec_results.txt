@@ -1,0 +1,25 @@
+block_bytes=32768 raw_codec_blocks_per_distribution=16 fft_blocks_per_distribution=4
+workload=unchanged raw_bytes=524288 raw_codecs_pct=deflate9:80.07660,bzip2:79.88281,lzma6:79.81415,brotli9:79.71802,lz4hc:82.26166
+  encode_seconds=deflate9:0.08540,bzip2:0.06212,lzma6:0.18240,brotli9:0.29593,lz4hc:0.08043
+  fft_top64_ac_energy_pct=2.91353 exact_period_bits=262144..262144 periodic_storage_pct=100.04883
+  fft_residual_pct=8:82.61719,64:84.97314,256:91.60767,1024:118.68896 predictor_bit_error_pct=8:46.71211,64:43.11190,256:39.42490,1024:36.02791 reconstruction_errors=0
+workload=random raw_bytes=524288 raw_codecs_pct=deflate9:100.04883,bzip2:100.04883,lzma6:100.04883,brotli9:100.04883,lz4hc:100.04883
+  encode_seconds=deflate9:0.01183,bzip2:0.07124,lzma6:0.13613,brotli9:0.15670,lz4hc:0.00746
+  fft_top64_ac_energy_pct=0.41519 exact_period_bits=262144..262144 periodic_storage_pct=100.04883
+  fft_residual_pct=8:100.39062,64:102.44141,256:109.39941,1024:136.10229 predictor_bit_error_pct=8:48.96688,64:47.45960,256:45.30325,1024:41.33282 reconstruction_errors=0
+workload=sparse raw_bytes=524288 raw_codecs_pct=deflate9:1.92108,bzip2:1.96533,lzma6:2.54669,brotli9:2.14844,lz4hc:2.46124
+  encode_seconds=deflate9:0.04514,bzip2:0.00902,lzma6:0.09253,brotli9:0.01119,lz4hc:0.05423
+  fft_top64_ac_energy_pct=0.42113 exact_period_bits=262144..262144 periodic_storage_pct=100.04883
+  fft_residual_pct=8:2.23389,64:4.28467,256:11.31592,1024:39.44092 predictor_bit_error_pct=8:0.10099,64:0.10099,256:0.10099,1024:0.10099 reconstruction_errors=0
+workload=runs raw_bytes=524288 raw_codecs_pct=deflate9:0.34180,bzip2:0.19531,lzma6:0.63477,brotli9:0.09766,lz4hc:0.48828
+  encode_seconds=deflate9:0.00396,bzip2:0.00432,lzma6:0.03317,brotli9:0.00252,lz4hc:0.00116
+  fft_top64_ac_energy_pct=99.68344 exact_period_bits=16384..16384 periodic_storage_pct=6.29883
+  fft_residual_pct=8:0.51270,64:2.56348,256:9.59473,1024:37.71973 predictor_bit_error_pct=8:0.00000,64:0.00000,256:0.00000,1024:0.00000 reconstruction_errors=0
+workload=repeat64 raw_bytes=524288 raw_codecs_pct=deflate9:2.36816,bzip2:3.95050,lzma6:2.05383,brotli9:1.66016,lz4hc:2.02637
+  encode_seconds=deflate9:0.00263,bzip2:0.10239,lzma6:0.02859,brotli9:0.01465,lz4hc:0.00078
+  fft_top64_ac_energy_pct=14.18334 exact_period_bits=4096..4096 periodic_storage_pct=1.61133
+  fft_residual_pct=8:2.66113,64:4.62646,256:11.38916,1024:38.31787 predictor_bit_error_pct=8:43.20068,64:33.96606,256:21.10596,1024:0.93994 reconstruction_errors=0
+workload=uniform raw_bytes=524288 raw_codecs_pct=deflate9:0.19531,bzip2:0.17090,lzma6:0.43945,brotli9:0.07324,lz4hc:0.46387
+  encode_seconds=deflate9:0.00185,bzip2:0.00429,lzma6:0.02546,brotli9:0.00133,lz4hc:0.00087
+  fft_top64_ac_energy_pct=100.00000 exact_period_bits=1..1 periodic_storage_pct=0.04883
+  fft_residual_pct=8:0.51270,64:2.56348,256:9.59473,1024:37.71973 predictor_bit_error_pct=8:0.00000,64:0.00000,256:0.00000,1024:0.00000 reconstruction_errors=0
