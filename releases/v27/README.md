@@ -41,3 +41,7 @@ V26_COMPARE=1 V25_CHUNK_MIB=4 /tmp/v27hybrid 4096 512 /tmp/fresh-outofcore.bin
 ```
 
 Next: tune low-memory planning and safe capacity allocation; repeat larger matched bulk comparisons; investigate entropy limits and targeted cold-write improvements. Maintain the original distribution and distinguish physical backing from virtual mappings. All scratch backing files were removed; no Mac was used for benchmarking.
+
+## Publication verification
+
+GitHub Actions [run 45369811990](https://github.com/Zaat/boolean-storage-engine/actions/runs/45369811990) compiled successfully but skipped runtime tests because its runner lacked the required ISA. Runtime verification was performed on the compatible Linux benchmark environment; raw logs are archived above. Newt independently verified all 27 archived source/log SHA-256 checksums before publishing tag `v27`.
