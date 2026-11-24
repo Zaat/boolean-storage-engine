@@ -32,15 +32,15 @@ static void bulk25(S*d,S*r,int workers,size_t requested,int recode){
         sorted=0;
         break;
     }
-    uint64_t *order=NULL;
+    Order30 *order=NULL;
     if(!sorted){
         if(count>=(1ULL<<24)||d->end>=(1ULL<<43))exit(2);
-        order=malloc(count*8);
+        order=malloc(count*sizeof(*order));
         if(!order)die("bulk order");
-        for(uint64_t i=0;i<count;i++)order[i]=(((uint64_t)d->e[i].off/8)<<24)|i;
-        qsort(order,count,8,cmpoff);
+        for(uint64_t i=0;i<count;i++)order[i]=ORDER_KEY(d,i);
+        ORDER_SORT(order,count,d);
     }
-    #define ID25(k) (order?(order[(k)]&0xffffffUL):(k))
+    #define ID25(k) (order?ORDER_ID(order[(k)]):(k))
     size_t ng=0,gcap=1024;
     Bulk25 *g=malloc(gcap*sizeof*g);
     if(!g)die("bulk groups");

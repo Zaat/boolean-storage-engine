@@ -13,3 +13,5 @@ See the historical release notes for implementation-specific limits; experimenta
 - V28 samples compressed size and resource headroom for automatic initial tier sizing, with conservative reserves and phase-boundary queue selection. It is not continuous migration or a hard guarantee.
 
 - V29 adds bounded verification windows and optional aligned direct-AIO point-update reads or sparse clean-close index sync. Reopening validates the full extent layout. No change to physical format or crash guarantees.
+
+- V30 streams the original disk index in bounded batches, optionally uses compact 32-bit page ordering, and recalculates RAM capacity after the disk index is opened. Cache advice and allocator trim at the verification phase boundary preserve bulk workspace. Disk format and codec unchanged.

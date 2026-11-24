@@ -2,6 +2,10 @@
 
 Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
 
+## [V30](releases/v30/README.md)
+
+Streaming disk index, compact temporary ordering, post-init RAM replan, phase-boundary cache advice. New all-time 373,100,118,016-bit capacity record, with complete physical inversion and two full readbacks.
+
 ## [V29](releases/v29/README.md)
 
 Bounded verifier windows, experimental direct-AIO point updates and sparse index synchronization. 372.337B verified before and after full physical inversion; all-time capacity record unchanged.
