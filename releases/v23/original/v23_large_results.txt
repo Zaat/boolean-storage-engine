@@ -1,0 +1,11 @@
+init workers=4 bytes=41607495680 bits=332859965440 alloc=31794061312 index=40632320 seconds=23.536758
+ram_init logical=4563402752 payload=3482797544 padding_guard=17825792 seconds=1.297868 cgroup=4126969856
+queued depth=128 merge=1 reads=21598 requests=21318 seconds=0.799951 reads_per_s=26999.15 submitted_read_bytes=355926016 errors=0
+mixed_read trial=0 reads=24000 disk=21598 ram=2402 seconds=0.801251 per_s=29953.16 errors=0
+queued depth=128 merge=1 reads=21546 requests=21264 seconds=0.354568 reads_per_s=60766.84 submitted_read_bytes=355012608 errors=0
+mixed_read trial=1 reads=24000 disk=21546 ram=2454 seconds=0.355789 per_s=67455.66 errors=0
+parallel_write q=128 workers=16 flips=3597 groups=3594 seconds=1.061718 flips_per_s=3387.91 direct=2629 fallback=968 submitted_read_bytes=44918116 payload_write_bytes=12137627 writes=3594
+mixed_write flips=4000 disk=3597 ram=403 seconds=1.064652 per_s=3757.10 ram_direct=305 ram_fallback=98
+verify bits=369367187456 seconds=24.679354 errors=0 flips_consumed=4000 peak_RSS_KiB=3560988 cgroup=4173316096
+final disk_alloc=31796576256 ram_payload=3482804000 index=67633152
+exit_status=0

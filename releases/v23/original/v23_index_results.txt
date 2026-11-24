@@ -1,0 +1,3 @@
+init workers=4 bytes=268435456 bits=2147483648 alloc=205131776 index=262144 seconds=0.598294
+entries=16384 old_bytes=262144 compact_bytes=131072 savings_bytes=131072 errors=0
+exit_status=0
