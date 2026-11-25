@@ -1,0 +1,1 @@
+/dev/shm: 10 transaction + 6 recovery interruptions, 5 malformed/stale rejection cases PASS
