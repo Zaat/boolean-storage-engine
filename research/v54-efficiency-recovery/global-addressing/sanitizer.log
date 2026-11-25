@@ -1,0 +1,2 @@
+mixed tiers: 41943040 simultaneous bits, 538 ordered reads, 4 atomic shard batches; opens=12, evictions=10, peak_open=2 PASS
+four native full scans, reopen, interruption recovery, 9 malformed manifests/limits, lock and invalid batch rejection PASS
