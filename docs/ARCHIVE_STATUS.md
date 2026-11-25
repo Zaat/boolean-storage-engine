@@ -54,3 +54,7 @@ See [changelog](../CHANGELOG.md) and [progress](PROGRESS.md) for branch-specific
 ## V51 addition
 
 120 exact source and evidence files including 119 checksummed entries, 52 stage logs and 52 supervisor records. All Git blob hashes verified at 5fef0d52327e9102bda82981212f49c7a0b1fc21. Full 567.720B B2b physical validation passed. V51 archive excludes 30.90 GB payload; sandbox retention not guaranteed. Stable main unchanged.
+
+## V52 addition
+
+141 exact source and evidence files, including 140 checksummed entries, 56 stage logs and 56 supervisor records. Git blob hashes verified at 6949786f867d6a57862e02d39fe5db0794cf91a5. Complete 600.004B B2b hybrid validation passed. One interrupted read-only check safely repeated; partial log retained. Payload excluded; RAM-backed portion volatile and sandbox retention not guaranteed. Stable main unchanged.

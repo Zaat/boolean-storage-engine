@@ -1,8 +1,8 @@
-# Roadmap — active V51 plan and historical decisions
+# Roadmap — active V52 plan and historical decisions
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Benchmarks](BENCHMARKS.md) · [Research and decision evidence](CAPACITY_RESEARCH.md)
 
-## Active roadmap — V51 onward (2026-11-24)
+## Active roadmap — V52 onward (2026-11-24)
 
 ### Next capacity target: 600B (B2b)
 
@@ -43,6 +43,10 @@ B2b secondary 400B milestone verified: 400,002,383,872 simultaneously stored bit
 ### V51 outcome — next decision gate
 
 B2b 567,720,017,920 fully verified (+41.93%), 30.902 GB allocated, 52/52 stages, minimum disk free 1.125 GB. This is the guarded disk-only ceiling for the measured session; ~0.94B estimated residual beyond 1 GiB reserve is not a reason to repeat a near-limit run. Original B1 record unchanged; no new B1 run while retained store occupies disk. Prioritize exact native V34 recovery and feasibility when safe. For secondary development, evaluate a simple persistent global API, native manifest and interruption handling; if pursuing more capacity, quantify a bounded RAM tier or improved codec and measure actual benefit first. No personal devices, no unapproved external compute, no generator-derived storage, no changed graduation. Independent B4 pending. [V51 evidence](../releases/v51/README.md).
+
+### V52 outcome — 600B milestone achieved
+
+600,003,575,808 B2b bits fully verified in a guarded hybrid configuration, with all 56 recorded stages passing, zero errors or OOM/max events. V51 remains the historical disk-only record. Original B1 record and graduation criteria unchanged. The 600B feasibility plan succeeded without codec change: two-worker bounded I/O, three histories, disposable tests and held-RAM preflight. One read-only tool timeout retried; no uncertain write replay. Preserve exact evidence and clean checkpoint; acknowledge RAM volatility and lack of crash-atomic recovery. Do not allocate more or create another release solely to increase version count. Next candidate requires a fresh feasibility decision: persistent global API/manifest and interruption recovery, or further capacity only with measured guard margin. Native V34 recovery and B4 independent data remain pending. No personal devices or unapproved resources. [V52 evidence](../releases/v52/README.md).
 
 ## Release numbering and 1.0 graduation
 

@@ -2,6 +2,10 @@
 
 Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
 
+## [V52](releases/v52/README.md)
+
+**600.004B B2b fully verified hybrid milestone** (+5.6865%): append one volatile RAM-backed shard, bounded two-worker I/O, three cumulative mutation histories, complete inversion and scans. 32.659 GB actual backing, 56/56 recorded stages, zero errors/OOM. Four sanitizer profiles and independent replacement-index audit. One read-only tool timeout safely retried. B1 unchanged; V51 remains disk-only record.
+
 ## [V51](releases/v51/README.md)
 
 **567.720B B2b fully verified** (+41.93%): reuse V50 checkpoint, append four shards, verify cumulative old/new mutation history and physical inversion. 30.902 GB actual allocation, 52/52 stages, zero errors/OOM. Primary B1 unchanged. No new format; JSON checkpoint metadata replaces stale SQLite for this store.

@@ -1,4 +1,4 @@
-# Release progress scorecard — V51
+# Release progress scorecard — V52
 
 Updated 2026-11-24. This ledger is mandatory for every subsequent release. Keep the scorecard and roadmap in the release branch inherited by the next version; do not silently substitute a different workload or environment. See [roadmap](ROADMAP.md) and [frozen benchmark suite](BENCHMARK_SUITE.md).
 
@@ -7,7 +7,7 @@ Updated 2026-11-24. This ledger is mandatory for every subsequent release. Keep 
 - Official record: **375,004,332,032** simultaneously stored and fully verified Booleans (V34, original constrained Linux sandbox).
 - Intermediate milestone: 376,000,000,000; 99.735194689% complete; remaining 995,667,968.
 - Primary graduation goal: 400,000,000,000; 93.751083008% complete; remaining 24,995,667,968.
-- Current release V51; 48 version increments until V99. After V99, transition to 1.0 only if the original 400B goal is fully verified; otherwise continue experimental development. Record environment independently; alternative workloads cannot automatically qualify.
+- Current release V52; 47 version increments until V99. After V99, transition to 1.0 only if the original 400B goal is fully verified; otherwise continue experimental development. Record environment independently; alternative workloads cannot automatically qualify.
 - Official record delta since V34: 0. This is stagnation in the primary capacity metric, despite genuine improvements in other metrics.
 
 ## Release-by-release ledger
@@ -34,6 +34,7 @@ The official cumulative B1 record and percentages in each row refer to fully ver
 | V49 | 375004332032 | 99.7352 | 93.7511 | Primary planner NO_GO; 4 workers 2.58x faster at 4.83B; fully verified B2b 50000297984 bits in 30.31 s | Secondary capacity record, no B1 record |
 | V50 | 375004332032 | 99.7352 | 93.7511 | B1 planner NO_GO; B2b 400002383872 bits physically stored, 40/40 stages, full inversion and scans, zero errors | Secondary 400B milestone |
 | V51 | 375004332032 | 99.7352 | 93.7511 | B2b 567720017920 bits, 52/52 stages, 30.902 GB actual backing, zero errors | Secondary capacity record; no B1 run |
+| V52 | 375004332032 | 99.7352 | 93.7511 | B2b hybrid 600003575808 bits, 56/56 recorded stages, 32.659 GB backing, zero errors | Secondary 600B goal achieved; B1 unchanged |
 
 Historical primary record data are carried forward, not claimed to be rerun at each release. Earlier speed claims refer to their documented matched probes, not universal engine speed. Full history: releases/v34 through releases/v47, separate branch history and archived source. V45 full archive transfer was blocked; README and local archive exist. V47 source is verified in GitHub.
 
@@ -45,7 +46,7 @@ Fully verified maximum observed test scale in the frozen suite, not extrapolated
 |---|---:|---:|---|
 | B0 independent random | 268435456 | 0.0671 | Screening |
 | B2a weak correlation | 268435456 | 0.0671 | Screening |
-| B2b moderate correlation | 567720017920 | 141.9300 | V51, seed 0, 12 simultaneous disk shards, full protocol |
+| B2b moderate correlation | 600003575808 | 150.0009 | V52, seed 0, 12 disk + 1 RAM shard, full protocol; V51 disk-only record 567720017920 |
 | B2c strong correlation | 268435456 | 0.0671 | Screening |
 | B3 mixed density | 4831838208 | 1.2080 | V47, seed 0, 4 KiB adaptive |
 | B4 actual independent datasets | Not tested | N/A | Pending provenance and corpus access |
@@ -93,3 +94,7 @@ B2b +167,717,634,048 bits (+41.93%); 567,720,017,920 fully verified, 141.9300% o
 ## Next target — 600B B2b
 
 V51 verified 567,720,017,920 / 600,000,000,000 = 94.620003%; remaining 32,279,982,080. [Feasibility gate](600B_FEASIBILITY.md): exact size-only test and small mixed-tier protocol passed, full attempt conditional on all-phase memory and correctness gates. No new version or record. Keep disk-only and hybrid records labeled separately and original B1 graduation unchanged.
+
+## V52 outcome — 600B achieved
+
+600,003,575,808 B2b bits / 600,000,000,000 = 100.000596%; exceeded goal by 3,575,808 bits. Delta +32,283,557,888 bits (+5.6865%). Disk-only historical record V51 567,720,017,920. Actual disk/RAM allocated 30,901,538,816 / 1,757,237,248 B. Total 32,658,776,064 B. 56/56 recorded stages, both full scans, actual inversion, 4,000 new flips, three mutation histories (12,000 requests), independent 10,609 replacement-address audit, zero errors/OOM/max increments. Peak sampled cgroup 2,607,435,776 B; min disk 1,123,647,488 B full-scale. 555.077 s summed successful stages, excludes gaps and read-only timeout retry overhead. V51 checkpoint extended in place; volatile RAM tier and no crash atomicity. No original B1 attempt or graduation change. Full 141-file Git archive verified. No further capacity target set without feasibility decision. [Evidence](../releases/v52/README.md).

@@ -2,6 +2,10 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Contributing](../CONTRIBUTING.md)
 
+## V52 hybrid source map
+
+[staged52.c](../releases/v52/src/staged52.c) supports two prior mutation histories, current requests, read-only verification, bounded cache advice and same-format RAM/disk files. [run52.py](../releases/v52/run52.py) is the original fixed-path guarded supervisor; [audit52.py](../releases/v52/audit52.py) independently checks replacement addresses and reconciles logs. Neither is a generic safe command. [tests/](../releases/v52/tests/) contains disposable regression and sanitizer evidence. [checkpoint.json](../releases/v52/checkpoint.json) is metadata only.
+
 ## V51 expansion source map
 
 [staged51.c](../releases/v51/src/staged51.c) extends the V50 harness with prior-checkpoint mutation history in the verification oracle and initialization orientation for appended shards. Same physical format and point lookup. [run51.py](../releases/v51/run51.py) is the historical guarded full-scale supervisor, not a default command. [checkpoint.json](../releases/v51/checkpoint.json) records geometry and clean verified state, no SQLite dependency or transaction guarantees.

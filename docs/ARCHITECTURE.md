@@ -4,6 +4,10 @@
 
 The engine maps a 64-bit logical bit address into a **physically backed, independently encoded block**. Disk and RAM are exclusive storage tiers in one logical address space. A disk cache is never counted again as physical capacity.
 
+## V52 — bounded hybrid capacity
+
+Same RUN6 representation and shard files; one authoritative tmpfs shard joins twelve disk shards. Both tiers coexist in one global address space. Two workers, 16 MiB cache-advice windows, disabled readahead, read-only verification opens and guarded stage subprocesses. Three history sets are used to construct the verification oracle; no generator-derived storage or duplicated cache counted. All base tokens and replacement values physically inverted. JSON checkpoint records each tier, geometry and orientation; not crash-atomic recovery. RAM survives individual stage processes but is lost on sandbox reset. [V52 evidence](../releases/v52/README.md).
+
 ## V51 — persistent capacity expansion
 
 Same V50 disk format and RUN6 tokens, twelve address ranges (eight original and four appended). The new shards were physically initialized to the same orientation as the previous checkpoint. Global mutation requests route by range; verification accounts for two histories. Inversion modifies all payload and replacement words. The expanded checkpoint has a small JSON metadata manifest (not a transaction manager or required codec dependency). V50's SQLite metadata is stale. No extra RAM tier or crash-atomic recovery. See [V51 evidence](../releases/v51/README.md).

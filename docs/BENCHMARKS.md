@@ -2,6 +2,21 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Reproduction](USAGE.md) · [Release history](../CHANGELOG.md)
 
+## V52 — 600B hybrid capacity (B2b)
+
+| Metric | V52 |
+|---|---:|
+| Fully verified simultaneous bits | 600,003,575,808 |
+| Allocated disk / RAM | 30,901,538,816 / 1,757,237,248 B |
+| Total allocated bytes | 32,658,776,064 |
+| Shards / successful stages | 13 / 56 |
+| Summed successful stage elapsed | 555.077 s |
+| Peak sampled cgroup / process RSS | 2,607,435,776 B / 79,012 KiB |
+| Minimum sampled disk free (full-scale) | 1,123,647,488 B |
+| Errors / new OOM or max events | 0 / 0 |
+
+[Exact V52 evidence](../releases/v52/README.md). V51 expanded in place, not a fresh initialization. Timings exclude gaps, interrupted read-only attempt, smoke tests, and prior initialization; not a matched speed comparison. RAM-backed storage is volatile and charged to the existing cgroup. B1 unchanged.
+
 ## V51 — maximum guarded disk capacity (B2b)
 
 | Metric | V51 |
