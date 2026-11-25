@@ -1,0 +1,12 @@
+mode=4 profile=0 1011 flips twice, reopen, lock, 5 invalid batches, native full scan PASS
+mode=4 profile=1 1011 flips twice, reopen, lock, 5 invalid batches, native full scan PASS
+mode=4 profile=2 1011 flips twice, reopen, lock, 5 invalid batches, native full scan PASS
+mode=4 profile=3 1011 flips twice, reopen, lock, 5 invalid batches, native full scan PASS
+mode=4 profile=4 1011 flips twice, reopen, lock, 5 invalid batches, native full scan PASS
+mode=4 profile=5 1011 flips twice, reopen, lock, 5 invalid batches, native full scan PASS
+mode=5 profile=0 1011 flips twice, reopen, lock, 5 invalid batches, native full scan PASS
+mode=5 profile=1 1011 flips twice, reopen, lock, 5 invalid batches, native full scan PASS
+mode=5 profile=2 1011 flips twice, reopen, lock, 5 invalid batches, native full scan PASS
+mode=5 profile=3 1011 flips twice, reopen, lock, 5 invalid batches, native full scan PASS
+mode=5 profile=4 1011 flips twice, reopen, lock, 5 invalid batches, native full scan PASS
+mode=5 profile=5 1011 flips twice, reopen, lock, 5 invalid batches, native full scan PASS
