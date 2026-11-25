@@ -62,3 +62,7 @@ See [changelog](../CHANGELOG.md) and [progress](PROGRESS.md) for branch-specific
 ### V52 commemorative follow-up
 
 600B milestone graphic and six checksummed/readback-verified research files in `research/v52-650-700/`. Separate from the immutable V52 release evidence, no new numbered release. No payload uploads or changes.
+
+### V53 pre-release design research
+
+Four exact research files (design, disposable redo prototype, logs and checksums) under `research/v53-design/`, no new numbered release. V52 source/evidence unchanged; live payload excluded and unmodified. Recovery prototype does not establish full engine migration or power-loss durability.

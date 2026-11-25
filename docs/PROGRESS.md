@@ -102,3 +102,7 @@ V51 verified 567,720,017,920 / 600,000,000,000 = 94.620003%; remaining 32,279,98
 ## V52 commemoration and next feasibility gate
 
 600B B2b achieved; 650B candidate 92.308242432% complete (49,996,424,192 remaining); 700B stretch 85.714796544% (99,996,424,192 remaining). Both are proposals, not new verified records. Current RUN6 modeled ceiling 622.053B. Sampled Rice3 single-run / paired-run padded extent+index ratios 41.213246% / 38.085351% on live values; projected 650B single 33.486 GB, 700B paired 33.325 GB, combined guarded budget 33.859 GB based on V52 operational charge. Migration, actual per-tier budgets and integrated protocol unresolved. [Evidence](../research/v52-650-700/README.md). No release number increment; V52 checkpoint unmodified; B1 unchanged.
+
+### V53 design gate (no release)
+
+[Design and recovery prototype](../research/v53-design/README.md): 650B rounded 650003873792, 700B rounded 700004171776; projected paired backing 30.945/33.325 GB; 2.914/0.534 GB modeled combined margin before integration. 22 small synthetic redo compaction cases passed, including 10 process-interruption points per tier. Not a real codec migration or a durability guarantee. V52 retained allocation verified by stat, no payload writes. Next actual paired codec and migration fault injection, exact per-tier plan, separately reviewed live conversion gate. No new numbered release or B1 change.

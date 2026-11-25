@@ -26,6 +26,8 @@ The verified hybrid checkpoint remains in the sandbox; the RAM-backed portion is
 
 650B is the recommended next gated B2b target, 700B a stretch. The unchanged RUN6 format has a modeled guarded ceiling ~622B. Bounded read-only screening found 5.37% (per-run Rice3) and 12.56% (paired-run Rice3) net padded extent/index savings on samples of live data, independently decoded and physically inverted. The estimated 700B paired footprint is 33.32 GB versus a 33.86 GB combined guarded budget, before additional integration/migration costs. No new capacity attempt or release; V52 checkpoint unchanged. [Feasibility, source and raw results](research/v52-650-700/README.md).
 
+**V53 design review:** [Paired-run compression and bounded resumable conversion](research/v53-design/README.md). Disposable redo-compaction recovery model passed 22 cases on disk and RAM. Actual codec integration and migration remain gated; V52 checkpoint unchanged.
+
 ## Stable native engine (V34)
 
 | Metric | Verified result | Evidence |
