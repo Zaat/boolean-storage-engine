@@ -80,3 +80,7 @@ Primary capacity unchanged; exact planner NO_GO for 376B, deficit 2,487,296 B at
 ## V50 outcome
 
 Secondary B2b increased by 350,002,085,888 bits (8× V49). 21,772,369,920 B allocated; 390.84 s summed stage time, peak sampled cgroup 1,587,732,480 B, zero verification errors/new OOM. Primary B1 unchanged: exact rounded 376B deficit 14,582,784 B at zero reserves, 48,133,120 B at 16 MiB/tier. Exact V34 source recovery remains unresolved. B2b estimated ceiling ~568.7B with 1 GiB disk reserve, not verified. Next evaluate native manifest and interruption handling, end-to-end global API and maximum capacity only after fresh preflight; preserve clean checkpoint. B4 still pending. No change to V99 graduation rule or personal-device limits. [V50](../releases/v50/README.md).
+
+### Publication reconciliation
+
+V49 and V50 full archives now published in the V50 branch; 165 exact Git hashes verified. Previous V49 transfer warning is historical. V50 fresh two-shard smoke passed. The original native V34 reference remains on main. Earlier experimental branches and tags are preserved; V45 binary archive transfer remains an outstanding historical limitation. No payload dataset uploaded.

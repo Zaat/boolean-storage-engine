@@ -112,3 +112,7 @@ Keep application research secondary until the engine is validated. Concurrent wr
 
 
 The V40–V45 sequence supersedes the prior priority list while preserving historical milestones. Further refinements require evidence, not arbitrary version increments.
+
+### V50 documentation and archive gate
+
+Complete V49/V50 source and evidence transfer verified (165 files), dual-track capacity visualization, README, changelog, usage, architecture and release ledger updated. Fresh small two-shard reproduction passed. Native V34 checkout recovery, original 376B/400B feasibility and historical V45 binary archive remain outstanding. Future releases must update all these documents, not just the release README.
