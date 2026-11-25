@@ -1,0 +1,20 @@
+profile 0 mode 4 5 sanitizer stages PASS
+profile 0 mode 5 5 sanitizer stages PASS
+profile 1 mode 4 5 sanitizer stages PASS
+profile 1 mode 5 5 sanitizer stages PASS
+profile 2 mode 4 5 sanitizer stages PASS
+profile 2 mode 5 5 sanitizer stages PASS
+profile 3 mode 4 5 sanitizer stages PASS
+profile 3 mode 5 5 sanitizer stages PASS
+profile 4 mode 4 5 sanitizer stages PASS
+profile 4 mode 5 5 sanitizer stages PASS
+profile 5 mode 4 5 sanitizer stages PASS
+profile 5 mode 5 5 sanitizer stages PASS
+60 stages PASS
+V53 rejects E8: FAIL index header errno=0
+V54 E16 rejects E8: FAIL index header errno=0
+reserved FAIL compact decode errno=0
+bad offset FAIL extent order errno=0
+zero len FAIL compact decode errno=0
+bad magic FAIL index header errno=0
+6 rejection tests PASS
