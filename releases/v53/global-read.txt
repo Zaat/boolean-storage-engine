@@ -1,0 +1,4 @@
+PASS init 5013 queries, bytes unchanged
+PASS mutated 5013 queries, bytes unchanged
+PASS inverted 5013 queries, bytes unchanged
+PASS 7 negative manifest/address cases; 4 shards, disk+RAM, RUN6+PAIR3

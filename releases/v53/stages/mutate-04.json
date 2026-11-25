@@ -1,0 +1,23 @@
+{
+  "stage": "mutate",
+  "id": 4,
+  "logical_bits": 33554432000,
+  "returncode": 0,
+  "stop": null,
+  "wall": 0.10192498800006433,
+  "peak_cgroup": 3068710912,
+  "minimum_disk": 1225670656,
+  "actual_length": 1593087280,
+  "planned_length": 1593087280,
+  "actual_allocated": 1593098240,
+  "planned_allowance": 1593155584,
+  "event_delta": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "passed": true
+}

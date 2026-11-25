@@ -1,0 +1,255 @@
+{
+  "format": "V53 PAIR3 adaptive",
+  "status": "clean_verified",
+  "logical_bits": 700004171776,
+  "profile": "B2b",
+  "seed": 0,
+  "physical_orientation": 1,
+  "mutation_histories": [
+    700004171776
+  ],
+  "shards": [
+    {
+      "id": 0,
+      "first": 0,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-0",
+      "base_length": 1593074152,
+      "allocated": 1593085952,
+      "pool_entries": 162,
+      "pool_sha256": "219b3c51577c6e12ed9b905d3e286ff18ba0ac08a09dd361428889638a6c786b"
+    },
+    {
+      "id": 1,
+      "first": 8000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-1",
+      "base_length": 1593080024,
+      "allocated": 1593090048,
+      "pool_entries": 185,
+      "pool_sha256": "67be1e175e5fc49dd4c73ae24b91b3739cb0d15b04e815c7d1c72d9aec3dd68e"
+    },
+    {
+      "id": 2,
+      "first": 16000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-2",
+      "base_length": 1593103328,
+      "allocated": 1593114624,
+      "pool_entries": 213,
+      "pool_sha256": "5afc186effb7fc6ada93a7805a85b4aa3b22bc1351822376d715fb2a88818fc1"
+    },
+    {
+      "id": 3,
+      "first": 24000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-3",
+      "base_length": 1593077208,
+      "allocated": 1593085952,
+      "pool_entries": 202,
+      "pool_sha256": "b874cc798e527de6276409cbb597b2e541d6b49412f7358c5ef49e8113e24f59"
+    },
+    {
+      "id": 4,
+      "first": 32000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-4",
+      "base_length": 1593087280,
+      "allocated": 1593098240,
+      "pool_entries": 194,
+      "pool_sha256": "3696a5e09e515305293c5cb855a84680225445b44c883f15a920de8c267a2133"
+    },
+    {
+      "id": 5,
+      "first": 40000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-5",
+      "base_length": 1593085600,
+      "allocated": 1593094144,
+      "pool_entries": 177,
+      "pool_sha256": "f00d26c99aebd9af4ba4f624804ddb0f059d08f426e5c5a11c9e5e32960961b1"
+    },
+    {
+      "id": 6,
+      "first": 48000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-6",
+      "base_length": 1593096232,
+      "allocated": 1593106432,
+      "pool_entries": 195,
+      "pool_sha256": "49579a9a335346f8e4aef98e3ad03b2257239ab49fc8fe213ee76d9779b7e9f7"
+    },
+    {
+      "id": 7,
+      "first": 56000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-7",
+      "base_length": 1593107376,
+      "allocated": 1593118720,
+      "pool_entries": 231,
+      "pool_sha256": "459864d651f4714c13997641d26aa6f484a7eda8a91dd479867663f1cba1244c"
+    },
+    {
+      "id": 8,
+      "first": 64000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-8",
+      "base_length": 1593055808,
+      "allocated": 1593065472,
+      "pool_entries": 153,
+      "pool_sha256": "2aced125dbff40bc0167eeffa750d63f38b8d9cbb532d80182a75944c2fc04eb"
+    },
+    {
+      "id": 9,
+      "first": 72000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-9",
+      "base_length": 1593118680,
+      "allocated": 1593126912,
+      "pool_entries": 188,
+      "pool_sha256": "e8344dbe325f0127af8380a0c58e528c63487ac9fd10650230869774226a11ec"
+    },
+    {
+      "id": 10,
+      "first": 80000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-10",
+      "base_length": 1593036736,
+      "allocated": 1593044992,
+      "pool_entries": 191,
+      "pool_sha256": "42411fa47922db0d179d01775b95c84e86cdd1b7fa44c5ea5a39c72bbd9a8ff7"
+    },
+    {
+      "id": 11,
+      "first": 88000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-11",
+      "base_length": 1593087784,
+      "allocated": 1593098240,
+      "pool_entries": 228,
+      "pool_sha256": "1d920ae12e99f8016e7961b6e3ef8e27354a989aed3658a718c662e60df81406"
+    },
+    {
+      "id": 12,
+      "first": 96000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-12",
+      "base_length": 1593096504,
+      "allocated": 1593106432,
+      "pool_entries": 214,
+      "pool_sha256": "89be3b98382f0992e12e2e7b065532b7251200f42130c5eb48429b22a4c9752b"
+    },
+    {
+      "id": 13,
+      "first": 104000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-13",
+      "base_length": 1593082120,
+      "allocated": 1593094144,
+      "pool_entries": 159,
+      "pool_sha256": "aed44459667b7c82e7a564ceeb514455155a2d7bd112cdc741b8e2827be2fbbb"
+    },
+    {
+      "id": 14,
+      "first": 112000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-14",
+      "base_length": 1593100248,
+      "allocated": 1593110528,
+      "pool_entries": 208,
+      "pool_sha256": "d57e7382682b8e5f4a6a406094aa44d04d0b80c01be5e0ddc8e8fde3596f2361"
+    },
+    {
+      "id": 15,
+      "first": 120000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-15",
+      "base_length": 1593091720,
+      "allocated": 1593102336,
+      "pool_entries": 169,
+      "pool_sha256": "226cae15964a21b4e9ee82707f910214057015c017dc6c4a9ab8fad314b688dd"
+    },
+    {
+      "id": 16,
+      "first": 128000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-16",
+      "base_length": 1593095664,
+      "allocated": 1593106432,
+      "pool_entries": 196,
+      "pool_sha256": "1389d52482a63ff599592611f4c24f536f316a64729ee8d7c633a7c61bdac3cb"
+    },
+    {
+      "id": 17,
+      "first": 136000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-17",
+      "base_length": 1593059304,
+      "allocated": 1593069568,
+      "pool_entries": 208,
+      "pool_sha256": "4a414331a04643804751bd047c038323190932e7656cf537df06b6922d437612"
+    },
+    {
+      "id": 18,
+      "first": 144000,
+      "groups": 8000,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-18",
+      "base_length": 1593111864,
+      "allocated": 1593122816,
+      "pool_entries": 193,
+      "pool_sha256": "b7d56f4ba145701d7cf38c098d1a93a6521411c48b462cbd740ddfdb74054273"
+    },
+    {
+      "id": 19,
+      "first": 152000,
+      "groups": 2645,
+      "tier": "disk",
+      "path": "/mnt/data/v53-store/shard-19",
+      "base_length": 526716152,
+      "allocated": 526725120,
+      "pool_entries": 63,
+      "pool_sha256": "f5e7636a2cfa1947b2705f3eaec45dc4d4d82b41aaf716ccdd2452c2622ed1b4"
+    },
+    {
+      "id": 20,
+      "first": 154645,
+      "groups": 8000,
+      "tier": "ram",
+      "path": "/dev/shm/v53-store/shard-20",
+      "base_length": 1593073064,
+      "allocated": 1593077760,
+      "pool_entries": 172,
+      "pool_sha256": "ce7fa6995167fea500cf0f0a87ee39788d49bff6895a429f3929706ea1872f02"
+    },
+    {
+      "id": 21,
+      "first": 162645,
+      "groups": 4249,
+      "tier": "ram",
+      "path": "/dev/shm/v53-store/shard-21",
+      "base_length": 846162528,
+      "allocated": 846168064,
+      "pool_entries": 98,
+      "pool_sha256": "d668cbd7ebf3777b92db83335c271d1c58c1c18cd1c8c6fb517648abc6d90f38"
+    }
+  ]
+}

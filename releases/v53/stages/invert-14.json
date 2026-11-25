@@ -1,0 +1,23 @@
+{
+  "stage": "invert",
+  "id": 14,
+  "logical_bits": 33554432000,
+  "returncode": 0,
+  "stop": null,
+  "wall": 6.522151097999995,
+  "peak_cgroup": 3104063488,
+  "minimum_disk": 1225228288,
+  "actual_length": 1593100248,
+  "planned_length": 1593100248,
+  "actual_allocated": 1593110528,
+  "planned_allowance": 1593167872,
+  "event_delta": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "passed": true
+}

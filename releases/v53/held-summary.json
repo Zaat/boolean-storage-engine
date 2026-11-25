@@ -1,0 +1,14 @@
+{
+  "logical_bits": 84888518656,
+  "actual_allocated": 4030386176,
+  "held_ram": 2437259264,
+  "peak_cgroup": 3101425664,
+  "conservative_peak_nonram": 664166400,
+  "guard_margin": 656670720,
+  "stage_seconds": 88.16272379700035,
+  "stages": 15,
+  "all_stage_lengths_match": true,
+  "all_event_deltas_zero": true,
+  "cleanup": true,
+  "disk_free_after": 32022745088
+}
