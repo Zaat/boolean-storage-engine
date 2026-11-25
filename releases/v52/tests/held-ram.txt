@@ -1,0 +1,28 @@
+stage=init first=0 groups=128 total=128 workers=2 flips=4000 reads=48000 random=4096
+init profile=3 seed=0000000000000000 block=4096 adaptive=2 bits=536870912 frames=16384 length=28903158 padded=28960168 index=262176 base_alloc=29224960 modes=0,0,0,16384 seconds=0.468652 encode_check=0.696058
+PASS stage=init base_alloc=29224960 pool_alloc=4096 rss_KiB=95504
+
+{"phase": "init", "peak_cgroup": 2370457600, "min_disk": 1096728576, "elapsed": 0.5052234670001781, "rc": 0, "reason": ""}
+stage=mutate first=0 groups=128 total=128 workers=2 flips=4000 reads=48000 random=4096
+mutate seconds=0.534557 direct=0 records=3998 base_read=6259545 base_write=0 pool_alloc=65536
+PASS stage=mutate base_alloc=29224960 pool_alloc=65536 rss_KiB=95504
+
+{"phase": "mutate", "peak_cgroup": 2368294912, "min_disk": 1094873088, "elapsed": 0.5593572329999006, "rc": 0, "reason": ""}
+stage=scan0 first=0 groups=128 total=128 workers=2 flips=4000 reads=48000 random=4096
+verify inv=0 seconds=0.216263 point_worker_seconds=0.003617 submitted_read=28960168 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=1.094691 reads=4096 submitted_read=7222513 errors=0
+PASS stage=scan0 base_alloc=29224960 pool_alloc=65536 rss_KiB=95504
+
+{"phase": "scan0", "peak_cgroup": 2377936896, "min_disk": 1094811648, "elapsed": 1.4758711780004887, "rc": 0, "reason": ""}
+stage=invert first=0 groups=128 total=128 workers=2 flips=4000 reads=48000 random=4096
+invert seconds=0.071788 submitted_write=28960168
+PASS stage=invert base_alloc=29224960 pool_alloc=65536 rss_KiB=95504
+
+{"phase": "invert", "peak_cgroup": 2381410304, "min_disk": 1094811648, "elapsed": 0.10357244399983756, "rc": 0, "reason": ""}
+stage=scan1 first=0 groups=128 total=128 workers=2 flips=4000 reads=48000 random=4096
+verify inv=1 seconds=0.221519 point_worker_seconds=0.003328 submitted_read=28960168 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.551209 reads=4096 submitted_read=7222513 errors=0
+PASS stage=scan1 base_alloc=29224960 pool_alloc=65536 rss_KiB=95504
+
+{"phase": "scan1", "peak_cgroup": 2380341248, "min_disk": 1094811648, "elapsed": 0.9094643070002348, "rc": 0, "reason": ""}
+PASS held-RAM scratch protocol [{"phase": "init", "peak_cgroup": 2370457600, "min_disk": 1096728576, "elapsed": 0.5052234670001781, "rc": 0, "reason": ""}, {"phase": "mutate", "peak_cgroup": 2368294912, "min_disk": 1094873088, "elapsed": 0.5593572329999006, "rc": 0, "reason": ""}, {"phase": "scan0", "peak_cgroup": 2377936896, "min_disk": 1094811648, "elapsed": 1.4758711780004887, "rc": 0, "reason": ""}, {"phase": "invert", "peak_cgroup": 2381410304, "min_disk": 1094811648, "elapsed": 0.10357244399983756, "rc": 0, "reason": ""}, {"phase": "scan1", "peak_cgroup": 2380341248, "min_disk": 1094811648, "elapsed": 0.9094643070002348, "rc": 0, "reason": ""}]

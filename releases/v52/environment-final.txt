@@ -1,0 +1,14 @@
+Linux 38a7f4a7a64b 6.18.57 #1 SMP Tue Oct 20 21:56:04 UTC 2026 x86_64 GNU/Linux
+gcc (Debian 14.2.0-19) 14.2.0
+400000 100000
+4294967296
+2267860992
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+overlay        33770192896 30911840256 1123590144  97% /
+shm             3118419968  1757237248 1361182720  57% /dev/shm
