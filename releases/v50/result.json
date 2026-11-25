@@ -1,0 +1,23 @@
+{
+  "bits": 400002383872,
+  "allocation": 21772369920,
+  "ratio": 0.43544480328831475,
+  "phases": {
+    "init": 202.24243417799988,
+    "mutate": 2.026157471000147,
+    "scan0": 80.87091307499998,
+    "invert": 27.784744074000287,
+    "scan1": 77.91548938099982
+  },
+  "stage_elapsed": 390.8397381790001,
+  "peak_cgroup": 1587732480,
+  "peak_rss_KiB": 78780,
+  "free_disk_after_catalog": 10255241216,
+  "estimated_ceiling_bits": 568685060944,
+  "flips": 4000,
+  "sampled_per_orientation": 48000,
+  "extra_per_orientation": 4096,
+  "errors": 0,
+  "oom_delta": 0,
+  "checkpoint": "catalog.sqlite on same sandbox filesystem; physical backing retained, no cross-session retention guarantee"
+}

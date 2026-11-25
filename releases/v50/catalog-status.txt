@@ -1,0 +1,10 @@
+integrity ok
+{'id': 1, 'profile': 'B2b', 'seed': '0', 'total_bits': 400002383872, 'format': 'V47 extent + V48 RUN6 / V40 pool', 'state': 'verified_inverted'}
+{'id': 0, 'first_bit': 0, 'bits': 50000297984, 'backing': 'shard-0', 'pool': 'shard-0.pool', 'backing_size': 2721561720, 'pool_size': 8224, 'allocated': 2721579008, 'state': 'verified_inverted'}
+{'id': 1, 'first_bit': 50000297984, 'bits': 50000297984, 'backing': 'shard-1', 'pool': 'shard-1.pool', 'backing_size': 2721533440, 'pool_size': 8096, 'allocated': 2721546240, 'state': 'verified_inverted'}
+{'id': 2, 'first_bit': 100000595968, 'bits': 50000297984, 'backing': 'shard-2', 'pool': 'shard-2.pool', 'backing_size': 2721472592, 'pool_size': 8208, 'allocated': 2721492992, 'state': 'verified_inverted'}
+{'id': 3, 'first_bit': 150000893952, 'bits': 50000297984, 'backing': 'shard-3', 'pool': 'shard-3.pool', 'backing_size': 2721637328, 'pool_size': 7920, 'allocated': 2721652736, 'state': 'verified_inverted'}
+{'id': 4, 'first_bit': 200001191936, 'bits': 50000297984, 'backing': 'shard-4', 'pool': 'shard-4.pool', 'backing_size': 2721442184, 'pool_size': 7296, 'allocated': 2721456128, 'state': 'verified_inverted'}
+{'id': 5, 'first_bit': 250001489920, 'bits': 50000297984, 'backing': 'shard-5', 'pool': 'shard-5.pool', 'backing_size': 2721586240, 'pool_size': 7680, 'allocated': 2721599488, 'state': 'verified_inverted'}
+{'id': 6, 'first_bit': 300001787904, 'bits': 50000297984, 'backing': 'shard-6', 'pool': 'shard-6.pool', 'backing_size': 2721556080, 'pool_size': 8144, 'allocated': 2721570816, 'state': 'verified_inverted'}
+{'id': 7, 'first_bit': 350002085888, 'bits': 50000297984, 'backing': 'shard-7', 'pool': 'shard-7.pool', 'backing_size': 2721455872, 'pool_size': 8672, 'allocated': 2721472512, 'state': 'verified_inverted'}

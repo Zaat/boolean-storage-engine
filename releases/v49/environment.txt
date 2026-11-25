@@ -1,0 +1,14 @@
+Tue Nov 24 22:43:03 UTC 2026
+Filesystem       1B-blocks    Used   Available Use% Mounted on
+overlay        33770192896 7430144 32028000256   1% /
+4294967296
+503873536
+400000 100000
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+Filename				Type		Size		Used		Priority
+gcc (Debian 14.2.0-19) 14.2.0

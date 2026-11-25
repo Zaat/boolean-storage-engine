@@ -1,0 +1,3 @@
+stage=init first=71526 groups=11921 total=95368 workers=4 flips=507 reads=5947 random=508
+init profile=3 seed=0000000000000000 block=4096 adaptive=2 bits=50000297984 frames=1525888 length=2691795549 padded=2697141840 index=24414240 base_alloc=2721562624 modes=0,0,0,1525888 seconds=23.077724 encode_check=64.644772
+PASS stage=init base_alloc=2721562624 pool_alloc=4096 rss_KiB=78672

@@ -1,0 +1,9 @@
+workers=4
+init profile=0 seed=0000000000000000 block=4096 adaptive=2 bits=33554432 frames=1024 length=4194304 padded=4194304 index=16416 base_alloc=4214784 modes=0,1024,0,0 seconds=0.034268 encode_check=0.037964
+mutate seconds=0.019133 direct=4000 records=0 base_read=4083712 base_write=4000 pool_alloc=4096
+verify inv=0 seconds=0.007518 point_worker_seconds=0.004535 submitted_read=4194304 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.016223 reads=4096 submitted_read=16777216 errors=0
+invert seconds=0.011991 submitted_write=4194304
+verify inv=1 seconds=0.010302 point_worker_seconds=0.003490 submitted_read=4194304 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.015306 reads=4096 submitted_read=16777216 errors=0
+PASS base_alloc=4214784 pool_alloc=4096 rss_KiB=27576

@@ -1,0 +1,29 @@
+{
+  "bits": 50000297984,
+  "exit_status": 0,
+  "reason": "",
+  "elapsed": 30.39080970499981,
+  "peak_cgroup_bytes": 3416821760,
+  "minimum_disk_available": 29305696256,
+  "start_memory": 584822784,
+  "start_disk": 32027340800,
+  "after_memory": 591515648,
+  "after_disk": 32027328512,
+  "before_events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "after_events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "cleanup": true
+}
