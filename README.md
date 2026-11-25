@@ -6,18 +6,18 @@ The research goal is to physically store, individually address and rapidly modif
 
 [Architecture](docs/ARCHITECTURE.md) · [Benchmarks](docs/BENCHMARKS.md) · [Quick start](#quick-start) · [Release notes](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md)
 
-![Separate verified B1 and B2b capacity progress, V50](docs/assets/capacity.svg)
+![Separate verified B1 and B2b capacity progress, V51](docs/assets/capacity.svg)
 
-## Current status — V50
+## Current status — V51
 
 | Record track | Fully verified capacity | 400B progress |
 |---|---:|---:|
 | Original B1 (V34 native hybrid) | 375,004,332,032 | 93.7511% |
-| Correlated B2b (V50 staged disk store) | **400,002,383,872** | **100.000596%** |
+| Correlated B2b (V51 staged disk store) | **567,720,017,920** | **141.9300%** |
 
-V50 is a major experimental milestone, not a replacement of the native stable engine or fulfillment of the original B1 graduation requirement. Eight persisted shards coexist in one global address space: 21,772,369,920 allocated bytes, 40/40 stages successful, 4,000 point flips, 48,000 samples plus 4,096 extra reads per orientation, both complete scans and full physical inversion. Zero errors/new OOM. Total supervised stage time 390.84 s (excludes gaps); sampled peak cgroup 1.588 GB. [V50 evidence](releases/v50/README.md) · [Progress](docs/PROGRESS.md) · [Roadmap](docs/ROADMAP.md).
+V51 expands the existing V50 checkpoint by 167,717,634,048 bits (+41.93%), without a new codec or additional physical storage. Twelve disk shards coexist; 30,901,514,240 allocated bytes, 52/52 stages successful, 4,000 new point flips and previous mutation history checked, 48,000 sampled word reads plus 4,096 extra per orientation, both complete scans and full physical inversion. Zero errors or new OOM. 343.45 s summed stages (excludes V50 initialization and gaps), 2.407 GB sampled peak cgroup memory, 1.125 GB minimum disk free. The original 376B intermediate target remains 99.7352% complete; original B1 graduation unchanged. [V51 evidence](releases/v51/README.md) · [Progress](docs/PROGRESS.md) · [Roadmap](docs/ROADMAP.md).
 
-The original 376B intermediate target remains 99.7352% complete. The current secondary checkpoint is on sandbox storage; it is not guaranteed to survive a sandbox reset. SQLite is optional experimental metadata only, not payload storage or a required engine dependency.
+The expanded clean checkpoint is retained in the sandbox, with a JSON metadata manifest. V50 is no longer a separate physical store; its SQLite catalog is historical and stale. Payload retention across sandbox reset is not guaranteed. No payload uploaded.
 
 ## Stable native engine (V34)
 
@@ -94,7 +94,7 @@ Historical source and raw measurements remain unchanged. The [`original/`](relea
 | Start here | For deeper reading |
 |---|---|
 | [Design and data flow](docs/ARCHITECTURE.md) | [Code navigation and conventions](docs/CODE_GUIDE.md) |
-| [Results and records](docs/BENCHMARKS.md) | [V50 release evidence and methodology](releases/v50/README.md) |
+| [Results and records](docs/BENCHMARKS.md) | [V51 release evidence and methodology](releases/v51/README.md) |
 | [400B roadmap](docs/ROADMAP.md) | [Archive status](docs/ARCHIVE_STATUS.md) · [Legacy recovery](docs/LEGACY_RECOVERY.md) |
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)

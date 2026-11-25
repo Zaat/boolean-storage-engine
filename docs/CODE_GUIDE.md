@@ -2,6 +2,10 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Contributing](../CONTRIBUTING.md)
 
+## V51 expansion source map
+
+[staged51.c](../releases/v51/src/staged51.c) extends the V50 harness with prior-checkpoint mutation history in the verification oracle and initialization orientation for appended shards. Same physical format and point lookup. [run51.py](../releases/v51/run51.py) is the historical guarded full-scale supervisor, not a default command. [checkpoint.json](../releases/v51/checkpoint.json) records geometry and clean verified state, no SQLite dependency or transaction guarantees.
+
 ## Experimental V50 source map
 
 | Module | Responsibility |

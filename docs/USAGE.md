@@ -2,6 +2,10 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Benchmark protocol](BENCHMARKS.md)
 
+## V51 expansion experiment
+
+Read [V51 release notes](../releases/v51/README.md) before any use. V51's historical fixed-path supervisor changes an existing V50 checkpoint in place; do not invoke it on an unrelated store, on clone or on production storage. Build and first reproduce a small V50 checkpoint plus two appended shards in a disposable directory. The previous state is not a backup. The V51 manifest describes the expanded clean store; the V50 catalog is stale. No large payload in GitHub.
+
 ## V50 experimental staged smoke
 
 See [V50 release notes](../releases/v50/README.md). Linux GCC, OpenMP and libzstd development headers are required for this separate experimental harness. Run the small disposable two-shard example from the release directory, not the full-scale supervisor. The historical `step.py` has fixed full-size paths and is preserved only as evidence. Never invoke it on an existing verified checkpoint. The 400B payload is not in GitHub.

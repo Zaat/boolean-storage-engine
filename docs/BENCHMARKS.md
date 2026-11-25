@@ -2,7 +2,21 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Reproduction](USAGE.md) · [Release history](../CHANGELOG.md)
 
-## V50 — separate correlated workload record
+## V51 — maximum guarded disk capacity (B2b)
+
+| Metric | V51 |
+|---|---:|
+| Fully verified simultaneous bits | 567,720,017,920 |
+| Actual allocated bytes | 30,901,514,240 |
+| Shards / completed stages | 12 / 52 |
+| Summed stage time | 343.446 s |
+| Peak sampled cgroup / process RSS | 2,406,731,776 B / 78,988 KiB |
+| Minimum sampled disk free | 1,125,117,952 B |
+| Errors / new OOM | 0 / 0 |
+
+[Exact V51 evidence](../releases/v51/README.md). V50 checkpoint expanded in place, not a fresh initialization; do not compare total stage time directly with V50. Original B1 unchanged. 1 GiB disk guard retained; residual estimated ~0.94B is not a record.
+
+## V50 — previous separate correlated workload record
 
 | Measure | B2b V50 |
 |---|---:|

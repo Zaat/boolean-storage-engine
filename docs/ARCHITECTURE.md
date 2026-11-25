@@ -4,6 +4,10 @@
 
 The engine maps a 64-bit logical bit address into a **physically backed, independently encoded block**. Disk and RAM are exclusive storage tiers in one logical address space. A disk cache is never counted again as physical capacity.
 
+## V51 — persistent capacity expansion
+
+Same V50 disk format and RUN6 tokens, twelve address ranges (eight original and four appended). The new shards were physically initialized to the same orientation as the previous checkpoint. Global mutation requests route by range; verification accounts for two histories. Inversion modifies all payload and replacement words. The expanded checkpoint has a small JSON metadata manifest (not a transaction manager or required codec dependency). V50's SQLite metadata is stale. No extra RAM tier or crash-atomic recovery. See [V51 evidence](../releases/v51/README.md).
+
 ## V50 experimental persistent staged store
 
 ```mermaid

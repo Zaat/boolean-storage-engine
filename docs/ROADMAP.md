@@ -1,8 +1,8 @@
-# Roadmap — active V50 plan and historical decisions
+# Roadmap — active V51 plan and historical decisions
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Benchmarks](BENCHMARKS.md) · [Research and decision evidence](CAPACITY_RESEARCH.md)
 
-## Active roadmap — V50 onward (2026-11-24)
+## Active roadmap — V51 onward (2026-11-24)
 
 **Read [the mandatory release progress scorecard](PROGRESS.md) first.** It records exact verified capacity, distances to 376B and 400B, partial attempts, separate benchmark profiles and required release acceptance checks. Append a row and update this roadmap at every release, even when the primary record is unchanged. Preserve the original B1 benchmark and the V99 -> 1.0 rule.
 
@@ -35,6 +35,10 @@ See [V48 decision review](V48_DECISION.md) for the current measured capacity def
 ### V50 outcome — next decision gate
 
 B2b secondary 400B milestone verified: 400,002,383,872 simultaneously stored bits, 21.772 GB backing, all 40 stages passed. Original B1 375.004B unchanged; exact 376B planner remains NO_GO. Prioritize exact native recovery and primary backing feasibility. Next evaluate persistent native manifest and journal (SQLite optional only), global API and cross-shard operation/inversion recovery, bounded-cache performance beyond 400B. Estimated ~568.7B disk-only ceiling is not a record; remeasure guards before expanding. Preserve the verified checkpoint until a deliberate retention decision. Independent B4 remains pending. No personal-device or unapproved external compute. No automatic full-size tests, no synthetic substitution for graduation.
+
+### V51 outcome — next decision gate
+
+B2b 567,720,017,920 fully verified (+41.93%), 30.902 GB allocated, 52/52 stages, minimum disk free 1.125 GB. This is the guarded disk-only ceiling for the measured session; ~0.94B estimated residual beyond 1 GiB reserve is not a reason to repeat a near-limit run. Original B1 record unchanged; no new B1 run while retained store occupies disk. Prioritize exact native V34 recovery and feasibility when safe. For secondary development, evaluate a simple persistent global API, native manifest and interruption handling; if pursuing more capacity, quantify a bounded RAM tier or improved codec and measure actual benefit first. No personal devices, no unapproved external compute, no generator-derived storage, no changed graduation. Independent B4 pending. [V51 evidence](../releases/v51/README.md).
 
 ## Release numbering and 1.0 graduation
 

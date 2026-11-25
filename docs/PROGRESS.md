@@ -1,4 +1,4 @@
-# Release progress scorecard — V50
+# Release progress scorecard — V51
 
 Updated 2026-11-24. This ledger is mandatory for every subsequent release. Keep the scorecard and roadmap in the release branch inherited by the next version; do not silently substitute a different workload or environment. See [roadmap](ROADMAP.md) and [frozen benchmark suite](BENCHMARK_SUITE.md).
 
@@ -7,7 +7,7 @@ Updated 2026-11-24. This ledger is mandatory for every subsequent release. Keep 
 - Official record: **375,004,332,032** simultaneously stored and fully verified Booleans (V34, original constrained Linux sandbox).
 - Intermediate milestone: 376,000,000,000; 99.735194689% complete; remaining 995,667,968.
 - Primary graduation goal: 400,000,000,000; 93.751083008% complete; remaining 24,995,667,968.
-- Current release V50; 49 version increments until V99. After V99, transition to 1.0 only if the original 400B goal is fully verified; otherwise continue experimental development. Record environment independently; alternative workloads cannot automatically qualify.
+- Current release V51; 48 version increments until V99. After V99, transition to 1.0 only if the original 400B goal is fully verified; otherwise continue experimental development. Record environment independently; alternative workloads cannot automatically qualify.
 - Official record delta since V34: 0. This is stagnation in the primary capacity metric, despite genuine improvements in other metrics.
 
 ## Release-by-release ledger
@@ -33,6 +33,7 @@ The official cumulative B1 record and percentages in each row refer to fully ver
 | V48 | 375004332032 | 99.7352 | 93.7511 | Native recovery blocked; exact 376B preflight NO_GO; B2b optional run6 reduces matched 4.83B wall time 51.1%, backing 7.96%, all verification passed | Secondary progress, no B1 record |
 | V49 | 375004332032 | 99.7352 | 93.7511 | Primary planner NO_GO; 4 workers 2.58x faster at 4.83B; fully verified B2b 50000297984 bits in 30.31 s | Secondary capacity record, no B1 record |
 | V50 | 375004332032 | 99.7352 | 93.7511 | B1 planner NO_GO; B2b 400002383872 bits physically stored, 40/40 stages, full inversion and scans, zero errors | Secondary 400B milestone |
+| V51 | 375004332032 | 99.7352 | 93.7511 | B2b 567720017920 bits, 52/52 stages, 30.902 GB actual backing, zero errors | Secondary capacity record; no B1 run |
 
 Historical primary record data are carried forward, not claimed to be rerun at each release. Earlier speed claims refer to their documented matched probes, not universal engine speed. Full history: releases/v34 through releases/v47, separate branch history and archived source. V45 full archive transfer was blocked; README and local archive exist. V47 source is verified in GitHub.
 
@@ -44,7 +45,7 @@ Fully verified maximum observed test scale in the frozen suite, not extrapolated
 |---|---:|---:|---|
 | B0 independent random | 268435456 | 0.0671 | Screening |
 | B2a weak correlation | 268435456 | 0.0671 | Screening |
-| B2b moderate correlation | 400002383872 | 100.0006 | V50, seed 0, 8 simultaneous disk shards, full protocol |
+| B2b moderate correlation | 567720017920 | 141.9300 | V51, seed 0, 12 simultaneous disk shards, full protocol |
 | B2c strong correlation | 268435456 | 0.0671 | Screening |
 | B3 mixed density | 4831838208 | 1.2080 | V47, seed 0, 4 KiB adaptive |
 | B4 actual independent datasets | Not tested | N/A | Pending provenance and corpus access |
@@ -84,3 +85,7 @@ Secondary B2b increased by 350,002,085,888 bits (8× V49). 21,772,369,920 B allo
 ### Publication reconciliation
 
 V49 and V50 full archives now published in the V50 branch; 165 exact Git hashes verified. Previous V49 transfer warning is historical. V50 fresh two-shard smoke passed. The original native V34 reference remains on main. Earlier experimental branches and tags are preserved; V45 binary archive transfer remains an outstanding historical limitation. No payload dataset uploaded.
+
+## V51 outcome
+
+B2b +167,717,634,048 bits (+41.93%); 567,720,017,920 fully verified, 141.9300% of secondary 400B. Actual allocation 30,901,514,240 B, 343.446 s summed stages excluding V50 initialization, peak sampled cgroup 2,406,731,776 B; minimum free disk 1,125,117,952 B. No errors/OOM. Residual estimate above 1 GiB reserve ~0.94B; not useful to chase. Original B1 remains 375,004,332,032 (99.7352% of 376B, 93.7511% of 400B); no new B1 allocation while retained checkpoint occupies disk. Native recovery and independent B4 pending. Next decision: persistent API and interruption handling, or a measured capacity improvement through a new RAM tier/codec only if justified; no double counting cache or unapproved device/compute. [Evidence](../releases/v51/README.md). Full archive 120 files verified.

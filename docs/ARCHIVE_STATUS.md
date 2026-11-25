@@ -50,3 +50,7 @@ Adaptive physical store and test harness, final source dependencies, early and f
 ## V35–V50 experimental lineage
 
 See [changelog](../CHANGELOG.md) and [progress](PROGRESS.md) for branch-specific history. V49 (47 files) and V50 (118 files) exact source/evidence are published together in the V50 branch. All 165 Git blob hashes verified against local files at commit 80de67b879c134aaa8d7d80e9ff158ab49145e7e. Both release checksum manifests are included; V50 fresh small two-shard reproduction passed. The historical V49 transfer failure is resolved in this branch. V50 verified B2b 400,002,383,872 bits; huge payload is intentionally excluded. Older tags and manifests remain historical; V45 full binary transfer remains unresolved.
+
+## V51 addition
+
+120 exact source and evidence files including 119 checksummed entries, 52 stage logs and 52 supervisor records. All Git blob hashes verified at 5fef0d52327e9102bda82981212f49c7a0b1fc21. Full 567.720B B2b physical validation passed. V51 archive excludes 30.90 GB payload; sandbox retention not guaranteed. Stable main unchanged.

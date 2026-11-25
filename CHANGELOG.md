@@ -2,6 +2,10 @@
 
 Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
 
+## [V51](releases/v51/README.md)
+
+**567.720B B2b fully verified** (+41.93%): reuse V50 checkpoint, append four shards, verify cumulative old/new mutation history and physical inversion. 30.902 GB actual allocation, 52/52 stages, zero errors/OOM. Primary B1 unchanged. No new format; JSON checkpoint metadata replaces stale SQLite for this store.
+
 ## [V50](releases/v50/README.md)
 
 400,002,383,872 B2b bits fully verified across eight simultaneously present shards. Bounded cache and staged reopen; optional metadata catalog. Primary B1 unchanged.
