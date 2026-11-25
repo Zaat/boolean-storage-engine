@@ -1,0 +1,2 @@
+seed=0000000000000000 blocks=512 bits=16777216 padded_rice=788072 padded_g11=780896 encode_s=0.014603,0.021751 verify_s=0.074360,0.097983 PASS
+seed=d1b54a32d192ed03 blocks=512 bits=16777216 padded_rice=788800 padded_g11=781712 encode_s=0.014576,0.021480 verify_s=0.072941,0.096226 PASS
