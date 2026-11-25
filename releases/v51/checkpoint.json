@@ -1,0 +1,132 @@
+{
+  "format": "staged51-checkpoint-v1",
+  "profile": "B2b",
+  "seed": 0,
+  "bits": 567720017920,
+  "group_bits": 4194304,
+  "orientation": "original; both mutation histories applied",
+  "prior_groups": 95368,
+  "total_groups": 135355,
+  "mutation_histories": [
+    {
+      "groups": 95368,
+      "requests": 4000
+    },
+    {
+      "groups": 135355,
+      "requests": 4000
+    }
+  ],
+  "shards": [
+    {
+      "name": "shard-0",
+      "pool": "shard-0.pool",
+      "first_group": 0,
+      "groups": 11921,
+      "allocated": 2721583104,
+      "base_bytes": 2721561720,
+      "pool_bytes": 13984
+    },
+    {
+      "name": "shard-1",
+      "pool": "shard-1.pool",
+      "first_group": 11921,
+      "groups": 11921,
+      "allocated": 2721554432,
+      "base_bytes": 2721533440,
+      "pool_bytes": 13824
+    },
+    {
+      "name": "shard-2",
+      "pool": "shard-2.pool",
+      "first_group": 23842,
+      "groups": 11921,
+      "allocated": 2721497088,
+      "base_bytes": 2721472592,
+      "pool_bytes": 13840
+    },
+    {
+      "name": "shard-3",
+      "pool": "shard-3.pool",
+      "first_group": 35763,
+      "groups": 11921,
+      "allocated": 2721660928,
+      "base_bytes": 2721637328,
+      "pool_bytes": 13712
+    },
+    {
+      "name": "shard-4",
+      "pool": "shard-4.pool",
+      "first_group": 47684,
+      "groups": 11921,
+      "allocated": 2721464320,
+      "base_bytes": 2721442184,
+      "pool_bytes": 12768
+    },
+    {
+      "name": "shard-5",
+      "pool": "shard-5.pool",
+      "first_group": 59605,
+      "groups": 11921,
+      "allocated": 2721607680,
+      "base_bytes": 2721586240,
+      "pool_bytes": 13424
+    },
+    {
+      "name": "shard-6",
+      "pool": "shard-6.pool",
+      "first_group": 71526,
+      "groups": 11921,
+      "allocated": 2721579008,
+      "base_bytes": 2721556080,
+      "pool_bytes": 13456
+    },
+    {
+      "name": "shard-7",
+      "pool": "shard-7.pool",
+      "first_group": 83447,
+      "groups": 11921,
+      "allocated": 2721476608,
+      "base_bytes": 2721455872,
+      "pool_bytes": 13888
+    },
+    {
+      "name": "shard-8",
+      "pool": "shard-8.pool",
+      "first_group": 95368,
+      "groups": 10000,
+      "allocated": 2283016192,
+      "base_bytes": 2283002608,
+      "pool_bytes": 4864
+    },
+    {
+      "name": "shard-9",
+      "pool": "shard-9.pool",
+      "first_group": 105368,
+      "groups": 10000,
+      "allocated": 2283044864,
+      "base_bytes": 2283030056,
+      "pool_bytes": 4960
+    },
+    {
+      "name": "shard-10",
+      "pool": "shard-10.pool",
+      "first_group": 115368,
+      "groups": 10000,
+      "allocated": 2282893312,
+      "base_bytes": 2282879432,
+      "pool_bytes": 4800
+    },
+    {
+      "name": "shard-11",
+      "pool": "shard-11.pool",
+      "first_group": 125368,
+      "groups": 9987,
+      "allocated": 2280136704,
+      "base_bytes": 2280120736,
+      "pool_bytes": 4784
+    }
+  ],
+  "validation": "52/52 passed; clean reopen, full scans and physical inversion; no crash atomicity",
+  "legacy_catalog": "catalog.sqlite is stale V50 metadata; do not use with V51"
+}

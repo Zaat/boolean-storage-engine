@@ -1,0 +1,30 @@
+{
+  "phase": "mutate",
+  "shard": 8,
+  "groups": 10000,
+  "bits": 41943040000,
+  "ok": true,
+  "rc": 0,
+  "reason": "",
+  "elapsed": 0.157634661999964,
+  "peak_cgroup": 894750720,
+  "min_disk": 1125453824,
+  "base_alloc": 2283008000,
+  "pool_alloc": 8192,
+  "before": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "after": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  }
+}
