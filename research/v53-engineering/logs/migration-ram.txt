@@ -1,0 +1,16 @@
+PASS /dev/shm none bytes=458752->401408 seconds=1.7180
+PASS /dev/shm state bytes=458752->401408 seconds=1.8698
+PASS /dev/shm busy bytes=458752->401408 seconds=1.9046
+PASS /dev/shm before_intent bytes=458752->401408 seconds=2.0694
+PASS /dev/shm intent bytes=458752->401408 seconds=1.8992
+PASS /dev/shm partial_payload bytes=458752->401408 seconds=2.0140
+PASS /dev/shm payload bytes=458752->401408 seconds=2.0292
+PASS /dev/shm partial_index bytes=458752->401408 seconds=2.2063
+PASS /dev/shm index bytes=458752->401408 seconds=1.9725
+PASS /dev/shm sync bytes=458752->401408 seconds=1.9870
+PASS /dev/shm progress bytes=458752->401408 seconds=1.9969
+PASS /dev/shm unlink bytes=458752->401408 seconds=1.8796
+PASS /dev/shm truncate bytes=458752->401408 seconds=2.0157
+PASS /dev/shm final_header bytes=458752->401408 seconds=2.0208
+PASS /dev/shm final_state bytes=458752->401408 seconds=1.9836
+PASS suite /dev/shm 15

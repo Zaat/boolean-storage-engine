@@ -1,0 +1,18 @@
+{
+  "bits": 4831838208,
+  "base_before": 263016448,
+  "base_after": 229412864,
+  "pool_unchanged_during_conversion": true,
+  "peak_cgroup": 1028648960,
+  "peak_sampled_scratch": 6385664,
+  "min_free_disk": 31757606912,
+  "times": {
+    "init2": 2.219913101999964,
+    "mutate2": 0.606239974999994,
+    "scan02": 2.3783463500000153,
+    "convert": 9.337244916999964,
+    "scan03": 2.0706558660000383,
+    "invert3": 0.9102026300000148,
+    "scan13": 2.4852995960000044
+  }
+}

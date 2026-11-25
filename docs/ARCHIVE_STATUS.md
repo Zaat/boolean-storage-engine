@@ -66,3 +66,7 @@ See [changelog](../CHANGELOG.md) and [progress](PROGRESS.md) for branch-specific
 ### V53 pre-release design research
 
 Four exact research files (design, disposable redo prototype, logs and checksums) under `research/v53-design/`, no new numbered release. V52 source/evidence unchanged; live payload excluded and unmodified. Recovery prototype does not establish full engine migration or power-loss durability.
+
+### V53 integrated engineering pre-release
+
+53 exact source/log/checksum files in `research/v53-engineering/`, not a numbered release. V52 original evidence preserved; original backing absent in current sandbox following reset. No payload included.

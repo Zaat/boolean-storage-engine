@@ -1,0 +1,19 @@
+stage=init first=0 groups=1152 total=1152 workers=2 flips=4000 reads=48000 random=4096
+init profile=3 seed=d1b54a32d192ed03 block=4096 adaptive=3 bits=4831838208 frames=147456 length=226517371 padded=227043816 index=2359328 base_alloc=229404672 modes=0,0,0,0,147456 seconds=4.059911 encode_check=7.179488
+PASS stage=init base_alloc=229404672 pool_alloc=4096 rss_KiB=95368
+stage=mutate first=0 groups=1152 total=1152 workers=2 flips=4000 reads=48000 random=4096
+mutate seconds=0.621569 direct=0 records=3999 base_read=6036939 base_write=0 pool_alloc=65536
+PASS stage=mutate base_alloc=229404672 pool_alloc=65536 rss_KiB=95368
+stage=scan0 first=0 groups=1152 total=1152 workers=2 flips=4000 reads=48000 random=4096
+verify inv=0 seconds=1.241417 point_worker_seconds=0.005525 submitted_read=227043816 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.606569 reads=4096 submitted_read=6288627 errors=0
+PASS stage=scan0 base_alloc=229404672 pool_alloc=65536 rss_KiB=95368
+stage=invert first=0 groups=1152 total=1152 workers=2 flips=4000 reads=48000 random=4096
+invert seconds=1.119095 submitted_write=227043816
+PASS stage=invert base_alloc=229404672 pool_alloc=65536 rss_KiB=95368
+stage=scan1 first=0 groups=1152 total=1152 workers=2 flips=4000 reads=48000 random=4096
+verify inv=1 seconds=1.254864 point_worker_seconds=0.005365 submitted_read=227043816 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.543284 reads=4096 submitted_read=6288627 errors=0
+PASS stage=scan1 base_alloc=229404672 pool_alloc=65536 rss_KiB=95368
+
+{"kind": "p", "groups": 1152, "seed": 15111065706836454659, "profile": 3, "wall": 10.457016016000011, "allocated": 229470208, "stages": {"init": 4.067862237999975, "mutate": 0.6332212649999747, "scan0": 2.3357654339999954, "invert": 1.1286707069999693, "scan1": 2.2914503260000174}}

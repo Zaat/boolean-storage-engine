@@ -106,3 +106,7 @@ V51 verified 567,720,017,920 / 600,000,000,000 = 94.620003%; remaining 32,279,98
 ### V53 design gate (no release)
 
 [Design and recovery prototype](../research/v53-design/README.md): 650B rounded 650003873792, 700B rounded 700004171776; projected paired backing 30.945/33.325 GB; 2.914/0.534 GB modeled combined margin before integration. 22 small synthetic redo compaction cases passed, including 10 process-interruption points per tier. Not a real codec migration or a durability guarantee. V52 retained allocation verified by stat, no payload writes. Next actual paired codec and migration fault injection, exact per-tier plan, separately reviewed live conversion gate. No new numbered release or B1 change.
+
+### V53 integrated engineering evidence — pre-release
+
+53 archived files. 4.831838208B matched B2b trials: mean backing 263,067,648 -> 229,474,304 B (-12.7698%); elapsed 8.1302 -> 10.5307 s (+29.53%). 30 conversion cases, nine fault cases, four-history mixed-tier and sanitizer passes; actual 4.83B migration reclaimed 33,603,584 B. Previous 600B files absent after sandbox reset, historical verified record unchanged. 650B projected 30.871 GB, 700B 33.245 GB. Next exact fresh sizing and safe tier placement, not live migration. No new release or capacity record.

@@ -20,13 +20,13 @@ The research goal is to physically store, individually address and rapidly modif
 
 V52 extends the V51 checkpoint by 32,283,557,888 bits (+5.6865%) using one authoritative RAM-backed tmpfs shard alongside twelve disk shards. 32,658,776,064 actual allocated bytes, 56/56 recorded stages successful, 4,000 new mutations and all 12,000 cumulative requests checked, 48,000 sampled reads plus 4,096 extra per orientation, both complete scans and full physical inversion. Zero verification errors or new OOM/max events. Peak sampled cgroup 2.607 GB. The B1 graduation requirement remains unchanged. [V52 evidence](releases/v52/README.md) · [Progress](docs/PROGRESS.md) · [Roadmap](docs/ROADMAP.md).
 
-The verified hybrid checkpoint remains in the sandbox; the RAM-backed portion is volatile. V51 is not a separate live copy. Neither tier is guaranteed to survive a sandbox reset. No full payload uploaded.
+The verified hybrid checkpoint was retained at V52 completion, but its files are absent after a subsequent sandbox reset; the verified record remains. The RAM-backed portion was volatile. V51 is not a separate live copy. Neither tier is guaranteed to survive a sandbox reset. No full payload uploaded.
 
 ## Beyond 600B — feasibility, not records
 
-650B is the recommended next gated B2b target, 700B a stretch. The unchanged RUN6 format has a modeled guarded ceiling ~622B. Bounded read-only screening found 5.37% (per-run Rice3) and 12.56% (paired-run Rice3) net padded extent/index savings on samples of live data, independently decoded and physically inverted. The estimated 700B paired footprint is 33.32 GB versus a 33.86 GB combined guarded budget, before additional integration/migration costs. No new capacity attempt or release; V52 checkpoint unchanged. [Feasibility, source and raw results](research/v52-650-700/README.md).
+650B is the recommended next gated B2b target, 700B a stretch. The unchanged RUN6 format has a modeled guarded ceiling ~622B. Bounded read-only screening found 5.37% (per-run Rice3) and 12.56% (paired-run Rice3) net padded extent/index savings on samples of live data, independently decoded and physically inverted. The estimated 700B paired footprint is 33.32 GB versus a 33.86 GB combined guarded budget, before additional integration/migration costs. No new capacity attempt or release; V52 checkpoint was unmodified at screening time. [Feasibility, source and raw results](research/v52-650-700/README.md).
 
-**V53 design review:** [Paired-run compression and bounded resumable conversion](research/v53-design/README.md). Disposable redo-compaction recovery model passed 22 cases on disk and RAM. Actual codec integration and migration remain gated; V52 checkpoint unchanged.
+**V53 design review:** [Paired-run compression and bounded resumable conversion](research/v53-design/README.md). Disposable redo-compaction recovery model passed 22 cases on disk and RAM. Actual codec integration and disposable migration gates have now passed. [V53 engineering evidence](research/v53-engineering/README.md): 12.77% storage reduction, 29.53% matched elapsed increase at 4.83B, 30 migration cases, nine additional fault cases. The previous 600B payload is absent after sandbox reset; its verified record and exact archive remain. Fresh capacity initialization requires new exact per-tier planning.
 
 ## Stable native engine (V34)
 
