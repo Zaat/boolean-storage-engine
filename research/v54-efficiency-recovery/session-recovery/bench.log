@@ -1,0 +1,5 @@
+seed=0 mode=reopen bits=1610612736 queries=128 elapsed=0.356540
+seed=0 mode=reuse bits=1610612736 queries=128 elapsed=0.006202
+seed=15111065706836454659 mode=reuse bits=1610612736 queries=128 elapsed=0.023936
+seed=15111065706836454659 mode=reopen bits=1610612736 queries=128 elapsed=0.328779
+Both 128-query value arrays match; session lifecycle only, no cold-cache claim.
