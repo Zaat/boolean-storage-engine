@@ -1,0 +1,22 @@
+{
+  "mode": 5,
+  "seed": 0,
+  "profile": 3,
+  "groups": 1152,
+  "bits": 4831838208,
+  "seconds": {
+    "init": 4.420081537999977,
+    "mutate": 0.8811034090001613,
+    "scan0": 3.914694251000128,
+    "invert": 2.3829029720000108,
+    "scan1": 5.294868465000036
+  },
+  "total": 16.893650635000313,
+  "backing": 226213888,
+  "rss_kib": 95500,
+  "peak_cgroup": 626864128,
+  "min_disk_free": 31801593856,
+  "log": "p3-s0-m5-g1152.log",
+  "events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+}
