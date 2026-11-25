@@ -2,7 +2,11 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Benchmark protocol](BENCHMARKS.md)
 
-## Build and smoke test
+## V50 experimental staged smoke
+
+See [V50 release notes](../releases/v50/README.md). Linux GCC, OpenMP and libzstd development headers are required for this separate experimental harness. Run the small disposable two-shard example from the release directory, not the full-scale supervisor. The historical `step.py` has fixed full-size paths and is preserved only as evidence. Never invoke it on an existing verified checkpoint. The 400B payload is not in GitHub.
+
+## Build and smoke test — stable native engine
 
 The maintained engine targets Linux x86-64 with GCC, pthreads, OpenMP, Linux AIO and AVX-512/BMI2/VPOPCNTDQ. The current `Makefile` builds default and experimental block geometries, codec tests, allocator tests and experimental paths.
 

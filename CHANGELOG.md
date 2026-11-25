@@ -2,6 +2,70 @@
 
 Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
 
+## [V50](releases/v50/README.md)
+
+400,002,383,872 B2b bits fully verified across eight simultaneously present shards. Bounded cache and staged reopen; optional metadata catalog. Primary B1 unchanged.
+
+## [V49](releases/v49/README.md)
+
+Four-worker scaling; 50,000,297,984 B2b bits verified; 30.31 s whole test.
+
+## [V48](releases/v48/README.md)
+
+Optional RUN6 explicit-polarity representation, 51.1% lower full-test time at 4.83B. Primary preflight no-go.
+
+## [V47](releases/v47/README.md)
+
+Adaptive 4/16/64 KiB microblocks; 52 completed trials, B2b/B3 4.83B verified.
+
+## [V46](releases/v46/README.md)
+
+Frozen benchmark suite and codec screening; 11 trials passed.
+
+## [V45](https://github.com/Zaat/boolean-storage-engine/tree/v45-shared-verification-audit)
+
+Shared verification and resource audit; capacity gate blocked.
+
+## [V44](https://github.com/Zaat/boolean-storage-engine/tree/v44-fused-verification)
+
+Fused verification and bounded workspace; capacity gate blocked.
+
+## [V43](https://github.com/Zaat/boolean-storage-engine/tree/v43-parallel-streaming)
+
+Parallel streaming; 375.0547B materialized, incomplete verification; not a record.
+
+## [V42](https://github.com/Zaat/boolean-storage-engine/tree/v42-integrated-capacity)
+
+375.0505B materialized and pre-inversion scan passed; incomplete protocol.
+
+## [V41](https://github.com/Zaat/boolean-storage-engine/tree/v41-resource-efficient)
+
+Bounded I/O and exact size planning.
+
+## [V40](https://github.com/Zaat/boolean-storage-engine/tree/v40-fixed-footprint)
+
+Fixed-footprint replacement pool and native integration probe.
+
+## [V39](https://github.com/Zaat/boolean-storage-engine/tree/v39-sandbox-exceptions)
+
+Exception representation and mutation growth study.
+
+## V38
+
+Excluded personal-device experiment; no record.
+
+## [V37](https://github.com/Zaat/boolean-storage-engine/tree/v37-capacity-preflight)
+
+Exact capacity preflight.
+
+## [V36](https://github.com/Zaat/boolean-storage-engine/tree/v36-partial-read)
+
+Partial-read probe.
+
+## [V35](https://github.com/Zaat/boolean-storage-engine/tree/v35-simd-verifier)
+
+Standalone SIMD verification probe.
+
 ## [V34](releases/v34/README.md)
 
 **375B milestone — 375,004,332,032 fully verified bits.** Optional 64/128/512 KiB geometries, narrow operational workspace, direct sector-preserving physical inversion, reclaim retired disk sectors, single-slot RAM updates and bounded compaction. Two complete scans and 4,000 point modifications passed, no new OOM events. Earlier 375B guard stops and 374.618B run retained. V32 remains the fast default.

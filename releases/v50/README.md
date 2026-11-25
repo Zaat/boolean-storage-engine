@@ -1,0 +1,3 @@
+# V50 — staged 400B milestone
+
+400,002,383,872 B2b bits, all physically present, eight shards, 21,772,369,920 B allocated, 40/40 stages, 4,000 flips, 48k samples and 4096 extra reads per orientation, full inversion and both complete scans, zero errors/OOM. 390.84 s summed stages, 1,587,732,480 B peak cgroup, 78,780 KiB peak RSS. B1 unchanged at 375,004,332,032. Exact 376B planner NO_GO. Source/evidence transfer from checksummed local archive pending tree readback. SQLite optional metadata experiment only; no crash recovery guarantee. No giant payload upload. See [scorecard](../../docs/PROGRESS.md).

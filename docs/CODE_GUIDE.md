@@ -2,7 +2,20 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Contributing](../CONTRIBUTING.md)
 
-## Read the engine in this order
+## Experimental V50 source map
+
+| Module | Responsibility |
+|---|---|
+| [staged50.c](../releases/v50/src/staged50.c) | Stage operations and global query partition, grouped I/O, bounded cache |
+| [run6.h](../releases/v50/src/run6.h) | Explicit-polarity run tokens |
+| [frozen_corpus.h](../releases/v50/src/frozen_corpus.h) | Frozen initialization and verification corpus |
+| [v40_pool.h](../releases/v50/src/v40_pool.h) | Authoritative full-word replacements |
+| [step.py](../releases/v50/step.py) | Historical full-scale stage supervisor; not a safe default command |
+| [catalog.py](../releases/v50/catalog.py) | Optional metadata catalog/read utility, not an engine dependency |
+
+Exact experimental source is retained without reformatting; historical logs and warnings are preserved. See [V50 evidence](../releases/v50/README.md).
+
+## Read the stable native engine in this order
 
 | Module | Responsibility |
 |---|---|

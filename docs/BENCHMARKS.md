@@ -2,11 +2,24 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Reproduction](USAGE.md) · [Release history](../CHANGELOG.md)
 
-## Records
+## V50 — separate correlated workload record
+
+| Measure | B2b V50 |
+|---|---:|
+| Physically stored and fully verified | 400,002,383,872 bits |
+| Actual backing incl. pools | 21,772,369,920 B |
+| Shards / workers per stage | 8 / 4 |
+| All stage elapsed times summed | 390.84 s |
+| Peak sampled cgroup / peak process RSS | 1,587,732,480 B / 78,780 KiB |
+| Errors / new OOM | 0 / 0 |
+
+[Full evidence](../releases/v50/README.md). All eight shards coexisted, all mutations preceded scan0, all scans preceded inversion and all inversion preceded scan1. This is a separate frozen B2b distribution, not the original B1 record. Stage times exclude tool gaps; V49 whole-test timings are not directly comparable. 568.7B disk-only ceiling is an estimate with a 1 GiB reserve, not a record. See [scorecard](PROGRESS.md).
+
+## Original B1 and historical records
 
 | Category | Result | Evidence |
 |---|---:|---|
-| Fully verified capacity, including physical inversion | **375,004,332,032 bits** | [V34](../releases/v34/README.md) |
+| Original B1 fully verified capacity, including physical inversion | **375,004,332,032 bits** | [V34](../releases/v34/README.md) |
 | Historical logical bulk throughput | **20.709 Gbit/s** | [V14](../releases/v14/README.md), 372B run |
 | V32 near-capacity attempt | 373,586,657,280 bits materialized; incomplete inversion | [V32 raw log](../releases/v32/original/full32.txt) |
 

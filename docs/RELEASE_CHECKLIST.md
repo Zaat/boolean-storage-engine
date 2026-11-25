@@ -16,12 +16,12 @@ Use this checklist before approving a release or new capacity record.
 
 - [ ] Lead with a concise result, status and decision; use tables/diagrams where they improve understanding.
 - [ ] Include reproducible commands, metrics, assumptions, caveats and evidence links; move long details into sections or expandable blocks, never silently remove them.
-- [ ] Update README, changelog, benchmarks, roadmap and SHA-256 manifest. Update record visualizations only after verification.
+- [ ] Update README, changelog, benchmarks, architecture, usage, archive status, progress scorecard, roadmap, code guide and SHA-256 manifest. Update both record-track visualizations only after verification; verify Git tree readback and disclose missing artifacts.
 - [ ] Follow [code and documentation conventions](CODE_GUIDE.md).
 
 ## Publish and clean up
 
 - [ ] Review local runtime evidence and CI separately; do not call compile-only CI a runtime pass.
-- [ ] Merge verified changes and queue the exact commit for cloud tag publication. Confirm the remote tag and manifest readback.
+- [ ] Publish the experimental release branch and verify its tree. Merge stable code or queue tags only after separate review; do not change historical tags.
 - [ ] Remove task-owned temporary artifacts, preferably to Trash; preserve required evidence. Never automatically empty Trash or remove unrelated files.
 - [ ] Announce an all-time record only after all applicable verification gates pass.

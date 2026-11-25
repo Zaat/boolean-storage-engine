@@ -6,16 +6,27 @@ The research goal is to physically store, individually address and rapidly modif
 
 [Architecture](docs/ARCHITECTURE.md) · [Benchmarks](docs/BENCHMARKS.md) · [Quick start](#quick-start) · [Release notes](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md)
 
-![Capacity progression: V28 370.332B, V29 372.337B, V30 373.100B, V31 373.561B, V34 375.004B; 93.75% of the 400B target](docs/assets/capacity.svg)
+![Separate verified B1 and B2b capacity progress, V50](docs/assets/capacity.svg)
 
-## Where we stand
+## Current status — V50
+
+| Record track | Fully verified capacity | 400B progress |
+|---|---:|---:|
+| Original B1 (V34 native hybrid) | 375,004,332,032 | 93.7511% |
+| Correlated B2b (V50 staged disk store) | **400,002,383,872** | **100.000596%** |
+
+V50 is a major experimental milestone, not a replacement of the native stable engine or fulfillment of the original B1 graduation requirement. Eight persisted shards coexist in one global address space: 21,772,369,920 allocated bytes, 40/40 stages successful, 4,000 point flips, 48,000 samples plus 4,096 extra reads per orientation, both complete scans and full physical inversion. Zero errors/new OOM. Total supervised stage time 390.84 s (excludes gaps); sampled peak cgroup 1.588 GB. [V50 evidence](releases/v50/README.md) · [Progress](docs/PROGRESS.md) · [Roadmap](docs/ROADMAP.md).
+
+The original 376B intermediate target remains 99.7352% complete. The current secondary checkpoint is on sandbox storage; it is not guaranteed to survive a sandbox reset. SQLite is optional experimental metadata only, not payload storage or a required engine dependency.
+
+## Stable native engine (V34)
 
 | Metric | Verified result | Evidence |
 |---|---:|---|
 | **All-time capacity with physical inversion** | **375,004,332,032 bits** | [V34 full run](releases/v34/original/full512.txt) |
 | Goal completion | 93.7511% | 400B target |
 | Historical bulk speed record | 20.709 logical Gbit/s | [V14](releases/v14/README.md) |
-| Current experimental release | V34 | [Capacity milestone](releases/v34/README.md) |
+| Stable native reference | V34 | [Capacity milestone](releases/v34/README.md) |
 
 **375B milestone achieved.** V34’s optional 512 KiB geometry, sector-preserving direct inversion, retired disk-extent hole punching and a single-slot RAM update cache passed full physical inversion and both complete scans. Peak RSS 3.466 GiB, 7.738 logical Gbit/s inversion, zero errors or new OOM events. The run is deliberately near the resource limit, not a recommended production configuration. [Read the results](releases/v34/README.md).
 
@@ -25,7 +36,7 @@ V32 reduces scheduling workspace and improves mean bulk inversion throughput by 
 
 > **Research status:** These results use a specific compressible workload, not arbitrary random data. 400B incompressible bits require 50 GB before overhead. RAM-only extents are volatile; clean disk synchronization is not crash atomicity. The engine is a single-owner experimental benchmark, not a production database.
 
-## How it works
+## How the stable native engine works
 
 ```mermaid
 flowchart LR
@@ -43,7 +54,7 @@ flowchart LR
 
 Read the [architecture guide](docs/ARCHITECTURE.md) for the ownership, layout and I/O details.
 
-## Quick start
+## Quick start — stable native engine
 
 **Requirements:** Linux x86-64, GCC, pthreads, OpenMP, Linux AIO and AVX-512/BMI2 with VPOPCNTDQ. Use fresh disposable backing files only.
 
@@ -83,7 +94,7 @@ Historical source and raw measurements remain unchanged. The [`original/`](relea
 | Start here | For deeper reading |
 |---|---|
 | [Design and data flow](docs/ARCHITECTURE.md) | [Code navigation and conventions](docs/CODE_GUIDE.md) |
-| [Results and records](docs/BENCHMARKS.md) | [Release evidence and methodology](releases/v34/README.md) |
+| [Results and records](docs/BENCHMARKS.md) | [V50 release evidence and methodology](releases/v50/README.md) |
 | [400B roadmap](docs/ROADMAP.md) | [Archive status](docs/ARCHIVE_STATUS.md) · [Legacy recovery](docs/LEGACY_RECOVERY.md) |
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)

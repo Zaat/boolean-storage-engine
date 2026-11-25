@@ -46,3 +46,7 @@ Adaptive physical store and test harness, final source dependencies, early and f
 ## V34 addition
 
 70 checksummed source, script and log artifacts. 375,004,332,032-bit physical capacity verified before and after complete inversion; guarded attempts, intermediate 128 KiB run, final regression and original successful source retained. Maintained source formatted using clangd with token equivalence; capacity graphic rendered and inspected at 900 and 450 pixels.
+
+## V35–V50 experimental lineage
+
+See [changelog](../CHANGELOG.md) and [progress](PROGRESS.md) for branch-specific history. V49 and V50 exact source/evidence transfer is being reconciled with local checksummed archives; publication status must be confirmed by Git tree readback. V50 verified B2b 400,002,383,872 bits; huge payload is intentionally excluded. Older tags and manifests remain historical; V45 full binary transfer remains unresolved.

@@ -29,4 +29,4 @@ Include exact commands, configuration, raw log links, environment and checksum m
 
 ### Next investigation
 
-Specify the next concrete target and its success criterion. Update the main capacity chart only when the full record gate passes.
+Specify the next concrete target and its success criterion. Include separate B1/B2b records, exact gaps, expected vs actual benefit, decision and blockers. Update the progress ledger, roadmap and capacity graphic after the full record gate passes; verify GitHub source and documentation readback.

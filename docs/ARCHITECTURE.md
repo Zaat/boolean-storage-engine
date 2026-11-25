@@ -4,7 +4,24 @@
 
 The engine maps a 64-bit logical bit address into a **physically backed, independently encoded block**. Disk and RAM are exclusive storage tiers in one logical address space. A disk cache is never counted again as physical capacity.
 
-## Data path
+## V50 experimental persistent staged store
+
+```mermaid
+flowchart TD
+ A[Global bit address] --> B[Shard range lookup]
+ B --> C[Independent persisted shard index]
+ C --> D[Encoded 4 KiB microblock]
+ C --> E[Authoritative replacement-word pool]
+ D --> F[Read actual stored value]
+ E --> F
+ G[Stage supervisor] --> H[Init all / mutate all / scan all]
+ H --> I[Physically invert all / scan all]
+ I --> J[Clean checkpoint]
+```
+
+V50 preserves V48 RUN6 and V49 grouped worker processing; bounded sync and cache advice on owned files prevent the whole dataset from occupying cache. All eight shard files and pools coexist, with deterministic global address ranges and unchanged frozen generator boundaries. Generation is for initialization and verification only. Reopen between stages validates stored indexes and pools. The optional SQLite catalog is metadata only and not used by the C engine. A compact native manifest and interruption journal are proposed, not implemented. Clean checkpoints do not imply crash atomicity or durable retention beyond the sandbox. See [V50](../releases/v50/README.md).
+
+## Stable native data path
 
 ```mermaid
 flowchart TD

@@ -1,8 +1,8 @@
-# Roadmap — active V49 plan and historical decisions
+# Roadmap — active V50 plan and historical decisions
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Benchmarks](BENCHMARKS.md) · [Research and decision evidence](CAPACITY_RESEARCH.md)
 
-## Active roadmap — V49 onward (2026-11-24)
+## Active roadmap — V50 onward (2026-11-24)
 
 **Read [the mandatory release progress scorecard](PROGRESS.md) first.** It records exact verified capacity, distances to 376B and 400B, partial attempts, separate benchmark profiles and required release acceptance checks. Append a row and update this roadmap at every release, even when the primary record is unchanged. Preserve the original B1 benchmark and the V99 -> 1.0 rule.
 
@@ -31,6 +31,10 @@ See [V48 decision review](V48_DECISION.md) for the current measured capacity def
 ### V49 outcome and next gate
 
 [V49 summary](../releases/v49/README.md): B2b 50,000,297,984 fully verified bits (12.5001% of secondary 400B), 30.31 s and 2.722 GB actual backing. Four workers reduce matched 4.83B whole wall by 61.2%. Primary B1 unchanged, 376B NO_GO at every reserve level; exact V34 source ZIP still needed. Full V49 local source archive exists, GitHub source transfer pending due Library visibility error. Recover archives before proceeding. Next secondary bottleneck cgroup page cache and streaming beyond cache-resident scale: prove bounded I/O on own files and measure complete-protocol throughput, then consider 100B/200B only with actual safe budget. 400B model 21.77 GB / 242.5 s, not guaranteed. No further codec redesign without evidence, no personal device or unapproved external compute. B4 independent data pending. Mandatory decision review remains.
+
+### V50 outcome — next decision gate
+
+B2b secondary 400B milestone verified: 400,002,383,872 simultaneously stored bits, 21.772 GB backing, all 40 stages passed. Original B1 375.004B unchanged; exact 376B planner remains NO_GO. Prioritize exact native recovery and primary backing feasibility. Next evaluate persistent native manifest and journal (SQLite optional only), global API and cross-shard operation/inversion recovery, bounded-cache performance beyond 400B. Estimated ~568.7B disk-only ceiling is not a record; remeasure guards before expanding. Preserve the verified checkpoint until a deliberate retention decision. Independent B4 remains pending. No personal-device or unapproved external compute. No automatic full-size tests, no synthetic substitution for graduation.
 
 ## Release numbering and 1.0 graduation
 
