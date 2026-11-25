@@ -74,3 +74,7 @@ Four exact research files (design, disposable redo prototype, logs and checksums
 ### V53 extended engineering candidate
 
 103 exact source/evidence files in `research/v53-extended/`; full downloadable/Library archive contains 114 files, including 11 large per-group planner CSVs omitted from GitHub. Segment hashes and summaries, exact placement and all qualification logs included remotely. No numbered release or live payload; V52 record preserved.
+
+## V53 addition
+
+255 exact release files (254 checksummed entries), including 110 stage logs, 110 supervisor records, source, audit and checkpoint metadata. Git hashes verified at e9d54b4c4c68eb97377f2a32209cf23968a45a6f. Full 700.004B verification passed; earlier design/integration/extended research archives remain separately preserved. The 11 large per-group sizing CSVs remain in the complete extended candidate archive/Library, with segment hashes in GitHub. No payload upload. Stable main and historical tags unchanged.

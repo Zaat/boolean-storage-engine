@@ -6,29 +6,21 @@ The research goal is to physically store, individually address and rapidly modif
 
 [Architecture](docs/ARCHITECTURE.md) · [Benchmarks](docs/BENCHMARKS.md) · [Quick start](#quick-start) · [Release notes](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md)
 
-![V52 milestone: 600 billion physically stored, fully verified B2b Booleans](docs/assets/v52-milestone.svg)
+![V53 milestone: 700 billion fully verified B2b Booleans](docs/assets/v53-milestone.svg)
 
-![Separate verified B1 and B2b capacity progress, V52](docs/assets/capacity.svg)
+![Separate verified B1 and B2b capacity progress, V53](docs/assets/capacity.svg)
 
-## Current status — V52
+## Current status — V53
 
 | Record track | Fully verified capacity | Goal progress |
 |---|---:|---:|
-| Original B1 (V34 native hybrid) | 375,004,332,032 | 93.7511% of 400B |
+| Original B1 (V34 native hybrid) | 375,004,332,032 | 93.7511% of original 400B |
 | Correlated B2b disk-only (V51) | 567,720,017,920 | Historical disk-only record |
-| Correlated B2b hybrid (V52) | **600,003,575,808** | **100.000596% of 600B** |
+| Correlated B2b hybrid (V53) | **700,004,171,776** | **100.000596% of 700B** |
 
-V52 extends the V51 checkpoint by 32,283,557,888 bits (+5.6865%) using one authoritative RAM-backed tmpfs shard alongside twelve disk shards. 32,658,776,064 actual allocated bytes, 56/56 recorded stages successful, 4,000 new mutations and all 12,000 cumulative requests checked, 48,000 sampled reads plus 4,096 extra per orientation, both complete scans and full physical inversion. Zero verification errors or new OOM/max events. Peak sampled cgroup 2.607 GB. The B1 graduation requirement remains unchanged. [V52 evidence](releases/v52/README.md) · [Progress](docs/PROGRESS.md) · [Roadmap](docs/ROADMAP.md).
+V53 surpasses V52 by 100,000,595,968 bits (+16.6667%) with adaptive explicit-polarity PAIR3 compression, a fresh hybrid build, exact per-tier planning and bounded operations. All 22 shards coexist (20 disk + 2 RAM), 33,234,812,928 actual allocated bytes, 110/110 stages, 4,000 flips, 48,000 sampled reads plus 4,096 additional reads per orientation, both complete scans and full physical inversion. Zero errors or new max/OOM events. Peak sampled cgroup 3.104 GB; minimum free disk 1.225 GB. The V52 payload disappeared after a sandbox reset; this is a fresh build, not live migration. [V53 release evidence](releases/v53/README.md) · [Progress](docs/PROGRESS.md) · [Roadmap](docs/ROADMAP.md).
 
-The verified hybrid checkpoint was retained at V52 completion, but its files are absent after a subsequent sandbox reset; the verified record remains. The RAM-backed portion was volatile. V51 is not a separate live copy. Neither tier is guaranteed to survive a sandbox reset. No full payload uploaded.
-
-## Beyond 600B — feasibility, not records
-
-650B is the recommended next gated B2b target, 700B a stretch. The unchanged RUN6 format has a modeled guarded ceiling ~622B. Bounded read-only screening found 5.37% (per-run Rice3) and 12.56% (paired-run Rice3) net padded extent/index savings on samples of live data, independently decoded and physically inverted. The estimated 700B paired footprint is 33.32 GB versus a 33.86 GB combined guarded budget, before additional integration/migration costs. No new capacity attempt or release; V52 checkpoint was unmodified at screening time. [Feasibility, source and raw results](research/v52-650-700/README.md).
-
-**V53 design review:** [Paired-run compression and bounded resumable conversion](research/v53-design/README.md). Disposable redo-compaction recovery model passed 22 cases on disk and RAM. Actual codec integration and disposable migration gates have now passed. [V53 engineering evidence](research/v53-engineering/README.md): 12.77% storage reduction, 29.53% matched elapsed increase at 4.83B, 30 migration cases, nine additional fault cases. The previous 600B payload is absent after sandbox reset; its verified record and exact archive remain. Fresh capacity initialization requires new exact per-tier planning.
-
-**V53 extended candidate:** [exact 700B sizing, held-RAM qualification and generator-independent global reads](research/v53-extended/README.md). Byte-identical optimization cuts matched 4.83B stage time by 20.7% and initialization by 54.0%. Exact rounded 700.004B plan requires 33.236 GB with conservative shard allowances; 84.889B representative subset passed all 15 stages while holding the entire proposed RAM tier. Fresh 700B attempt recommended if resource gates pass, with 650B fallback. No new full-capacity record or numbered release.
+V53 also adds generator-independent global reads, bounded resumable RUN6-only migration tested on disposable stores, stronger format checks and a byte-identical optimized encoder. All 255 full-release files hash-verified; the prior candidate source and evidence remain in research. The live V53 checkpoint was retained at completion, with a volatile RAM tier; neither tier is guaranteed to survive a sandbox reset. No full payload uploaded. No original B1 graduation change.
 
 ## Stable native engine (V34)
 
@@ -105,7 +97,7 @@ Historical source and raw measurements remain unchanged. The [`original/`](relea
 | Start here | For deeper reading |
 |---|---|
 | [Design and data flow](docs/ARCHITECTURE.md) | [Code navigation and conventions](docs/CODE_GUIDE.md) |
-| [Results and records](docs/BENCHMARKS.md) | [V52 release evidence and methodology](releases/v52/README.md) |
+| [Results and records](docs/BENCHMARKS.md) | [V53 release evidence and methodology](releases/v53/README.md) |
 | [400B roadmap](docs/ROADMAP.md) | [Archive status](docs/ARCHIVE_STATUS.md) · [Legacy recovery](docs/LEGACY_RECOVERY.md) |
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)

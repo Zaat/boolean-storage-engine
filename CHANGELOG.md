@@ -2,6 +2,10 @@
 
 Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
 
+## [V53](releases/v53/README.md)
+
+**700.004B B2b fully verified** (+16.6667%). New explicit-polarity paired-run Rice3 codec and existing fallbacks, exact full-range and per-tier planner, byte-identical encoder optimization, bounded redo RUN6 conversion (disposable tests), independent global read API, four-history sanitizer regression, fresh 22-shard full build, 110/110 stages and zero errors/OOM. 33.235 GB backing, 3.104 GB peak sampled cgroup. Original B1 unchanged. No live migration or general crash-atomic mutations.
+
 ## [V52](releases/v52/README.md)
 
 **600.004B B2b fully verified hybrid milestone** (+5.6865%): append one volatile RAM-backed shard, bounded two-worker I/O, three cumulative mutation histories, complete inversion and scans. 32.659 GB actual backing, 56/56 recorded stages, zero errors/OOM. Four sanitizer profiles and independent replacement-index audit. One read-only tool timeout safely retried. B1 unchanged; V51 remains disk-only record.

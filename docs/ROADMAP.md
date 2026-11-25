@@ -1,8 +1,8 @@
-# Roadmap — active V52 plan and historical decisions
+# Roadmap — active V53 plan and historical decisions
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Benchmarks](BENCHMARKS.md) · [Research and decision evidence](CAPACITY_RESEARCH.md)
 
-## Active roadmap — V52 onward (2026-11-24)
+## Active roadmap — V53 onward (2026-11-24)
 
 ### Completed capacity target: 600B (B2b) — historical feasibility
 
@@ -21,7 +21,7 @@ Current official B1 record: 375,004,332,032 bits; 99.7352% of 376B, 93.7511% of 
 | P2 | Native integration and sustained mutations | Preserve fast paths, bounded replacement-pool behavior, exact source, format validation; no crash atomicity claim |
 | Deferred | Authorized zero-cost alternative environment for original 400B | Only after sandbox-first blocker documented and separate approval/free-only verification; no paid provisioning or personal devices |
 
-Current next gate: V52 follow-up feasibility, not a numbered release. The 600B B2b milestone is complete. 650B recommended next, 700B conditional stretch; [screening and migration gates](../research/v52-650-700/README.md). Current codec's modeled guarded ceiling is 622B. Evaluate paired-run Rice3 versus simpler per-run candidate on disposable matched workloads, format validation, full physical inversion, arbitrary mutations, pool accounting and interruption-safe bounded conversion. Preserve the live 600B checkpoint pending an approved migration strategy. 1 GiB disk and 512 MiB RAM reserves unchanged. B1 recovery and feasibility remain P0, B4 pending. No artificial version increments, unrelated optimization series or Newt testing. Original 400B graduation unchanged.
+Current next gate: V53 completed 700B. Preserve the exact verified evidence and clean checkpoint; assess persistent global API and interruption recovery, independent real data, original B1 feasibility or further capacity only after a fresh measured decision. No automatic target or artificial version increments. Original B1 graduation unchanged. No Newt testing.
 
 
 ### Mandatory pre-release decision review (V48 onward)
@@ -55,6 +55,10 @@ Read-only live checkpoint and frozen-seed samples confirm candidate codec sizing
 ### V53 design selection — pre-release only
 
 [Design and recovery probe](../research/v53-design/README.md). Prioritize paired Rice3 with existing fallbacks; same geometry, new format magic, hardened bounded decoder, physical inversion of every pair polarity. 650B acceptance target, 700B conditional stretch, no new release yet. Forward compact packed extents under a bounded same-tier redo journal; validate actual engine migration, replay/corruption/error injection and exact per-tier budgets before a separately reviewed live migration. Prototype passed 22 disposable synthetic cases (10 interruption points per tier); not engine fault testing. Initial scratch <=32 MiB disk, 1 GiB disk and 512 MiB memory hard reserves. 700B target extra 128 MiB per tier beyond hard reserves; no guarantee. Preserve V52 until conversion gate, no destructive rebuild by default, no database dependency or daemon. B1 recovery and B4 pending. No Newt or unapproved compute.
+
+### V53 outcome — 700B achieved
+
+700,004,171,776 fully verified B2b bits, 110/110 stages, 33.235 GB actual backing, 3.104 GB peak sampled memory, 1.225 GB minimum disk free. 650B fallback unnecessary. Fresh initialization rather than migration of lost V52 data. PAIR3, optimized codec, exact planner, read-only global API and bounded disposable RUN6 conversion included. Retain 1 GiB disk and 512 MiB RAM hard reserves plus 128 MiB each used in V53. No further capacity target until quantified feasibility; preserve distinction between historical disk-only, hybrid and B1. Native V34 recovery and B4 remain pending. No unapproved compute or personal devices. [V53 release](../releases/v53/README.md).
 
 ## Release numbering and 1.0 graduation
 

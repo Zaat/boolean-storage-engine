@@ -2,6 +2,10 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Contributing](../CONTRIBUTING.md)
 
+## V53 paired-run source map
+
+[staged53.c](../releases/v53/src/staged53.c) integrates [pair3.h](../releases/v53/src/pair3.h), fallback bounds and physical mutation/inversion. [plan53.c](../releases/v53/src/plan53.c) calculates exact selected lengths; [read53.c](../releases/v53/src/read53.c) and [read_global.py](../releases/v53/read_global.py) serve stored global bit reads; [migrate53.py](../releases/v53/migrate53.py) implements exclusive RUN6 redo conversion. [run53.py](../releases/v53/run53.py) is the historical fixed-path full-scale supervisor; [audit53.py](../releases/v53/audit53.py) reconciles stage and backing evidence. The [extended research](../research/v53-extended/README.md) contains matched tests, sanitizer and qualification results. Start small; never invoke the full runner on existing data.
+
 ## V52 hybrid source map
 
 [staged52.c](../releases/v52/src/staged52.c) supports two prior mutation histories, current requests, read-only verification, bounded cache advice and same-format RAM/disk files. [run52.py](../releases/v52/run52.py) is the original fixed-path guarded supervisor; [audit52.py](../releases/v52/audit52.py) independently checks replacement addresses and reconciles logs. Neither is a generic safe command. [tests/](../releases/v52/tests/) contains disposable regression and sanitizer evidence. [checkpoint.json](../releases/v52/checkpoint.json) is metadata only.

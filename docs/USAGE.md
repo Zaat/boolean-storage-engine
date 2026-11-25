@@ -2,6 +2,10 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Benchmark protocol](BENCHMARKS.md)
 
+## V53 paired-run experiment
+
+Read [V53 release evidence](../releases/v53/README.md) and [extended qualification](../research/v53-extended/README.md). Build the engine and run only small disposable tests first. Historical `run53.py` uses dedicated fixed paths and an exact resource placement, requires clean stage logs and refuses existing backing on setup. It is not a generic full-scale command. Read-only global API operates on a clean manifest with exclusive ownership; no arbitrary write API or full crash recovery. The 700B checkpoint is partly volatile and absent from GitHub.
+
 ## V52 hybrid experiment
 
 Read [V52 notes](../releases/v52/README.md). The full historical supervisor assumes the exact retained V51 checkpoint and sandbox limits, and mutates in place. Do not run it on unrelated data. Start with the documented small three-history mixed-tier smoke and sanitizer tests. RAM-backed tmpfs files count toward the cgroup and cannot be flushed to the nearly full disk at this capacity. No crash-atomic recovery or payload in GitHub.

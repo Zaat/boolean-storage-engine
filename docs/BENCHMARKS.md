@@ -2,6 +2,22 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Reproduction](USAGE.md) · [Release history](../CHANGELOG.md)
 
+## V53 — 700B paired-run hybrid capacity (B2b)
+
+| Metric | V53 |
+|---|---:|
+| Fully verified simultaneous bits | 700,004,171,776 |
+| Actual disk / RAM backing | 30,795,567,104 / 2,439,245,824 B |
+| Total allocated / raw equivalent | 33,234,812,928 / 87,500,521,472 B |
+| Shards / stages | 22 / 110 |
+| Summed successful stage elapsed | 773.359 s |
+| Initialization / mutation / pre-scan / inversion / post-scan | 267.470 / 1.534 / 183.019 / 134.509 / 186.826 s |
+| Peak sampled cgroup / process RSS | 3,104,251,904 B / 96,028 KiB |
+| Minimum sampled free disk | 1,224,982,528 B |
+| Errors / new max/OOM events | 0 / 0 |
+
+[Exact full-scale evidence](../releases/v53/README.md). Fresh single-history build, not V52 migration; summed stages exclude gaps. All 21,362,432 frames use PAIR3. Independent audit confirmed 3,999 distinct replacement addresses for 4,000 requests and exact sampled-read counts. Matched engineering tests are separate from the full-scale timing; do not compare V52 in-place expansion elapsed directly. Historical B1 and disk-only records unchanged.
+
 ## Post-V52 screening (not capacity records)
 
 Read-only samples from all 13 shards and two frozen-seed ranges (432,013,312 bits aggregate, one microblock at a time) round-tripped through explicit-polarity Rice3 run and pair encodings and independently encoded complements. Live sample padded extent + index ratio: RUN6 43.553553%, single-run 41.213246%, paired 38.085351%. These are sizing/codec tests only, not integrated mutable storage or speed tests. [Source, logs and feasibility](../research/v52-650-700/README.md).

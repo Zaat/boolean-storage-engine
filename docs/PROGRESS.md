@@ -1,4 +1,4 @@
-# Release progress scorecard — V52
+# Release progress scorecard — V53
 
 Updated 2026-11-24. This ledger is mandatory for every subsequent release. Keep the scorecard and roadmap in the release branch inherited by the next version; do not silently substitute a different workload or environment. See [roadmap](ROADMAP.md) and [frozen benchmark suite](BENCHMARK_SUITE.md).
 
@@ -7,7 +7,7 @@ Updated 2026-11-24. This ledger is mandatory for every subsequent release. Keep 
 - Official record: **375,004,332,032** simultaneously stored and fully verified Booleans (V34, original constrained Linux sandbox).
 - Intermediate milestone: 376,000,000,000; 99.735194689% complete; remaining 995,667,968.
 - Primary graduation goal: 400,000,000,000; 93.751083008% complete; remaining 24,995,667,968.
-- Current release V52; 47 version increments until V99. After V99, transition to 1.0 only if the original 400B goal is fully verified; otherwise continue experimental development. Record environment independently; alternative workloads cannot automatically qualify.
+- Current release V53; 46 version increments until V99. After V99, transition to 1.0 only if the original 400B goal is fully verified; otherwise continue experimental development. Record environment independently; alternative workloads cannot automatically qualify.
 - Official record delta since V34: 0. This is stagnation in the primary capacity metric, despite genuine improvements in other metrics.
 
 ## Release-by-release ledger
@@ -35,6 +35,7 @@ The official cumulative B1 record and percentages in each row refer to fully ver
 | V50 | 375004332032 | 99.7352 | 93.7511 | B1 planner NO_GO; B2b 400002383872 bits physically stored, 40/40 stages, full inversion and scans, zero errors | Secondary 400B milestone |
 | V51 | 375004332032 | 99.7352 | 93.7511 | B2b 567720017920 bits, 52/52 stages, 30.902 GB actual backing, zero errors | Secondary capacity record; no B1 run |
 | V52 | 375004332032 | 99.7352 | 93.7511 | B2b hybrid 600003575808 bits, 56/56 recorded stages, 32.659 GB backing, zero errors | Secondary 600B goal achieved; B1 unchanged |
+| V53 | 375004332032 | 99.7352 | 93.7511 | B2b hybrid 700004171776, 110/110 stages, 33.235 GB backing, zero errors | Secondary 650B and 700B achieved; B1 unchanged |
 
 Historical primary record data are carried forward, not claimed to be rerun at each release. Earlier speed claims refer to their documented matched probes, not universal engine speed. Full history: releases/v34 through releases/v47, separate branch history and archived source. V45 full archive transfer was blocked; README and local archive exist. V47 source is verified in GitHub.
 
@@ -46,7 +47,7 @@ Fully verified maximum observed test scale in the frozen suite, not extrapolated
 |---|---:|---:|---|
 | B0 independent random | 268435456 | 0.0671 | Screening |
 | B2a weak correlation | 268435456 | 0.0671 | Screening |
-| B2b moderate correlation | 600003575808 | 150.0009 | V52, seed 0, 12 disk + 1 RAM shard, full protocol; V51 disk-only record 567720017920 |
+| B2b moderate correlation | 700004171776 | 175.0010 | V53 seed 0, 20 disk + 2 RAM shards, full protocol; V51 disk-only 567720017920 |
 | B2c strong correlation | 268435456 | 0.0671 | Screening |
 | B3 mixed density | 4831838208 | 1.2080 | V47, seed 0, 4 KiB adaptive |
 | B4 actual independent datasets | Not tested | N/A | Pending provenance and corpus access |
@@ -114,3 +115,7 @@ V51 verified 567,720,017,920 / 600,000,000,000 = 94.620003%; remaining 32,279,98
 ### V53 extended candidate (no release)
 
 Exact sizing of rounded 650/700B: padded extents + index 30,860,676,576 / 33,234,598,672 bytes; conservative full backing 30,862,094,336 / 33,236,086,784 bytes. Held-RAM qualification: 84,888,518,656 bits simultaneously stored and fully verified in 3 noncontiguous proposed 700B ranges, 15/15 stages, 4,030,386,176 B actual backing, 2,437,259,264 B RAM tier, 3,101,425,664 B sampled peak cgroup; no errors/OOM, cleaned up. No new all-time record. 650B goal 92.3082%, 700B stretch 85.7148%; both prospective. Matched 4.83B stage sum reduced 20.68%, byte-identical backing. 15,039 global stored-value queries passed. [Evidence](../research/v53-extended/README.md). Exact source, concise evidence and raw CSV digests in GitHub; complete raw per-group rows in separate archive. V52 current, original B1 unchanged.
+
+## V53 outcome — 700B achieved
+
+700,004,171,776 B2b bits (100.000596% of 700B, exceeds target by 4,171,776 bits); +100,000,595,968 (+16.6667%) vs V52. Actual backing 33,234,812,928 B (37.982417% of raw), disk 30,795,567,104 B and RAM 2,439,245,824 B. 110/110 stages, 4,000 flips, 3,999 distinct replacement words, 48k sampled + 4,096 random reads per orientation, both full scans and physical inversion. 773.359 s summed stage time, 3,104,251,904 B peak sampled cgroup, 1,224,982,528 B minimum free disk. No new max/OOM or errors. Exact source and 255 release files verified; no live migration of lost V52 checkpoint. Prior matched 12.77% allocation saving and byte-identical optimization retained, independent read and tested RUN6 migration features included. Current checkpoint retained at run completion; volatile RAM and sandbox reset risks. Original B1 unchanged, B4 independent corpus pending. No further target without feasibility review. [Release](../releases/v53/README.md).
