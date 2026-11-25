@@ -1,0 +1,19 @@
+stage=init first=0 groups=8 total=8 workers=2 flips=4000 reads=48000 random=4096
+init profile=0 seed=0000000000000000 block=4096 adaptive=3 bits=33554432 frames=1024 length=4194304 padded=4194304 index=16416 base_alloc=4214784 modes=0,1024,0,0,0 seconds=0.043363 encode_check=0.070373
+PASS stage=init base_alloc=4214784 pool_alloc=4096 rss_KiB=95760
+stage=mutate first=0 groups=8 total=8 workers=2 flips=4000 reads=48000 random=4096
+mutate seconds=0.006131 direct=4000 records=0 base_read=4083712 base_write=4000 pool_alloc=4096
+PASS stage=mutate base_alloc=4214784 pool_alloc=4096 rss_KiB=95760
+stage=scan0 first=0 groups=8 total=8 workers=2 flips=4000 reads=48000 random=4096
+verify inv=0 seconds=0.001384 point_worker_seconds=0.000153 submitted_read=4194304 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.064732 reads=4096 submitted_read=16777216 errors=0
+PASS stage=scan0 base_alloc=4214784 pool_alloc=4096 rss_KiB=95760
+stage=invert first=0 groups=8 total=8 workers=2 flips=4000 reads=48000 random=4096
+invert seconds=0.010616 submitted_write=4194304
+PASS stage=invert base_alloc=4214784 pool_alloc=4096 rss_KiB=95760
+stage=scan1 first=0 groups=8 total=8 workers=2 flips=4000 reads=48000 random=4096
+verify inv=1 seconds=0.001893 point_worker_seconds=0.000120 submitted_read=4194304 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.067718 reads=4096 submitted_read=16777216 errors=0
+PASS stage=scan1 base_alloc=4214784 pool_alloc=4096 rss_KiB=95760
+
+{"kind": "p", "groups": 8, "seed": 0, "profile": 0, "wall_including_hash": 0.25875093799993465, "stage_sum": 0.23839066500011086, "allocated": 4218880, "stages": {"init": 0.05106273299998065, "mutate": 0.013032595000026959, "scan0": 0.07613552700001947, "invert": 0.018026578999979392, "scan1": 0.08013323100010439}, "hashes": {"init": ["1266aaea5ed02a011ba8f4db1bf2aea7769701dcbb2d2b504273d02e51e55922", "dfbc90653833092c7d7c190797215af8b3e5e3f3c77606336edb96f453fe8965"], "mutate": ["0f3cb2f75e24b1b7fd0fdf0bef5213b6b10a73d20a30e0f988f00f27b0abc34d", "dfbc90653833092c7d7c190797215af8b3e5e3f3c77606336edb96f453fe8965"], "invert": ["54fe9dc84e9461644a4e1bfaa8d545b65e5427a8c306efddd5c1735d6dac2cd4", "dfbc90653833092c7d7c190797215af8b3e5e3f3c77606336edb96f453fe8965"]}}

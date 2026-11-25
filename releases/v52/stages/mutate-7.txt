@@ -1,0 +1,3 @@
+stage=mutate first=83447 groups=11921 total=143052 workers=2 flips=342 reads=4009 random=338
+mutate seconds=0.057506 direct=0 records=1019 base_read=602905 base_write=0 pool_alloc=16384
+PASS stage=mutate base_alloc=2721460224 pool_alloc=16384 rss_KiB=78900

@@ -1,0 +1,50 @@
+#define _GNU_SOURCE
+#include <stdint.h>
+#include <inttypes.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include <sys/resource.h>
+#include <zstd.h>
+#include <immintrin.h>
+#include "scalar46.h"
+#include "point_native.h"
+#include "v40_mutation.h"
+#include "frozen_corpus.h"
+#define FLIPS 4000
+#define READS 48000
+#define RANDOM_READS 4096
+#define BB (BLK*8UL)
+#ifndef CORPUS_BLOCKS
+#define CORPUS_BLOCKS 64UL
+#endif
+#define BITS (CORPUS_BLOCKS*GEN_BYTES*8UL)
+#define NB (BITS/BB)
+enum {LEGACY, RAW, ZSTD};
+typedef struct {uint64_t off;uint32_t len_mode,cap;} E;
+_Static_assert(sizeof(E)==16,"extent size");
+typedef struct {uint64_t magic,bits,block_bytes,count;} Header;
+#define MAGIC UINT64_C(0x314b4c4237345653)
+#define LEN(e) ((e).len_mode & 0xffffffU)
+#define MODE(e) ((e).len_mode >> 24)
+#define SETLEN(e,n,m) ((e).len_mode=(uint32_t)(n)|((uint32_t)(m)<<24))
+static E *e; static uint8_t *buf,*candidate,*inverse; static uint64_t *plain,*lit,*genbuf,*expected,*invwords;static uint8_t *signbits;static size_t zcap;static ZSTD_CCtx *zc;static ZSTD_DCtx *zd;static V40Pool pool;static uint64_t *flips,*reads;
+static size_t compress_z(void *dest,const uint64_t *p){size_t n=ZSTD_compressCCtx(zc,dest,zcap,p,BLK,1);ck(!ZSTD_isError(n),"zstd encode");return n;}
+static void valid_extent(E x,uint64_t file_size){ck(x.off>=sizeof(Header)+NB*sizeof(E)&&x.off<=file_size&&x.cap<=file_size-x.off&&LEN(x)>0&&LEN(x)<=x.cap&&x.cap<=BLK+16&&MODE(x)<=ZSTD&&x.cap%8==0,"extent bounds");if(MODE(x)==RAW)ck(LEN(x)==BLK,"raw length");}
+static void decode_block(E x,const uint8_t *b,uint64_t *p){if(MODE(x)==RAW)memcpy(p,b,BLK);else if(MODE(x)==ZSTD){size_t n=ZSTD_decompressDCtx(zd,p,BLK,b,LEN(x));ck(n==BLK,"zstd decode");}else decode46(b,p);}
+/* Compressed frames must fit in both actual value orientations. Reserve the
+ * larger aligned length; do not persist a complement or lazy inversion flag. */
+static E choose(const uint64_t*p,uint64_t off,int adaptive){size_t n=encode46(p,buf,lit,signbits);E x={off,0,pad8(n)};SETLEN(x,n,LEGACY);if(adaptive){if(BLK<x.cap){memcpy(buf,p,BLK);x.cap=BLK;SETLEN(x,BLK,RAW);}size_t a=compress_z(candidate,p);if(pad8(a)<x.cap){for(size_t j=0;j<W;j++)invwords[j]=~p[j];size_t b=compress_z(inverse,invwords);size_t cap=pad8(a>b?a:b);if(cap<x.cap){memcpy(buf,candidate,a);x.cap=cap;SETLEN(x,a,ZSTD);}}}memset(buf+LEN(x),0,x.cap-LEN(x));decode_block(x,buf,plain);ck(!memcmp(plain,p,BLK),"encode roundtrip");return x;}
+static void store_index(int f){Header h={MAGIC,BITS,BLK,NB};io(f,&h,sizeof h,0,1);io(f,e,NB*sizeof(E),sizeof h,1);}
+static void load_index(int f){Header h;struct stat st;io(f,&h,sizeof h,0,0);ck(h.magic==MAGIC&&h.bits==BITS&&h.block_bytes==BLK&&h.count==NB&&!fstat(f,&st),"index header");io(f,e,NB*sizeof(E),sizeof h,0);uint64_t at=sizeof h+NB*sizeof(E);for(size_t i=0;i<NB;i++){valid_extent(e[i],st.st_size);ck(e[i].off==at,"extent order");at+=e[i].cap;}ck(at==(uint64_t)st.st_size,"file length");}
+static void read_block(int f,size_t i){io(f,buf,LEN(e[i]),e[i].off,0);memset(buf+LEN(e[i]),0,64);}
+static uint64_t point(size_t i,size_t j){uint64_t v;if(v40_get(&pool,i*W+j,&v))return v;if(MODE(e[i])==RAW)return ld64(buf+8*j);if(MODE(e[i])==LEGACY)return v40_word(buf,j);return plain[j];}
+static void mutate(int f,int sf){size_t k=0,direct=0;uint64_t rd=0,wr=0;double t=now();while(k<FLIPS){size_t i=flips[k]/BB;read_block(f,i);rd+=LEN(e[i]);if(MODE(e[i])==ZSTD)decode_block(e[i],buf,plain);while(k<FLIPS&&flips[k]/BB==i){size_t l=flips[k++]%BB,j=l/64,off=0;uint64_t value;int result;if(MODE(e[i])==LEGACY)result=v40_flip(&pool,buf,i*W,l,&off);else if(v40_get(&pool,i*W+j,&value))result=v40_put(&pool,i*W+j,value^(UINT64_C(1)<<(l%64)))?2:0;else if(MODE(e[i])==RAW){off=l/8;buf[off]^=1U<<(l%8);result=1;}else result=v40_put(&pool,i*W+j,plain[j]^(UINT64_C(1)<<(l%64)))?2:0;ck(result,"bounded pool");if(result==1){ck(off<LEN(e[i]),"mutation bounds");io(f,buf+off,1,e[i].off+off,1);direct++;wr++;}}}ck(!fdatasync(f)&&v40_save(sf,&pool,BITS/64),"mutation sync");printf("mutate seconds=%.6f direct=%zu records=%zu base_read=%"PRIu64" base_write=%"PRIu64" pool_alloc=%"PRIu64"\n",now()-t,direct,pool.n,rd,wr,alloc(sf));}
+static void verify(int f,int profile,uint64_t seed,int inv){size_t k=0,r=0;uint64_t err=0,re=0,rd=0;double t=now(),pointsec=0;for(size_t i=0;i<NB;i++){if(i%(GEN_BYTES/BLK)==0)gen(genbuf,i/(GEN_BYTES/BLK),profile,seed);memcpy(expected,genbuf+(i%(GEN_BYTES/BLK))*W,BLK);if(inv)for(size_t j=0;j<W;j++)expected[j]=~expected[j];while(k<FLIPS&&flips[k]/BB==i){size_t l=flips[k++]%BB;expected[l/64]^=UINT64_C(1)<<(l%64);}read_block(f,i);rd+=LEN(e[i]);decode_block(e[i],buf,plain);v40_apply(&pool,i*W,plain,W);for(size_t j=0;j<W;j++)err+=plain[j]!=expected[j];double tr=now();while(r<READS+FLIPS&&reads[r]/BB==i){size_t j=(reads[r++]%BB)/64;re+=point(i,j)!=expected[j];}pointsec+=now()-tr;}printf("verify inv=%d seconds=%.6f point_seconds=%.6f submitted_read=%"PRIu64" errors=%"PRIu64" read_errors=%"PRIu64" flips=%zu reads=%zu\n",inv,now()-t,pointsec,rd,err,re,k,r);ck(!err&&!re&&k==FLIPS&&r==READS+FLIPS,"complete verification");}
+/* Random point I/O benchmark. Oracle generated separately once in sorted order;
+ * query pass never consults generator. Every request starts without a decoded
+ * block cache; filesystem page cache is not disabled. */
+static void random_reads(int f,int profile,uint64_t seed,int inv){typedef struct {uint64_t bit,word;uint32_t pos;} Query;Query *q=calloc(RANDOM_READS,sizeof(*q));uint64_t *want=malloc(RANDOM_READS*8);ck(q&&want,"query allocation");for(size_t j=0;j<RANDOM_READS;j++){q[j].bit=mix(j+0xF5ED2E3)%BITS;q[j].pos=j;}/* small sorted oracle indices */for(size_t i=1;i<RANDOM_READS;i++){Query x=q[i];size_t j=i;while(j&&q[j-1].bit>x.bit){q[j]=q[j-1];j--;}q[j]=x;}size_t last=SIZE_MAX;for(size_t j=0;j<RANDOM_READS;j++){uint64_t w=q[j].bit/64;size_t g=w/GEN_WORDS;if(g!=last){gen(genbuf,g,profile,seed);last=g;}uint64_t v=genbuf[w%GEN_WORDS];if(inv)v=~v;size_t lo=0,hi=FLIPS;while(lo<hi){size_t m=(lo+hi)/2;if(flips[m]/64<w)lo=m+1;else hi=m;}while(lo<FLIPS&&flips[lo]/64==w)v^=UINT64_C(1)<<(flips[lo++]%64);want[q[j].pos]=v;}uint64_t err=0,rd=0;double t=now();for(size_t j=0;j<RANDOM_READS;j++){uint64_t bit=mix(j+0xF5ED2E3)%BITS;size_t i=bit/BB,w=(bit%BB)/64;uint64_t v;if(!v40_get(&pool,i*W+w,&v)){read_block(f,i);rd+=LEN(e[i]);if(MODE(e[i])==ZSTD)decode_block(e[i],buf,plain);v=point(i,w);}err+=v!=want[j];}printf("random inv=%d seconds=%.6f reads=%d submitted_read=%"PRIu64" errors=%"PRIu64"\n",inv,now()-t,RANDOM_READS,rd,err);ck(!err,"random words");free(q);free(want);}
+static void invert(int f,int sf){double t=now();uint64_t wr=0;for(size_t i=0;i<NB;i++){E *x=e+i;read_block(f,i);if(MODE(*x)==RAW){for(size_t j=0;j<W;j++)st64(buf+8*j,~ld64(buf+8*j));}else if(MODE(*x)==LEGACY)ck(invert46(buf)==LEN(*x),"legacy inverse length");else{decode_block(*x,buf,plain);for(size_t j=0;j<W;j++)plain[j]=~plain[j];size_t n=compress_z(candidate,plain);ck(n<=x->cap,"inverse reserve");memcpy(buf,candidate,n);SETLEN(*x,n,ZSTD);}memset(buf+LEN(*x),0,x->cap-LEN(*x));io(f,buf,x->cap,x->off,1);wr+=x->cap;}v40_invert(&pool);store_index(f);ck(!fdatasync(f)&&v40_save(sf,&pool,BITS/64),"inverse sync");printf("invert seconds=%.6f submitted_write=%"PRIu64"\n",now()-t,wr);}
+int main(int argc,char **argv){ck(argc==5,"usage profile seed adaptive base");int profile=atoi(argv[1]),adaptive=atoi(argv[3]);uint64_t seed=strtoull(argv[2],NULL,0);ck(profile>=0&&profile<=5&&!(profile==1&&seed)&& (adaptive==0||adaptive==1),"profile");char side[1024];ck(snprintf(side,sizeof side,"%s.pool",argv[4])<(int)sizeof side,"side path");int f=open(argv[4],O_RDWR|O_CREAT|O_EXCL,0600),sf=open(side,O_RDWR|O_CREAT|O_EXCL,0600);ck(f>=0&&sf>=0,"fresh backing");e=calloc(NB,sizeof(E));buf=malloc(BLK+128);zcap=ZSTD_compressBound(BLK);candidate=malloc(zcap);inverse=malloc(zcap);plain=malloc(BLK);lit=malloc(BLK);genbuf=malloc(GEN_BYTES);expected=malloc(BLK);invwords=malloc(BLK);signbits=malloc(MASK+64);flips=malloc(FLIPS*8);reads=malloc((READS+FLIPS)*8);pool=(V40Pool){calloc(FLIPS,sizeof(V40Entry)),0,FLIPS};zc=ZSTD_createCCtx();zd=ZSTD_createDCtx();ck(e&&buf&&candidate&&inverse&&plain&&lit&&genbuf&&expected&&invwords&&signbits&&flips&&reads&&pool.a&&zc&&zd,"workspace");uint64_t off=sizeof(Header)+NB*sizeof(E),counts[3]={0},lengths=0,padded=0;double t=now(),enc=0;for(size_t i=0;i<NB;i++){if(i%(GEN_BYTES/BLK)==0)gen(genbuf,i/(GEN_BYTES/BLK),profile,seed);double ts=now();e[i]=choose(genbuf+(i%(GEN_BYTES/BLK))*W,off,adaptive);enc+=now()-ts;counts[MODE(e[i])]++;lengths+=LEN(e[i]);padded+=e[i].cap;io(f,buf,e[i].cap,off,1);off+=e[i].cap;}store_index(f);ck(!fdatasync(f),"initial sync");uint64_t initial=alloc(f);printf("init profile=%d seed=%016"PRIx64" block=%lu adaptive=%d bits=%lu frames=%lu length=%"PRIu64" padded=%"PRIu64" index=%lu base_alloc=%"PRIu64" modes=%"PRIu64",%"PRIu64",%"PRIu64" seconds=%.6f encode_check=%.6f\n",profile,seed,BLK,adaptive,BITS,NB,lengths,padded,sizeof(Header)+NB*sizeof(E),initial,counts[0],counts[1],counts[2],now()-t,enc);for(size_t j=0;j<FLIPS;j++)flips[j]=mix(j+12354789)%BITS;flips[0]=0;flips[1]=BITS-1;flips[2]=GEN_BYTES*8-1;flips[3]=GEN_BYTES*8;flips[4]=flips[5];qsort(flips,FLIPS,8,cmp);for(size_t j=0;j<READS;j++)reads[j]=mix(j+89712)%BITS;memcpy(reads+READS,flips,FLIPS*8);qsort(reads,READS+FLIPS,8,cmp);mutate(f,sf);for(int inv=0;inv<2;inv++){ck(!close(f)&&!close(sf),"close");f=open(argv[4],O_RDWR);sf=open(side,O_RDWR);ck(f>=0&&sf>=0,"reopen");load_index(f);memset(pool.a,0,FLIPS*sizeof(V40Entry));ck(v40_load(sf,&pool,BITS/64),"pool reload");verify(f,profile,seed,inv);random_reads(f,profile,seed,inv);if(!inv)invert(f,sf);}struct rusage ru;getrusage(RUSAGE_SELF,&ru);uint64_t final=alloc(f);ck(final==initial,"base allocation growth");printf("PASS base_alloc=%"PRIu64" pool_alloc=%"PRIu64" rss_KiB=%ld\n",final,alloc(sf),ru.ru_maxrss);ck(!close(f)&&!close(sf),"final close");free(e);free(buf);free(candidate);free(inverse);free(plain);free(lit);free(genbuf);free(expected);free(invwords);free(signbits);free(flips);free(reads);free(pool.a);ZSTD_freeCCtx(zc);ZSTD_freeDCtx(zd);return 0;}

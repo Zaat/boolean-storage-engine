@@ -1,0 +1,20 @@
+191bcaa442b156c3472c07c1f2c187b7534ab4c8 Finalize V25 working tree, verification, legacy recovery and GitHub setup
+
+Recovered V25 file hashes vs V34 commit 3b785f479b46bc2079653681cb47d20b058f21d9 (GitHub connector source metadata):
+src/v24_core_full.h 11e565ce194a25c64f9bb81fcf3f048bc5d3249a
+src/v24_large.h 164079f087e6600ff32d471a4b3284d9a703f41b
+src/v24_native.h 46723fe59bec22f7df0597768c5fc9ce910b7d2b
+src/v25_bulk.h 9ce9f9c0e0e61a2cd12d2d790b1e9017a987a0d3
+src/hybrid_v18.c 37a56bf306f8bc92537cfadf8703aab7a8dfb4c1
+src/v18_point.h ed7c1f5fe13eac477120ec20fd1cbe4d51f6816e
+src/v9_cache.h c2067246e3c12f8c2720d987e9fecdc16bb1f093
+V34 expected blobs:
+src/v24_core_full.h 69f8645cd904a1698743a447121569ff7d19e9d7
+src/v24_large.h 217bcab8e61346e0c45887c38952817b13bf0898
+src/v24_native.h a3df1d02e4c58ecf55c48f76af003de232fb81f4
+src/v25_bulk.h 7e2e1e18340b542530efbe49b508b5ad0800fc15
+src/hybrid_v18.c b53c14eac3bb1fbe0ffb07d888844a423f75cee5
+src/v18_point.h 7491f41da3f2139efe021ea252a389f627f1317d
+src/v9_cache.h 08f0bf9654f096b68e202a6c8d7fe8944af8c4d1
+V34 native driver blob 8d1498106cc08d791df037284798e78f575f33fb.
+No identical recovered dependency among these seven. getent hosts github.com returned no address. No native V34 build or test. Request exact source archive via authorized GitHub web download/upload if needed. No personal-device use.

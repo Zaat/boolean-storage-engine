@@ -1,0 +1,23 @@
+{
+  "stage": "init",
+  "id": 21,
+  "logical_bits": 17821597696,
+  "returncode": 0,
+  "stop": null,
+  "wall": 6.399039523999818,
+  "peak_cgroup": 3035631616,
+  "minimum_disk": 32021442560,
+  "actual_length": 846162528,
+  "planned_length": 846162528,
+  "actual_allocated": 846168064,
+  "planned_allowance": 846229504,
+  "event_delta": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "passed": true
+}

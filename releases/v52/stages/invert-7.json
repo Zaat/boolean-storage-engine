@@ -1,0 +1,30 @@
+{
+  "phase": "invert",
+  "shard": 7,
+  "groups": 11921,
+  "bits": 50000297984,
+  "ok": true,
+  "rc": 0,
+  "reason": "",
+  "elapsed": 6.726508771000226,
+  "peak_cgroup": 2432069632,
+  "min_disk": 1123794944,
+  "base_alloc": 2721460224,
+  "pool_alloc": 16384,
+  "before": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "after": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  }
+}

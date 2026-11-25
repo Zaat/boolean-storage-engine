@@ -1,0 +1,16 @@
+control mode=0 literal_count=0 bytes=524304
+control mode=1 literal_count=49152 bytes=403472
+control mode=2 literal_count=0 bytes=16
+control mode=3 literal_count=49152 bytes=399376
+control mode=3 literal_count=49153 bytes=399384
+control mode=3 literal_count=49154 bytes=399392
+control mode=3 literal_count=49155 bytes=399400
+controls PASS modes 0/1/2/3, all packed tails, full-word reads, repeated flips, inversion, bounded pool
+init method=V40 bits=17179869184 disk_alloc=1431404544 ram_usable=204536416 seconds=1.857889
+mutate seconds=0.260904 direct=2997 fallback=1003 relocations=0 base_alloc_growth=0 disk_pool_alloc=16384 ram_growth=0 disk_records=863 ram_records=140 disk_data_write_bytes=2599 ram_recode_bytes=0 retired_punched=0 file_growth=0
+verify inv=0 errors=0 flips=4000 seconds=0.903408
+read_checks inv=0 words=52000 errors=0 seconds=0.082828
+inversion bits=17179869184 seconds=0.569450
+verify inv=1 errors=0 flips=4000 seconds=2.179318
+read_checks inv=1 words=52000 errors=0 seconds=0.100912
+PASS method=V40 bits=17179869184 final_disk_alloc=1431404544 pool_alloc=16384 pool_ram_reserved=128000 peak_RSS_KiB=203008

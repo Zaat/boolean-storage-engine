@@ -1,0 +1,5 @@
+PASS /mnt/data none bytes=458752->401408 seconds=1.7619
+PASS /mnt/data partial_payload bytes=458752->401408 seconds=2.1741
+PASS /mnt/data partial_index bytes=458752->401408 seconds=1.8960
+PASS /mnt/data truncate bytes=458752->401408 seconds=1.9531
+PASS suite /mnt/data 4

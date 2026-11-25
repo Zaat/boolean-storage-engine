@@ -1,0 +1,14 @@
+staged50.c: In function 'verify':
+staged50.c:102:4: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  102 |    if(!hi)lo=start;hi=start+span;if(hi-lo>=WINDOW){release_cache(f,lo,hi,0);hi=0;}
+      |    ^~
+staged50.c:102:20: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  102 |    if(!hi)lo=start;hi=start+span;if(hi-lo>=WINDOW){release_cache(f,lo,hi,0);hi=0;}
+      |                    ^~
+staged50.c: In function 'main':
+staged50.c:184:2: warning: this 'else' clause does not guard... [-Wmisleading-indentation]
+  184 |  else ck(0,"stage");ck(alloc(f)==initial,"base allocation growth");
+      |  ^~~~
+staged50.c:184:21: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'else'
+  184 |  else ck(0,"stage");ck(alloc(f)==initial,"base allocation growth");
+      |                     ^~

@@ -1,0 +1,2 @@
+# V53 release decision
+Accepted: exact 700B per-tier sizing with existing 1 GiB disk and 512 MiB RAM hard reserves plus extra 128 MiB each. All 110 stages completed with both full scans and physical inversion. No fallback needed. Previous record remains historical. Measured backing is 33,234,812,928 B, 1,269,760 B below planned allowance; observed memory below guarded threshold by 519,626,752 B. No B1 advancement. Retain source, logs, exact plan and manifest; no payload upload. No premature next target.

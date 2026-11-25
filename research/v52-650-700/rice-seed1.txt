@@ -1,0 +1,6 @@
+seed=15111065706836454659 first_group=143052 groups=32 blocks=4096 bits=134217728
+RUN6 bytes=7303520 ratio=0.43532372 savings=0.000000% verify_seconds=0.000000
+Rice3/run bytes=6910632 ratio=0.41190577 savings=5.379433% verify_seconds=0.852470
+Rice4/run bytes=6987848 ratio=0.41650820 savings=4.322190% verify_seconds=0.676305
+Rice3/pair bytes=6386208 ratio=0.38064766 savings=12.559862% verify_seconds=0.828630
+Rice4/pair bytes=6463968 ratio=0.38528252 savings=11.495169% verify_seconds=0.660397

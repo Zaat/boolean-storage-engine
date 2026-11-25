@@ -1,0 +1,29 @@
+PASS independent pool address-set audit 10609
+{
+  "bits": 600003575808,
+  "previous_bits": 567720017920,
+  "delta_bits": 32283557888,
+  "allocation": 32658776064,
+  "disk_allocation": 30901538816,
+  "ram_allocation": 1757237248,
+  "phases": {
+    "init": 25.311694530999375,
+    "preflight": 38.106827982999675,
+    "mutate": 1.5185920080002688,
+    "scan0": 193.85574443399946,
+    "invert": 74.64930882700082,
+    "scan1": 221.63438919999862
+  },
+  "stage_elapsed": 555.0765569829982,
+  "peak_sampled_cgroup": 2607435776,
+  "peak_rss_KiB": 79012,
+  "min_disk": 1123647488,
+  "stages": 56,
+  "flips": 4000,
+  "history_flips": 12000,
+  "sampled_per_orientation": 48000,
+  "extra_per_orientation": 4096,
+  "errors": 0,
+  "oom_delta": 0,
+  "distinct_replacement_words": 10609
+}

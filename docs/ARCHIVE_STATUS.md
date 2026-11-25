@@ -46,3 +46,35 @@ Adaptive physical store and test harness, final source dependencies, early and f
 ## V34 addition
 
 70 checksummed source, script and log artifacts. 375,004,332,032-bit physical capacity verified before and after complete inversion; guarded attempts, intermediate 128 KiB run, final regression and original successful source retained. Maintained source formatted using clangd with token equivalence; capacity graphic rendered and inspected at 900 and 450 pixels.
+
+## V35–V50 experimental lineage
+
+See [changelog](../CHANGELOG.md) and [progress](PROGRESS.md) for branch-specific history. V49 (47 files) and V50 (118 files) exact source/evidence are published together in the V50 branch. All 165 Git blob hashes verified against local files at commit 80de67b879c134aaa8d7d80e9ff158ab49145e7e. Both release checksum manifests are included; V50 fresh small two-shard reproduction passed. The historical V49 transfer failure is resolved in this branch. V50 verified B2b 400,002,383,872 bits; huge payload is intentionally excluded. Older tags and manifests remain historical; V45 full binary transfer remains unresolved.
+
+## V51 addition
+
+120 exact source and evidence files including 119 checksummed entries, 52 stage logs and 52 supervisor records. All Git blob hashes verified at 5fef0d52327e9102bda82981212f49c7a0b1fc21. Full 567.720B B2b physical validation passed. V51 archive excludes 30.90 GB payload; sandbox retention not guaranteed. Stable main unchanged.
+
+## V52 addition
+
+141 exact source and evidence files, including 140 checksummed entries, 56 stage logs and 56 supervisor records. Git blob hashes verified at 6949786f867d6a57862e02d39fe5db0794cf91a5. Complete 600.004B B2b hybrid validation passed. One interrupted read-only check safely repeated; partial log retained. Payload excluded; RAM-backed portion volatile and sandbox retention not guaranteed. Stable main unchanged.
+
+### V52 commemorative follow-up
+
+600B milestone graphic and six checksummed/readback-verified research files in `research/v52-650-700/`. Separate from the immutable V52 release evidence, no new numbered release. No payload uploads or changes.
+
+### V53 pre-release design research
+
+Four exact research files (design, disposable redo prototype, logs and checksums) under `research/v53-design/`, no new numbered release. V52 source/evidence unchanged; live payload excluded and unmodified. Recovery prototype does not establish full engine migration or power-loss durability.
+
+### V53 integrated engineering pre-release
+
+53 exact source/log/checksum files in `research/v53-engineering/`, not a numbered release. V52 original evidence preserved; original backing absent in current sandbox following reset. No payload included.
+
+### V53 extended engineering candidate
+
+103 exact source/evidence files in `research/v53-extended/`; full downloadable/Library archive contains 114 files, including 11 large per-group planner CSVs omitted from GitHub. Segment hashes and summaries, exact placement and all qualification logs included remotely. No numbered release or live payload; V52 record preserved.
+
+## V53 addition
+
+255 exact release files (254 checksummed entries), including 110 stage logs, 110 supervisor records, source, audit and checkpoint metadata. Git hashes verified at e9d54b4c4c68eb97377f2a32209cf23968a45a6f. Full 700.004B verification passed; earlier design/integration/extended research archives remain separately preserved. The 11 large per-group sizing CSVs remain in the complete extended candidate archive/Library, with segment hashes in GitHub. No payload upload. Stable main and historical tags unchanged.

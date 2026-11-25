@@ -1,0 +1,9 @@
+target_bits=376002576384 blocks=89646 payload=35803180976 prefix_bytes=717176 seconds=1.106
+disk_available=32023326720 cgroup_limit=4294967296 cgroup_current=512368640 ram_available=3782598656
+disk_pool_budget=65536 ram_pool_budget=128000 workspace=16777216
+reserve_each_MiB=0 disk_blocks=80180 target_ram_blocks=9466 target_disk_bytes=32023121920 target_ram_bytes=3798393856 extra_ram_bytes=15795200 max_blocks=89606 max_bits=375834804224 status=NO_GO
+reserve_each_MiB=8 disk_blocks=80159 target_ram_blocks=9487 target_disk_bytes=32014737408 target_ram_bytes=3806778368 extra_ram_bytes=32568320 max_blocks=89564 max_bits=375658643456 status=NO_GO
+reserve_each_MiB=16 disk_blocks=80138 target_ram_blocks=9508 target_disk_bytes=32006348800 target_ram_bytes=3815171072 extra_ram_bytes=49349632 max_blocks=89522 max_bits=375482482688 status=NO_GO
+reserve_each_MiB=32 disk_blocks=80096 target_ram_blocks=9550 target_disk_bytes=31989575680 target_ram_bytes=3831944192 extra_ram_bytes=82899968 max_blocks=89438 max_bits=375130161152 status=NO_GO
+reserve_each_MiB=64 disk_blocks=80012 target_ram_blocks=9634 target_disk_bytes=31956017152 target_ram_bytes=3865498624 extra_ram_bytes=150008832 max_blocks=89270 max_bits=374425518080 status=NO_GO
+planner_peak_RSS_KiB=1408

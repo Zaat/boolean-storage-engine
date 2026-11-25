@@ -1,0 +1,22 @@
+{
+  "stage": "scan0",
+  "id": 0,
+  "returncode": 0,
+  "stop": null,
+  "wall": 8.011269613999957,
+  "peak_cgroup": 3051053056,
+  "minimum_disk": 30429683712,
+  "actual_length": 1593075128,
+  "planned_length": 1593075128,
+  "actual_allocated": 1593081856,
+  "planned_allowance": 1593143296,
+  "held_ram": 2437259264,
+  "event_delta": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "status": "verified",
+  "bits": 700004171776,
+  "stage_count": 110,
+  "stage_seconds": {
+    "init": 267.4702260739998,
+    "mutate": 1.5341589709996697,
+    "scan0": 183.01902003199984,
+    "invert": 134.5088504410012,
+    "scan1": 186.82635668800003
+  },
+  "stage_total": 773.3586122060005,
+  "allocations": {
+    "disk": 30795567104,
+    "ram": 2439245824
+  },
+  "bits_by_tier": {
+    "disk": 648628142080,
+    "ram": 51376029696
+  },
+  "total_backing": 33234812928,
+  "raw_bytes": 87500521472,
+  "ratio": 0.3798241698323487,
+  "frames": 21362432,
+  "flip_requests": 4000,
+  "distinct_replacement_words": 3999,
+  "read_requests_per_orientation": 48000,
+  "extra_reads_per_orientation": 4096,
+  "peak_cgroup": 3104251904,
+  "minimum_disk": 1224982528,
+  "peak_rss_KiB": 96028,
+  "memory_events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "verification_errors": 0
+}

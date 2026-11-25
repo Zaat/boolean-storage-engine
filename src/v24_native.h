@@ -37,7 +37,10 @@ typedef struct {
 typedef struct {
     uint64_t magic, bytes, count;
 } Head;
-#if BLOCK_SHIFT >= 16
+#if defined(V40_POOL_BENCH)
+// A V40 base requires its corresponding replacement-word sidecar.
+#define MAGIC19 (0x0030344b43415000ULL | BLOCK_SHIFT)
+#elif BLOCK_SHIFT >= 16
 #define MAGIC19 (0x0033344b43415000ULL | BLOCK_SHIFT)
 #elif BLOCK_SHIFT == 15
 #define MAGIC19 0x0035324b43415056ULL

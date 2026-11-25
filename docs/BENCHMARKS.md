@@ -2,11 +2,73 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Reproduction](USAGE.md) · [Release history](../CHANGELOG.md)
 
-## Records
+## V53 — 700B paired-run hybrid capacity (B2b)
+
+| Metric | V53 |
+|---|---:|
+| Fully verified simultaneous bits | 700,004,171,776 |
+| Actual disk / RAM backing | 30,795,567,104 / 2,439,245,824 B |
+| Total allocated / raw equivalent | 33,234,812,928 / 87,500,521,472 B |
+| Shards / stages | 22 / 110 |
+| Summed successful stage elapsed | 773.359 s |
+| Initialization / mutation / pre-scan / inversion / post-scan | 267.470 / 1.534 / 183.019 / 134.509 / 186.826 s |
+| Peak sampled cgroup / process RSS | 3,104,251,904 B / 96,028 KiB |
+| Minimum sampled free disk | 1,224,982,528 B |
+| Errors / new max/OOM events | 0 / 0 |
+
+[Exact full-scale evidence](../releases/v53/README.md). Fresh single-history build, not V52 migration; summed stages exclude gaps. All 21,362,432 frames use PAIR3. Independent audit confirmed 3,999 distinct replacement addresses for 4,000 requests and exact sampled-read counts. Matched engineering tests are separate from the full-scale timing; do not compare V52 in-place expansion elapsed directly. Historical B1 and disk-only records unchanged.
+
+## Post-V52 screening (not capacity records)
+
+Read-only samples from all 13 shards and two frozen-seed ranges (432,013,312 bits aggregate, one microblock at a time) round-tripped through explicit-polarity Rice3 run and pair encodings and independently encoded complements. Live sample padded extent + index ratio: RUN6 43.553553%, single-run 41.213246%, paired 38.085351%. These are sizing/codec tests only, not integrated mutable storage or speed tests. [Source, logs and feasibility](../research/v52-650-700/README.md).
+
+## V52 — 600B hybrid capacity (B2b)
+
+| Metric | V52 |
+|---|---:|
+| Fully verified simultaneous bits | 600,003,575,808 |
+| Allocated disk / RAM | 30,901,538,816 / 1,757,237,248 B |
+| Total allocated bytes | 32,658,776,064 |
+| Shards / successful stages | 13 / 56 |
+| Summed successful stage elapsed | 555.077 s |
+| Peak sampled cgroup / process RSS | 2,607,435,776 B / 79,012 KiB |
+| Minimum sampled disk free (full-scale) | 1,123,647,488 B |
+| Errors / new OOM or max events | 0 / 0 |
+
+[Exact V52 evidence](../releases/v52/README.md). V51 expanded in place, not a fresh initialization. Timings exclude gaps, interrupted read-only attempt, smoke tests, and prior initialization; not a matched speed comparison. RAM-backed storage is volatile and charged to the existing cgroup. B1 unchanged.
+
+## V51 — maximum guarded disk capacity (B2b)
+
+| Metric | V51 |
+|---|---:|
+| Fully verified simultaneous bits | 567,720,017,920 |
+| Actual allocated bytes | 30,901,514,240 |
+| Shards / completed stages | 12 / 52 |
+| Summed stage time | 343.446 s |
+| Peak sampled cgroup / process RSS | 2,406,731,776 B / 78,988 KiB |
+| Minimum sampled disk free | 1,125,117,952 B |
+| Errors / new OOM | 0 / 0 |
+
+[Exact V51 evidence](../releases/v51/README.md). V50 checkpoint expanded in place, not a fresh initialization; do not compare total stage time directly with V50. Original B1 unchanged. 1 GiB disk guard retained; residual estimated ~0.94B is not a record.
+
+## V50 — previous separate correlated workload record
+
+| Measure | B2b V50 |
+|---|---:|
+| Physically stored and fully verified | 400,002,383,872 bits |
+| Actual backing incl. pools | 21,772,369,920 B |
+| Shards / workers per stage | 8 / 4 |
+| All stage elapsed times summed | 390.84 s |
+| Peak sampled cgroup / peak process RSS | 1,587,732,480 B / 78,780 KiB |
+| Errors / new OOM | 0 / 0 |
+
+[Full evidence](../releases/v50/README.md). All eight shards coexisted, all mutations preceded scan0, all scans preceded inversion and all inversion preceded scan1. This is a separate frozen B2b distribution, not the original B1 record. Stage times exclude tool gaps; V49 whole-test timings are not directly comparable. 568.7B disk-only ceiling is an estimate with a 1 GiB reserve, not a record. See [scorecard](PROGRESS.md).
+
+## Original B1 and historical records
 
 | Category | Result | Evidence |
 |---|---:|---|
-| Fully verified capacity, including physical inversion | **375,004,332,032 bits** | [V34](../releases/v34/README.md) |
+| Original B1 fully verified capacity, including physical inversion | **375,004,332,032 bits** | [V34](../releases/v34/README.md) |
 | Historical logical bulk throughput | **20.709 Gbit/s** | [V14](../releases/v14/README.md), 372B run |
 | V32 near-capacity attempt | 373,586,657,280 bits materialized; incomplete inversion | [V32 raw log](../releases/v32/original/full32.txt) |
 

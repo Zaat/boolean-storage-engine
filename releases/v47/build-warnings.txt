@@ -1,0 +1,4 @@
+In file included from bench47.c:12:
+point_native.h:2:12: warning: 'scalar_rank' defined but not used [-Wunused-variable]
+    2 | static int scalar_rank;
+      |            ^~~~~~~~~~~

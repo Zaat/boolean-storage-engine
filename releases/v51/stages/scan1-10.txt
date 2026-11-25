@@ -1,0 +1,4 @@
+stage=scan1 first=115368 groups=10000 total=135355 workers=4 flips=298 reads=3647 random=304
+verify inv=0 seconds=7.347822 point_worker_seconds=0.048833 submitted_read=2262399400 errors=0 read_errors=0 flips=298 reads=3945
+random inv=0 seconds=0.062422 reads=304 submitted_read=536445 errors=0
+PASS stage=scan1 base_alloc=2282885120 pool_alloc=8192 rss_KiB=78868

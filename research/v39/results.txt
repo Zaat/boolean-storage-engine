@@ -1,0 +1,2 @@
+blocks=4096 bits=17179869184 point_flips=4000 mode4_blocks=466 initial_bytes=1635856192 old_live=1637770008 new_live=1635865624 old_growth_events=888 new_growth_events=877 old_append_bytes=356549736 new_append_bytes=350251432 errors=0
+PASS: all 4 missing classes, 1–128 exceptions, final word, truncated lists; all decoded words checked

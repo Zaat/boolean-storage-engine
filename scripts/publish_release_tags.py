@@ -18,19 +18,36 @@ def verify_archive(version, sha):
     prefix = f"releases/{version}/"
     git("show", f"{sha}:{prefix}README.md")
     manifest = git("show", f"{sha}:{prefix}SHA256SUMS").decode("ascii")
+    lines = manifest.splitlines()
+    # Historical releases cover original/ only; V53-style releases cover
+    # every file under the release root except SHA256SUMS itself.
+    root_layout = bool(lines) and all(
+        re.fullmatch(r"[0-9a-f]{64}  \./[A-Za-z0-9._/-]+", line)
+        for line in lines
+    )
+    pattern = (
+        r"([0-9a-f]{64})  \./([A-Za-z0-9._/-]+)"
+        if root_layout else
+        r"([0-9a-f]{64})  (original/[A-Za-z0-9._/-]+)"
+    )
     paths = set()
-    for line in manifest.splitlines():
-        match = re.fullmatch(r"([0-9a-f]{64})  (original/[A-Za-z0-9._/-]+)", line)
+    for line in lines:
+        match = re.fullmatch(pattern, line)
         if not match:
             raise ValueError(f"{version}: invalid checksum entry")
         digest, path = match.groups()
-        if ".." in PurePosixPath(path).parts or path in paths:
+        if (any(part in ("", ".", "..") for part in path.split("/"))
+                or PurePosixPath(path).is_absolute() or path in paths
+                or path == "SHA256SUMS"):
             raise ValueError(f"{version}: unsafe or duplicate path {path}")
         paths.add(path)
         data = git("show", f"{sha}:{prefix}{path}")
         if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError(f"{version}: checksum mismatch: {path}")
-    actual = set(git("ls-tree", "-r", "--name-only", sha, "--", prefix + "original/").decode().splitlines())
+    scope = prefix if root_layout else prefix + "original/"
+    actual = set(git("ls-tree", "-r", "--name-only", sha, "--", scope).decode().splitlines())
+    if root_layout:
+        actual.remove(prefix + "SHA256SUMS")
     if not paths or actual != {prefix + path for path in paths}:
         raise ValueError(f"{version}: archive is empty or manifest coverage differs")
     return len(paths)

@@ -1,0 +1,25 @@
+inv=0 trial=0 method=scalar sec=0.061783 errors=0 consumed=4000
+inv=0 trial=0 method=simd sec=0.007811 errors=0 consumed=4000
+inv=0 trial=1 method=simd sec=0.007462 errors=0 consumed=4000
+inv=0 trial=1 method=scalar sec=0.061846 errors=0 consumed=4000
+inv=0 trial=2 method=scalar sec=0.062245 errors=0 consumed=4000
+inv=0 trial=2 method=simd sec=0.007473 errors=0 consumed=4000
+inv=0 trial=3 method=simd sec=0.007319 errors=0 consumed=4000
+inv=0 trial=3 method=scalar sec=0.062885 errors=0 consumed=4000
+inv=0 trial=4 method=scalar sec=0.062291 errors=0 consumed=4000
+inv=0 trial=4 method=simd sec=0.007332 errors=0 consumed=4000
+inv=0 trial=5 method=simd sec=0.007263 errors=0 consumed=4000
+inv=0 trial=5 method=scalar sec=0.062187 errors=0 consumed=4000
+inv=1 trial=0 method=scalar sec=0.062249 errors=0 consumed=4000
+inv=1 trial=0 method=simd sec=0.007186 errors=0 consumed=4000
+inv=1 trial=1 method=simd sec=0.007541 errors=0 consumed=4000
+inv=1 trial=1 method=scalar sec=0.063338 errors=0 consumed=4000
+inv=1 trial=2 method=scalar sec=0.062959 errors=0 consumed=4000
+inv=1 trial=2 method=simd sec=0.007463 errors=0 consumed=4000
+inv=1 trial=3 method=simd sec=0.007234 errors=0 consumed=4000
+inv=1 trial=3 method=scalar sec=0.062983 errors=0 consumed=4000
+inv=1 trial=4 method=scalar sec=0.064244 errors=0 consumed=4000
+inv=1 trial=4 method=simd sec=0.007739 errors=0 consumed=4000
+inv=1 trial=5 method=simd sec=0.007330 errors=0 consumed=4000
+inv=1 trial=5 method=scalar sec=0.062499 errors=0 consumed=4000
+PASS: full word comparison, duplicates, endpoints, inversion, corruption detection, short tails

@@ -1,0 +1,48 @@
+{"phase": "mutate", "shard": 0, "groups": 11921, "bits": 50000297984, "ok": true, "rc": 0, "reason": "", "elapsed": 0.4605031119999694, "peak_cgroup": 651255808, "min_disk": 1125580800, "base_alloc": 2721566720, "pool_alloc": 16384, "before": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}, "after": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}
+stage=mutate first=0 groups=11921 total=135355 workers=4 flips=363 reads=4321 random=359
+mutate seconds=0.072172 direct=0 records=872 base_read=639603 base_write=0 pool_alloc=16384
+PASS stage=mutate base_alloc=2721566720 pool_alloc=16384 rss_KiB=78864
+{"phase": "mutate", "shard": 1, "groups": 11921, "bits": 50000297984, "ok": true, "rc": 0, "reason": "", "elapsed": 0.3095061589999659, "peak_cgroup": 686936064, "min_disk": 1125564416, "base_alloc": 2721538048, "pool_alloc": 16384, "before": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}, "after": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}
+stage=mutate first=11921 groups=11921 total=135355 workers=4 flips=358 reads=4256 random=359
+mutate seconds=0.074709 direct=0 records=862 base_read=632075 base_write=0 pool_alloc=16384
+PASS stage=mutate base_alloc=2721538048 pool_alloc=16384 rss_KiB=78864
+{"phase": "mutate", "shard": 2, "groups": 11921, "bits": 50000297984, "ok": true, "rc": 0, "reason": "", "elapsed": 0.3092383719999816, "peak_cgroup": 722870272, "min_disk": 1125548032, "base_alloc": 2721480704, "pool_alloc": 16384, "before": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}, "after": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}
+stage=mutate first=23842 groups=11921 total=135355 workers=4 flips=352 reads=4223 random=361
+mutate seconds=0.077772 direct=0 records=863 base_read=621607 base_write=0 pool_alloc=16384
+PASS stage=mutate base_alloc=2721480704 pool_alloc=16384 rss_KiB=78864
+{"phase": "mutate", "shard": 3, "groups": 11921, "bits": 50000297984, "ok": true, "rc": 0, "reason": "", "elapsed": 0.30829169699995873, "peak_cgroup": 754094080, "min_disk": 1125535744, "base_alloc": 2721644544, "pool_alloc": 16384, "before": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}, "after": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}
+stage=mutate first=35763 groups=11921 total=135355 workers=4 flips=362 reads=4241 random=390
+mutate seconds=0.072241 direct=0 records=855 base_read=639157 base_write=0 pool_alloc=16384
+PASS stage=mutate base_alloc=2721644544 pool_alloc=16384 rss_KiB=78864
+{"phase": "mutate", "shard": 4, "groups": 11921, "bits": 50000297984, "ok": true, "rc": 0, "reason": "", "elapsed": 0.3080601110000316, "peak_cgroup": 810487808, "min_disk": 1125519360, "base_alloc": 2721447936, "pool_alloc": 16384, "before": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}, "after": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}
+stage=mutate first=47684 groups=11921 total=135355 workers=4 flips=342 reads=4148 random=357
+mutate seconds=0.076793 direct=0 records=796 base_read=603227 base_write=0 pool_alloc=16384
+PASS stage=mutate base_alloc=2721447936 pool_alloc=16384 rss_KiB=78864
+{"phase": "mutate", "shard": 5, "groups": 11921, "bits": 50000297984, "ok": true, "rc": 0, "reason": "", "elapsed": 0.3088755100000071, "peak_cgroup": 844021760, "min_disk": 1125502976, "base_alloc": 2721591296, "pool_alloc": 16384, "before": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}, "after": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}
+stage=mutate first=59605 groups=11921 total=135355 workers=4 flips=359 reads=4233 random=348
+mutate seconds=0.074954 direct=0 records=837 base_read=633738 base_write=0 pool_alloc=16384
+PASS stage=mutate base_alloc=2721591296 pool_alloc=16384 rss_KiB=78864
+{"phase": "mutate", "shard": 6, "groups": 11921, "bits": 50000297984, "ok": true, "rc": 0, "reason": "", "elapsed": 0.15782362699997066, "peak_cgroup": 823627776, "min_disk": 1125486592, "base_alloc": 2721562624, "pool_alloc": 16384, "before": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}, "after": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}
+stage=mutate first=71526 groups=11921 total=135355 workers=4 flips=332 reads=4206 random=353
+mutate seconds=0.062883 direct=0 records=839 base_read=585409 base_write=0 pool_alloc=16384
+PASS stage=mutate base_alloc=2721562624 pool_alloc=16384 rss_KiB=78864
+{"phase": "mutate", "shard": 7, "groups": 11921, "bits": 50000297984, "ok": true, "rc": 0, "reason": "", "elapsed": 0.15800800900001377, "peak_cgroup": 859324416, "min_disk": 1125466112, "base_alloc": 2721460224, "pool_alloc": 16384, "before": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}, "after": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}
+stage=mutate first=83447 groups=11921 total=135355 workers=4 flips=326 reads=4250 random=384
+mutate seconds=0.069093 direct=0 records=866 base_read=574461 base_write=0 pool_alloc=16384
+PASS stage=mutate base_alloc=2721460224 pool_alloc=16384 rss_KiB=78864
+{"phase": "mutate", "shard": 8, "groups": 10000, "bits": 41943040000, "ok": true, "rc": 0, "reason": "", "elapsed": 0.157634661999964, "peak_cgroup": 894750720, "min_disk": 1125453824, "base_alloc": 2283008000, "pool_alloc": 8192, "before": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}, "after": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}
+stage=mutate first=95368 groups=10000 total=135355 workers=4 flips=303 reads=3427 random=299
+mutate seconds=0.051492 direct=0 records=302 base_read=532635 base_write=0 pool_alloc=8192
+PASS stage=mutate base_alloc=2283008000 pool_alloc=8192 rss_KiB=78864
+{"phase": "mutate", "shard": 9, "groups": 10000, "bits": 41943040000, "ok": true, "rc": 0, "reason": "", "elapsed": 0.1579875909999373, "peak_cgroup": 930709504, "min_disk": 1125441536, "base_alloc": 2283036672, "pool_alloc": 8192, "before": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}, "after": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}
+stage=mutate first=105368 groups=10000 total=135355 workers=4 flips=308 reads=3515 random=295
+mutate seconds=0.066892 direct=0 records=308 base_read=543101 base_write=0 pool_alloc=8192
+PASS stage=mutate base_alloc=2283036672 pool_alloc=8192 rss_KiB=78864
+{"phase": "mutate", "shard": 10, "groups": 10000, "bits": 41943040000, "ok": true, "rc": 0, "reason": "", "elapsed": 0.15861179099988476, "peak_cgroup": 966234112, "min_disk": 1125429248, "base_alloc": 2282885120, "pool_alloc": 8192, "before": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}, "after": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}
+stage=mutate first=115368 groups=10000 total=135355 workers=4 flips=298 reads=3647 random=304
+mutate seconds=0.054885 direct=0 records=298 base_read=525197 base_write=0 pool_alloc=8192
+PASS stage=mutate base_alloc=2282885120 pool_alloc=8192 rss_KiB=78864
+{"phase": "mutate", "shard": 11, "groups": 9987, "bits": 41888514048, "ok": true, "rc": 0, "reason": "", "elapsed": 0.15796446600006675, "peak_cgroup": 1001410560, "min_disk": 1125416960, "base_alloc": 2280128512, "pool_alloc": 8192, "before": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}, "after": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}
+stage=mutate first=125368 groups=9987 total=135355 workers=4 flips=297 reads=3533 random=287
+mutate seconds=0.052037 direct=0 records=297 base_read=523999 base_write=0 pool_alloc=8192
+PASS stage=mutate base_alloc=2280128512 pool_alloc=8192 rss_KiB=78864

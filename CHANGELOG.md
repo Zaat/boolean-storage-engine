@@ -2,6 +2,82 @@
 
 Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
 
+## [V53](releases/v53/README.md)
+
+**700.004B B2b fully verified** (+16.6667%). New explicit-polarity paired-run Rice3 codec and existing fallbacks, exact full-range and per-tier planner, byte-identical encoder optimization, bounded redo RUN6 conversion (disposable tests), independent global read API, four-history sanitizer regression, fresh 22-shard full build, 110/110 stages and zero errors/OOM. 33.235 GB backing, 3.104 GB peak sampled cgroup. Original B1 unchanged. No live migration or general crash-atomic mutations.
+
+## [V52](releases/v52/README.md)
+
+**600.004B B2b fully verified hybrid milestone** (+5.6865%): append one volatile RAM-backed shard, bounded two-worker I/O, three cumulative mutation histories, complete inversion and scans. 32.659 GB actual backing, 56/56 recorded stages, zero errors/OOM. Four sanitizer profiles and independent replacement-index audit. One read-only tool timeout safely retried. B1 unchanged; V51 remains disk-only record.
+
+## [V51](releases/v51/README.md)
+
+**567.720B B2b fully verified** (+41.93%): reuse V50 checkpoint, append four shards, verify cumulative old/new mutation history and physical inversion. 30.902 GB actual allocation, 52/52 stages, zero errors/OOM. Primary B1 unchanged. No new format; JSON checkpoint metadata replaces stale SQLite for this store.
+
+## [V50](releases/v50/README.md)
+
+400,002,383,872 B2b bits fully verified across eight simultaneously present shards. Bounded cache and staged reopen; optional metadata catalog. Primary B1 unchanged.
+
+## [V49](releases/v49/README.md)
+
+Four-worker scaling; 50,000,297,984 B2b bits verified; 30.31 s whole test.
+
+## [V48](releases/v48/README.md)
+
+Optional RUN6 explicit-polarity representation, 51.1% lower full-test time at 4.83B. Primary preflight no-go.
+
+## [V47](releases/v47/README.md)
+
+Adaptive 4/16/64 KiB microblocks; 52 completed trials, B2b/B3 4.83B verified.
+
+## [V46](releases/v46/README.md)
+
+Frozen benchmark suite and codec screening; 11 trials passed.
+
+## [V45](https://github.com/Zaat/boolean-storage-engine/tree/v45-shared-verification-audit)
+
+Shared verification and resource audit; capacity gate blocked.
+
+## [V44](https://github.com/Zaat/boolean-storage-engine/tree/v44-fused-verification)
+
+Fused verification and bounded workspace; capacity gate blocked.
+
+## [V43](https://github.com/Zaat/boolean-storage-engine/tree/v43-parallel-streaming)
+
+Parallel streaming; 375.0547B materialized, incomplete verification; not a record.
+
+## [V42](https://github.com/Zaat/boolean-storage-engine/tree/v42-integrated-capacity)
+
+375.0505B materialized and pre-inversion scan passed; incomplete protocol.
+
+## [V41](https://github.com/Zaat/boolean-storage-engine/tree/v41-resource-efficient)
+
+Bounded I/O and exact size planning.
+
+## [V40](https://github.com/Zaat/boolean-storage-engine/tree/v40-fixed-footprint)
+
+Fixed-footprint replacement pool and native integration probe.
+
+## [V39](https://github.com/Zaat/boolean-storage-engine/tree/v39-sandbox-exceptions)
+
+Exception representation and mutation growth study.
+
+## V38
+
+Excluded personal-device experiment; no record.
+
+## [V37](https://github.com/Zaat/boolean-storage-engine/tree/v37-capacity-preflight)
+
+Exact capacity preflight.
+
+## [V36](https://github.com/Zaat/boolean-storage-engine/tree/v36-partial-read)
+
+Partial-read probe.
+
+## [V35](https://github.com/Zaat/boolean-storage-engine/tree/v35-simd-verifier)
+
+Standalone SIMD verification probe.
+
 ## [V34](releases/v34/README.md)
 
 **375B milestone — 375,004,332,032 fully verified bits.** Optional 64/128/512 KiB geometries, narrow operational workspace, direct sector-preserving physical inversion, reclaim retired disk sectors, single-slot RAM updates and bounded compaction. Two complete scans and 4,000 point modifications passed, no new OOM events. Earlier 375B guard stops and 374.618B run retained. V32 remains the fast default.

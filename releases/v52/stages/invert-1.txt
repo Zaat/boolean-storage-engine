@@ -1,0 +1,3 @@
+stage=invert first=11921 groups=11921 total=143052 workers=2 flips=314 reads=3997 random=341
+invert seconds=5.610903 submitted_write=2697119200
+PASS stage=invert base_alloc=2721538048 pool_alloc=20480 rss_KiB=78904

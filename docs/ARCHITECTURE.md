@@ -4,7 +4,36 @@
 
 The engine maps a 64-bit logical bit address into a **physically backed, independently encoded block**. Disk and RAM are exclusive storage tiers in one logical address space. A disk cache is never counted again as physical capacity.
 
-## Data path
+## V53 — paired-run adaptive hybrid
+
+PAIR3 encodes explicit polarity for each adjacent run pair and Rice3 lengths, physically flipping stored selectors during inversion. Same logical 4 KiB microblocks and frozen 512 KiB corpus boundaries; new format magic; legacy/raw/Zstd/RUN6 fallbacks. Exact planner uses proven selector bounds, and read-only global queries route by manifest without corpus inputs. Bounded redo conversion can compact RUN6 shards forward under exclusive ownership; actual migration tested on disposable disk/RAM stores, not on the fresh full-scale V53 store. Neither ordinary mutation nor full inversion is crash atomic. The fresh 700B build uses 20 disk + 2 tmpfs shards and clean stage reopens. See [V53](../releases/v53/README.md).
+
+## V52 — bounded hybrid capacity
+
+Same RUN6 representation and shard files; one authoritative tmpfs shard joins twelve disk shards. Both tiers coexist in one global address space. Two workers, 16 MiB cache-advice windows, disabled readahead, read-only verification opens and guarded stage subprocesses. Three history sets are used to construct the verification oracle; no generator-derived storage or duplicated cache counted. All base tokens and replacement values physically inverted. JSON checkpoint records each tier, geometry and orientation; not crash-atomic recovery. RAM survives individual stage processes but is lost on sandbox reset. [V52 evidence](../releases/v52/README.md).
+
+## V51 — persistent capacity expansion
+
+Same V50 disk format and RUN6 tokens, twelve address ranges (eight original and four appended). The new shards were physically initialized to the same orientation as the previous checkpoint. Global mutation requests route by range; verification accounts for two histories. Inversion modifies all payload and replacement words. The expanded checkpoint has a small JSON metadata manifest (not a transaction manager or required codec dependency). V50's SQLite metadata is stale. No extra RAM tier or crash-atomic recovery. See [V51 evidence](../releases/v51/README.md).
+
+## V50 experimental persistent staged store
+
+```mermaid
+flowchart TD
+ A[Global bit address] --> B[Shard range lookup]
+ B --> C[Independent persisted shard index]
+ C --> D[Encoded 4 KiB microblock]
+ C --> E[Authoritative replacement-word pool]
+ D --> F[Read actual stored value]
+ E --> F
+ G[Stage supervisor] --> H[Init all / mutate all / scan all]
+ H --> I[Physically invert all / scan all]
+ I --> J[Clean checkpoint]
+```
+
+V50 preserves V48 RUN6 and V49 grouped worker processing; bounded sync and cache advice on owned files prevent the whole dataset from occupying cache. All eight shard files and pools coexist, with deterministic global address ranges and unchanged frozen generator boundaries. Generation is for initialization and verification only. Reopen between stages validates stored indexes and pools. The optional SQLite catalog is metadata only and not used by the C engine. A compact native manifest and interruption journal are proposed, not implemented. Clean checkpoints do not imply crash atomicity or durable retention beyond the sandbox. See [V50](../releases/v50/README.md).
+
+## Stable native data path
 
 ```mermaid
 flowchart TD

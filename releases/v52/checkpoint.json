@@ -1,0 +1,172 @@
+{
+  "format": "staged52-checkpoint-v1",
+  "profile": "B2b",
+  "seed": 0,
+  "bits": 600003575808,
+  "group_bits": 4194304,
+  "total_groups": 143052,
+  "orientation": "complemented; all three mutation histories applied",
+  "mutation_histories": [
+    {
+      "groups": 95368,
+      "requests": 4000
+    },
+    {
+      "groups": 135355,
+      "requests": 4000
+    },
+    {
+      "groups": 143052,
+      "requests": 4000
+    }
+  ],
+  "shards": [
+    {
+      "name": "shard-0",
+      "pool": "shard-0.pool",
+      "tier": "disk",
+      "first_group": 0,
+      "groups": 11921,
+      "base_bytes": 2721561720,
+      "pool_bytes": 16304,
+      "allocated": 2721583104,
+      "pool_records": 1017
+    },
+    {
+      "name": "shard-1",
+      "pool": "shard-1.pool",
+      "tier": "disk",
+      "first_group": 11921,
+      "groups": 11921,
+      "base_bytes": 2721533440,
+      "pool_bytes": 16416,
+      "allocated": 2721558528,
+      "pool_records": 1024
+    },
+    {
+      "name": "shard-2",
+      "pool": "shard-2.pool",
+      "tier": "disk",
+      "first_group": 23842,
+      "groups": 11921,
+      "base_bytes": 2721472592,
+      "pool_bytes": 16560,
+      "allocated": 2721501184,
+      "pool_records": 1033
+    },
+    {
+      "name": "shard-3",
+      "pool": "shard-3.pool",
+      "tier": "disk",
+      "first_group": 35763,
+      "groups": 11921,
+      "base_bytes": 2721637328,
+      "pool_bytes": 16336,
+      "allocated": 2721660928,
+      "pool_records": 1019
+    },
+    {
+      "name": "shard-4",
+      "pool": "shard-4.pool",
+      "tier": "disk",
+      "first_group": 47684,
+      "groups": 11921,
+      "base_bytes": 2721442184,
+      "pool_bytes": 15264,
+      "allocated": 2721464320,
+      "pool_records": 952
+    },
+    {
+      "name": "shard-5",
+      "pool": "shard-5.pool",
+      "tier": "disk",
+      "first_group": 59605,
+      "groups": 11921,
+      "base_bytes": 2721586240,
+      "pool_bytes": 16048,
+      "allocated": 2721607680,
+      "pool_records": 1001
+    },
+    {
+      "name": "shard-6",
+      "pool": "shard-6.pool",
+      "tier": "disk",
+      "first_group": 71526,
+      "groups": 11921,
+      "base_bytes": 2721556080,
+      "pool_bytes": 16112,
+      "allocated": 2721579008,
+      "pool_records": 1005
+    },
+    {
+      "name": "shard-7",
+      "pool": "shard-7.pool",
+      "tier": "disk",
+      "first_group": 83447,
+      "groups": 11921,
+      "base_bytes": 2721455872,
+      "pool_bytes": 16336,
+      "allocated": 2721476608,
+      "pool_records": 1019
+    },
+    {
+      "name": "shard-8",
+      "pool": "shard-8.pool",
+      "tier": "disk",
+      "first_group": 95368,
+      "groups": 10000,
+      "base_bytes": 2283002608,
+      "pool_bytes": 9280,
+      "allocated": 2283020288,
+      "pool_records": 578
+    },
+    {
+      "name": "shard-9",
+      "pool": "shard-9.pool",
+      "tier": "disk",
+      "first_group": 105368,
+      "groups": 10000,
+      "base_bytes": 2283030056,
+      "pool_bytes": 9008,
+      "allocated": 2283048960,
+      "pool_records": 561
+    },
+    {
+      "name": "shard-10",
+      "pool": "shard-10.pool",
+      "tier": "disk",
+      "first_group": 115368,
+      "groups": 10000,
+      "base_bytes": 2282879432,
+      "pool_bytes": 9360,
+      "allocated": 2282897408,
+      "pool_records": 583
+    },
+    {
+      "name": "shard-11",
+      "pool": "shard-11.pool",
+      "tier": "disk",
+      "first_group": 125368,
+      "groups": 9987,
+      "base_bytes": 2280120736,
+      "pool_bytes": 9472,
+      "allocated": 2280140800,
+      "pool_records": 590
+    },
+    {
+      "name": "shard-12",
+      "pool": "shard-12.pool",
+      "tier": "tmpfs",
+      "first_group": 135355,
+      "groups": 7697,
+      "base_bytes": 1757232208,
+      "pool_bytes": 3664,
+      "allocated": 1757237248,
+      "pool_records": 227
+    }
+  ],
+  "validation": "56/56 recorded stages passed, one interrupted read-only attempt retried, independent replacement-index audit passed",
+  "durability": "tmpfs volatile; no crash atomicity; previous checkpoints historical",
+  "disk_root": "/mnt/data/v50-owned-400b",
+  "ram_root": "/dev/shm/v52-owned-600b"
+}

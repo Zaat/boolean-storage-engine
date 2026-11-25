@@ -1,0 +1,16 @@
+control mode=0 n=524304 literals=0
+control mode=1 n=403472 literals=49152
+control mode=2 n=16 literals=0
+control mode=2 n=16 literals=1
+control mode=3 n=399384 literals=49153
+control mode=3 n=399392 literals=49154
+control mode=3 n=399400 literals=49155
+controls_pass=15360 (both paths; 3 states)
+trial=0 method=full reads=2000 seconds=0.650107 calls=2000 bytes=806928384 errors=0
+trial=0 method=partial reads=2000 seconds=0.466635 calls=3938 bytes=32292864 errors=0
+trial=1 method=partial reads=2000 seconds=0.447609 calls=3938 bytes=32292864 errors=0
+trial=1 method=full reads=2000 seconds=0.620416 calls=2000 bytes=806928384 errors=0
+trial=2 method=full reads=2000 seconds=0.638770 calls=2000 bytes=806928384 errors=0
+trial=2 method=partial reads=2000 seconds=0.448384 calls=3938 bytes=32292864 errors=0
+trial=3 method=partial reads=2000 seconds=0.462688 calls=3938 bytes=32292864 errors=0
+trial=3 method=full reads=2000 seconds=0.609158 calls=2000 bytes=806928384 errors=0

@@ -2,7 +2,32 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Contributing](../CONTRIBUTING.md)
 
-## Read the engine in this order
+## V53 paired-run source map
+
+[staged53.c](../releases/v53/src/staged53.c) integrates [pair3.h](../releases/v53/src/pair3.h), fallback bounds and physical mutation/inversion. [plan53.c](../releases/v53/src/plan53.c) calculates exact selected lengths; [read53.c](../releases/v53/src/read53.c) and [read_global.py](../releases/v53/read_global.py) serve stored global bit reads; [migrate53.py](../releases/v53/migrate53.py) implements exclusive RUN6 redo conversion. [run53.py](../releases/v53/run53.py) is the historical fixed-path full-scale supervisor; [audit53.py](../releases/v53/audit53.py) reconciles stage and backing evidence. The [extended research](../research/v53-extended/README.md) contains matched tests, sanitizer and qualification results. Start small; never invoke the full runner on existing data.
+
+## V52 hybrid source map
+
+[staged52.c](../releases/v52/src/staged52.c) supports two prior mutation histories, current requests, read-only verification, bounded cache advice and same-format RAM/disk files. [run52.py](../releases/v52/run52.py) is the original fixed-path guarded supervisor; [audit52.py](../releases/v52/audit52.py) independently checks replacement addresses and reconciles logs. Neither is a generic safe command. [tests/](../releases/v52/tests/) contains disposable regression and sanitizer evidence. [checkpoint.json](../releases/v52/checkpoint.json) is metadata only.
+
+## V51 expansion source map
+
+[staged51.c](../releases/v51/src/staged51.c) extends the V50 harness with prior-checkpoint mutation history in the verification oracle and initialization orientation for appended shards. Same physical format and point lookup. [run51.py](../releases/v51/run51.py) is the historical guarded full-scale supervisor, not a default command. [checkpoint.json](../releases/v51/checkpoint.json) records geometry and clean verified state, no SQLite dependency or transaction guarantees.
+
+## Experimental V50 source map
+
+| Module | Responsibility |
+|---|---|
+| [staged50.c](../releases/v50/src/staged50.c) | Stage operations and global query partition, grouped I/O, bounded cache |
+| [run6.h](../releases/v50/src/run6.h) | Explicit-polarity run tokens |
+| [frozen_corpus.h](../releases/v50/src/frozen_corpus.h) | Frozen initialization and verification corpus |
+| [v40_pool.h](../releases/v50/src/v40_pool.h) | Authoritative full-word replacements |
+| [step.py](../releases/v50/step.py) | Historical full-scale stage supervisor; not a safe default command |
+| [catalog.py](../releases/v50/catalog.py) | Optional metadata catalog/read utility, not an engine dependency |
+
+Exact experimental source is retained without reformatting; historical logs and warnings are preserved. See [V50 evidence](../releases/v50/README.md).
+
+## Read the stable native engine in this order
 
 | Module | Responsibility |
 |---|---|

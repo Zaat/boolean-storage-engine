@@ -1,0 +1,10 @@
+PASS fail-closed bad-journal
+PASS fail-closed wrong-inode
+PASS fail-closed bad-state
+PASS lock
+PASS old-reader
+PASS enospc
+PASS short-write
+PASS fail-closed stale-journal
+PASS fail-closed bad-pool
+PASS fault suite

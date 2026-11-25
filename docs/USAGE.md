@@ -2,7 +2,23 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Benchmark protocol](BENCHMARKS.md)
 
-## Build and smoke test
+## V53 paired-run experiment
+
+Read [V53 release evidence](../releases/v53/README.md) and [extended qualification](../research/v53-extended/README.md). Build the engine and run only small disposable tests first. Historical `run53.py` uses dedicated fixed paths and an exact resource placement, requires clean stage logs and refuses existing backing on setup. It is not a generic full-scale command. Read-only global API operates on a clean manifest with exclusive ownership; no arbitrary write API or full crash recovery. The 700B checkpoint is partly volatile and absent from GitHub.
+
+## V52 hybrid experiment
+
+Read [V52 notes](../releases/v52/README.md). The full historical supervisor assumes the exact retained V51 checkpoint and sandbox limits, and mutates in place. Do not run it on unrelated data. Start with the documented small three-history mixed-tier smoke and sanitizer tests. RAM-backed tmpfs files count toward the cgroup and cannot be flushed to the nearly full disk at this capacity. No crash-atomic recovery or payload in GitHub.
+
+## V51 expansion experiment
+
+Read [V51 release notes](../releases/v51/README.md) before any use. V51's historical fixed-path supervisor changes an existing V50 checkpoint in place; do not invoke it on an unrelated store, on clone or on production storage. Build and first reproduce a small V50 checkpoint plus two appended shards in a disposable directory. The previous state is not a backup. The V51 manifest describes the expanded clean store; the V50 catalog is stale. No large payload in GitHub.
+
+## V50 experimental staged smoke
+
+See [V50 release notes](../releases/v50/README.md). Linux GCC, OpenMP and libzstd development headers are required for this separate experimental harness. Run the small disposable two-shard example from the release directory, not the full-scale supervisor. The historical `step.py` has fixed full-size paths and is preserved only as evidence. Never invoke it on an existing verified checkpoint. The 400B payload is not in GitHub.
+
+## Build and smoke test — stable native engine
 
 The maintained engine targets Linux x86-64 with GCC, pthreads, OpenMP, Linux AIO and AVX-512/BMI2/VPOPCNTDQ. The current `Makefile` builds default and experimental block geometries, codec tests, allocator tests and experimental paths.
 
