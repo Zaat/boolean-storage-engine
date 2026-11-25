@@ -4,6 +4,10 @@
 
 ## Active roadmap — V51 onward (2026-11-24)
 
+### Next capacity target: 600B (B2b)
+
+User-approved target, not a new release. [Measured feasibility review](600B_FEASIBILITY.md): exact incremental backing 1,757,232,208 B before pool, disk-only budget insufficient. RAM-backed shard route is plausible; small mixed-tier protocol and read-only lower-memory full-shard scan passed. Full-scale unchanged V51 is NO_GO. Validate three mutation histories and bounded memory across every phase before allocating; 512 MiB RAM and 1 GiB disk guards. Partial RAM volatility is explicit. Original B1 goal unchanged. No V52 until engineering gates pass.
+
 **Read [the mandatory release progress scorecard](PROGRESS.md) first.** It records exact verified capacity, distances to 376B and 400B, partial attempts, separate benchmark profiles and required release acceptance checks. Append a row and update this roadmap at every release, even when the primary record is unchanged. Preserve the original B1 benchmark and the V99 -> 1.0 rule.
 
 Current official B1 record: 375,004,332,032 bits; 99.7352% of 376B, 93.7511% of 400B. V42 and V43 materialized slightly more but did not complete the full protocol. V46/47 broadened the benchmark and demonstrated real compression improvements on synthetic B2/B3, not a primary record. B4 independent datasets pending. The historical plan below is retained as decision evidence, not a claim that its numbered stages were completed. This active section supersedes its version assignments and conflicting parallel-cloud priorities.

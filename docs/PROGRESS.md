@@ -89,3 +89,7 @@ V49 and V50 full archives now published in the V50 branch; 165 exact Git hashes 
 ## V51 outcome
 
 B2b +167,717,634,048 bits (+41.93%); 567,720,017,920 fully verified, 141.9300% of secondary 400B. Actual allocation 30,901,514,240 B, 343.446 s summed stages excluding V50 initialization, peak sampled cgroup 2,406,731,776 B; minimum free disk 1,125,117,952 B. No errors/OOM. Residual estimate above 1 GiB reserve ~0.94B; not useful to chase. Original B1 remains 375,004,332,032 (99.7352% of 376B, 93.7511% of 400B); no new B1 allocation while retained checkpoint occupies disk. Native recovery and independent B4 pending. Next decision: persistent API and interruption handling, or a measured capacity improvement through a new RAM tier/codec only if justified; no double counting cache or unapproved device/compute. [Evidence](../releases/v51/README.md). Full archive 120 files verified.
+
+## Next target — 600B B2b
+
+V51 verified 567,720,017,920 / 600,000,000,000 = 94.620003%; remaining 32,279,982,080. [Feasibility gate](600B_FEASIBILITY.md): exact size-only test and small mixed-tier protocol passed, full attempt conditional on all-phase memory and correctness gates. No new version or record. Keep disk-only and hybrid records labeled separately and original B1 graduation unchanged.
