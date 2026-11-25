@@ -4,7 +4,7 @@
 
 ## Active roadmap — V52 onward (2026-11-24)
 
-### Next capacity target: 600B (B2b)
+### Completed capacity target: 600B (B2b) — historical feasibility
 
 User-approved target, not a new release. [Measured feasibility review](600B_FEASIBILITY.md): exact incremental backing 1,757,232,208 B before pool, disk-only budget insufficient. RAM-backed shard route is plausible; small mixed-tier protocol and read-only lower-memory full-shard scan passed. Full-scale unchanged V51 is NO_GO. Validate three mutation histories and bounded memory across every phase before allocating; 512 MiB RAM and 1 GiB disk guards. Partial RAM volatility is explicit. Original B1 goal unchanged. No V52 until engineering gates pass.
 
@@ -21,7 +21,7 @@ Current official B1 record: 375,004,332,032 bits; 99.7352% of 376B, 93.7511% of 
 | P2 | Native integration and sustained mutations | Preserve fast paths, bounded replacement-pool behavior, exact source, format validation; no crash atomicity claim |
 | Deferred | Authorized zero-cost alternative environment for original 400B | Only after sandbox-first blocker documented and separate approval/free-only verification; no paid provisioning or personal devices |
 
-Current next gate: V48 compare specialized transition codecs with V47's complete protocol, and explicitly reassess the primary B1 bottleneck. No artificial version increments, no unrelated optimization series. The official 400B graduation criterion is unchanged. No Newt testing.
+Current next gate: V52 follow-up feasibility, not a numbered release. The 600B B2b milestone is complete. 650B recommended next, 700B conditional stretch; [screening and migration gates](../research/v52-650-700/README.md). Current codec's modeled guarded ceiling is 622B. Evaluate paired-run Rice3 versus simpler per-run candidate on disposable matched workloads, format validation, full physical inversion, arbitrary mutations, pool accounting and interruption-safe bounded conversion. Preserve the live 600B checkpoint pending an approved migration strategy. 1 GiB disk and 512 MiB RAM reserves unchanged. B1 recovery and feasibility remain P0, B4 pending. No artificial version increments, unrelated optimization series or Newt testing. Original 400B graduation unchanged.
 
 
 ### Mandatory pre-release decision review (V48 onward)
@@ -47,6 +47,10 @@ B2b 567,720,017,920 fully verified (+41.93%), 30.902 GB allocated, 52/52 stages,
 ### V52 outcome — 600B milestone achieved
 
 600,003,575,808 B2b bits fully verified in a guarded hybrid configuration, with all 56 recorded stages passing, zero errors or OOM/max events. V51 remains the historical disk-only record. Original B1 record and graduation criteria unchanged. The 600B feasibility plan succeeded without codec change: two-worker bounded I/O, three histories, disposable tests and held-RAM preflight. One read-only tool timeout retried; no uncertain write replay. Preserve exact evidence and clean checkpoint; acknowledge RAM volatility and lack of crash-atomic recovery. Do not allocate more or create another release solely to increase version count. Next candidate requires a fresh feasibility decision: persistent global API/manifest and interruption recovery, or further capacity only with measured guard margin. Native V34 recovery and B4 independent data remain pending. No personal devices or unapproved resources. [V52 evidence](../releases/v52/README.md).
+
+### Post-V52 650B / 700B research gate
+
+Read-only live checkpoint and frozen-seed samples confirm candidate codec sizing, not sustained performance or full capacity. 650B is the next recommended target; 700B only after exact size and safe migration gates. Require a hardened decoder, counterbalanced complete-protocol tests, corruption/sanitizer/fault-injection tests, four mutation histories, measured operating overhead and clean reopening. No destructive rewrite of current checkpoint without approved safe plan; no claim of rollback or crash atomicity without evidence. [Decision and reproducible probe](../research/v52-650-700/README.md). V52 remains current.
 
 ## Release numbering and 1.0 graduation
 

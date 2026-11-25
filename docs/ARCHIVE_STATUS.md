@@ -58,3 +58,7 @@ See [changelog](../CHANGELOG.md) and [progress](PROGRESS.md) for branch-specific
 ## V52 addition
 
 141 exact source and evidence files, including 140 checksummed entries, 56 stage logs and 56 supervisor records. Git blob hashes verified at 6949786f867d6a57862e02d39fe5db0794cf91a5. Complete 600.004B B2b hybrid validation passed. One interrupted read-only check safely repeated; partial log retained. Payload excluded; RAM-backed portion volatile and sandbox retention not guaranteed. Stable main unchanged.
+
+### V52 commemorative follow-up
+
+600B milestone graphic and six checksummed/readback-verified research files in `research/v52-650-700/`. Separate from the immutable V52 release evidence, no new numbered release. No payload uploads or changes.

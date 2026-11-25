@@ -6,6 +6,8 @@ The research goal is to physically store, individually address and rapidly modif
 
 [Architecture](docs/ARCHITECTURE.md) · [Benchmarks](docs/BENCHMARKS.md) · [Quick start](#quick-start) · [Release notes](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md)
 
+![V52 milestone: 600 billion physically stored, fully verified B2b Booleans](docs/assets/v52-milestone.svg)
+
 ![Separate verified B1 and B2b capacity progress, V52](docs/assets/capacity.svg)
 
 ## Current status — V52
@@ -20,11 +22,15 @@ V52 extends the V51 checkpoint by 32,283,557,888 bits (+5.6865%) using one autho
 
 The verified hybrid checkpoint remains in the sandbox; the RAM-backed portion is volatile. V51 is not a separate live copy. Neither tier is guaranteed to survive a sandbox reset. No full payload uploaded.
 
+## Beyond 600B — feasibility, not records
+
+650B is the recommended next gated B2b target, 700B a stretch. The unchanged RUN6 format has a modeled guarded ceiling ~622B. Bounded read-only screening found 5.37% (per-run Rice3) and 12.56% (paired-run Rice3) net padded extent/index savings on samples of live data, independently decoded and physically inverted. The estimated 700B paired footprint is 33.32 GB versus a 33.86 GB combined guarded budget, before additional integration/migration costs. No new capacity attempt or release; V52 checkpoint unchanged. [Feasibility, source and raw results](research/v52-650-700/README.md).
+
 ## Stable native engine (V34)
 
 | Metric | Verified result | Evidence |
 |---|---:|---|
-| **All-time capacity with physical inversion** | **375,004,332,032 bits** | [V34 full run](releases/v34/original/full512.txt) |
+| **Original B1 capacity with physical inversion** | **375,004,332,032 bits** | [V34 full run](releases/v34/original/full512.txt) |
 | Goal completion | 93.7511% | 400B target |
 | Historical bulk speed record | 20.709 logical Gbit/s | [V14](releases/v14/README.md) |
 | Stable native reference | V34 | [Capacity milestone](releases/v34/README.md) |

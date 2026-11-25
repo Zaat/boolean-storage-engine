@@ -1,0 +1,6 @@
+stored read-only shards=13 groups=39 blocks=4992 bits=163577856
+RUN6 bytes=8905496 ratio=0.43553553 savings=0.000000% verify_seconds=0.000000
+Rice3/run bytes=8426968 ratio=0.41213246 savings=5.373401% verify_seconds=1.058337
+Rice4/run bytes=8521896 ratio=0.41677504 savings=4.307452% verify_seconds=0.826501
+Rice3/pair bytes=7787400 ratio=0.38085351 savings=12.555123% verify_seconds=1.036268
+Rice4/pair bytes=7882896 ratio=0.38552387 savings=11.482797% verify_seconds=0.833746

@@ -2,6 +2,10 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Reproduction](USAGE.md) · [Release history](../CHANGELOG.md)
 
+## Post-V52 screening (not capacity records)
+
+Read-only samples from all 13 shards and two frozen-seed ranges (432,013,312 bits aggregate, one microblock at a time) round-tripped through explicit-polarity Rice3 run and pair encodings and independently encoded complements. Live sample padded extent + index ratio: RUN6 43.553553%, single-run 41.213246%, paired 38.085351%. These are sizing/codec tests only, not integrated mutable storage or speed tests. [Source, logs and feasibility](../research/v52-650-700/README.md).
+
 ## V52 — 600B hybrid capacity (B2b)
 
 | Metric | V52 |
