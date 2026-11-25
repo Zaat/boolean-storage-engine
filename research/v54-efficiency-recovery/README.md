@@ -82,3 +82,7 @@ python guard54.py
 # For matched rerun, use a separate copy to avoid overwriting historical logs.
 # python bench54.py MODE SEED 1152 3
 ```
+
+## Decoder iteration 2 — bounded optimization
+
+[Exact source, benchmark logs, checksums and reproduction instructions](decoder-iteration2/README.md). Eight complete 1.611B trials, 40/40 stages, 60 sanitizer stages, six rejection cases, 30 paired phase hash comparisons. Optimized G11 is 4.33% faster than prior G11 but 18.63% slower than V53; remain opt-in. E8-only shows 0.514% allocation savings and 1.57% lower elapsed here, previous larger timings variable; replicate. All 19 checkpoint files read back byte-identical. No new capacity or release. Next prioritize engine-integrated recovery and reusable API; no full-scale attempt yet.
