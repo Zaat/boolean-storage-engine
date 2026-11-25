@@ -28,6 +28,8 @@ The verified hybrid checkpoint was retained at V52 completion, but its files are
 
 **V53 design review:** [Paired-run compression and bounded resumable conversion](research/v53-design/README.md). Disposable redo-compaction recovery model passed 22 cases on disk and RAM. Actual codec integration and disposable migration gates have now passed. [V53 engineering evidence](research/v53-engineering/README.md): 12.77% storage reduction, 29.53% matched elapsed increase at 4.83B, 30 migration cases, nine additional fault cases. The previous 600B payload is absent after sandbox reset; its verified record and exact archive remain. Fresh capacity initialization requires new exact per-tier planning.
 
+**V53 extended candidate:** [exact 700B sizing, held-RAM qualification and generator-independent global reads](research/v53-extended/README.md). Byte-identical optimization cuts matched 4.83B stage time by 20.7% and initialization by 54.0%. Exact rounded 700.004B plan requires 33.236 GB with conservative shard allowances; 84.889B representative subset passed all 15 stages while holding the entire proposed RAM tier. Fresh 700B attempt recommended if resource gates pass, with 650B fallback. No new full-capacity record or numbered release.
+
 ## Stable native engine (V34)
 
 | Metric | Verified result | Evidence |

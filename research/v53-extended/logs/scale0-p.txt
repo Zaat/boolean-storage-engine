@@ -1,0 +1,19 @@
+stage=init first=0 groups=1152 total=1152 workers=2 flips=4000 reads=48000 random=4096
+init profile=3 seed=0000000000000000 block=4096 adaptive=3 bits=4831838208 frames=147456 length=226523622 padded=227050608 index=2359328 base_alloc=229412864 modes=0,0,0,0,147456 seconds=2.075790 encode_check=3.095387
+PASS stage=init base_alloc=229412864 pool_alloc=4096 rss_KiB=95756
+stage=mutate first=0 groups=1152 total=1152 workers=2 flips=4000 reads=48000 random=4096
+mutate seconds=0.052524 direct=0 records=3999 base_read=6039360 base_write=0 pool_alloc=65536
+PASS stage=mutate base_alloc=229412864 pool_alloc=65536 rss_KiB=95756
+stage=scan0 first=0 groups=1152 total=1152 workers=2 flips=4000 reads=48000 random=4096
+verify inv=0 seconds=1.168758 point_worker_seconds=0.005512 submitted_read=227050608 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.559868 reads=4096 submitted_read=6290193 errors=0
+PASS stage=scan0 base_alloc=229412864 pool_alloc=65536 rss_KiB=95756
+stage=invert first=0 groups=1152 total=1152 workers=2 flips=4000 reads=48000 random=4096
+invert seconds=1.198847 submitted_write=227050608
+PASS stage=invert base_alloc=229412864 pool_alloc=65536 rss_KiB=95756
+stage=scan1 first=0 groups=1152 total=1152 workers=2 flips=4000 reads=48000 random=4096
+verify inv=1 seconds=1.135513 point_worker_seconds=0.005616 submitted_read=227050608 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.536032 reads=4096 submitted_read=6290193 errors=0
+PASS stage=scan1 base_alloc=229412864 pool_alloc=65536 rss_KiB=95756
+
+{"kind": "p", "groups": 1152, "seed": 0, "profile": 3, "wall_including_hash": 8.941410132999977, "stage_sum": 7.718996133000019, "allocated": 229478400, "stages": {"init": 2.0835973939999803, "mutate": 0.06286125799999809, "scan0": 2.1903585250000788, "invert": 1.2101561709999942, "scan1": 2.1720227849999674}, "hashes": {"init": ["22118135546614a498f5d20df1b65edfdc5680893374928f36c1e102ad2452ed", "cfc46a76066fd8d39aba5dffb9f8d0ccab773c47fc4e15f6973a08134f3dcc08"], "mutate": ["22118135546614a498f5d20df1b65edfdc5680893374928f36c1e102ad2452ed", "a6281205e2f6885a17f0a2e22aea1ece29506f4d950606c40deaee77b28c349f"], "invert": ["1436c9ce5600d8dd5837057c3bdcb18dd3c91a9c31a553fe8afbebc92cf8c9b1", "3c442543d6049d85d72c8021090941ff5be1a28a0e7ce4d8bfff7324e9949127"]}}

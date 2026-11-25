@@ -1,0 +1,5 @@
+PASS /dev/shm none bytes=458752->401408 seconds=1.4271
+PASS /dev/shm partial_payload bytes=458752->401408 seconds=2.0169
+PASS /dev/shm partial_index bytes=458752->401408 seconds=2.0870
+PASS /dev/shm truncate bytes=458752->401408 seconds=2.0802
+PASS suite /dev/shm 4

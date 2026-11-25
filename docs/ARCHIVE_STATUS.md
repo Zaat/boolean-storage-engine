@@ -70,3 +70,7 @@ Four exact research files (design, disposable redo prototype, logs and checksums
 ### V53 integrated engineering pre-release
 
 53 exact source/log/checksum files in `research/v53-engineering/`, not a numbered release. V52 original evidence preserved; original backing absent in current sandbox following reset. No payload included.
+
+### V53 extended engineering candidate
+
+103 exact source/evidence files in `research/v53-extended/`; full downloadable/Library archive contains 114 files, including 11 large per-group planner CSVs omitted from GitHub. Segment hashes and summaries, exact placement and all qualification logs included remotely. No numbered release or live payload; V52 record preserved.

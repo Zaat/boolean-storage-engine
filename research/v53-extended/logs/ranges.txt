@@ -1,0 +1,11 @@
+PASS first=0 groups=16000 workers=4 check=0 seconds=5.466977
+PASS first=16000 groups=16000 workers=4 check=0 seconds=5.265326
+PASS first=32000 groups=16000 workers=4 check=0 seconds=5.746977
+PASS first=48000 groups=16000 workers=4 check=0 seconds=5.579055
+PASS first=64000 groups=16000 workers=4 check=0 seconds=4.788540
+PASS first=80000 groups=16000 workers=4 check=0 seconds=4.959984
+PASS first=96000 groups=16000 workers=4 check=0 seconds=4.926972
+PASS first=112000 groups=16000 workers=4 check=0 seconds=5.508168
+PASS first=128000 groups=16000 workers=4 check=0 seconds=4.956375
+PASS first=144000 groups=16000 workers=4 check=0 seconds=4.810969
+PASS first=160000 groups=6894 workers=4 check=0 seconds=2.136740

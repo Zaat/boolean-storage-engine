@@ -1,0 +1,101 @@
+[
+  {
+    "file": "range-000000.csv",
+    "first": 0,
+    "groups": 16000,
+    "last": 15999,
+    "padded": 3153386112,
+    "fast_blocks": 2048000,
+    "sha256": "c676f4f85ceb7eaad67d46a87cabb4b42d92bee902b056c15b39f51da8fc6d85"
+  },
+  {
+    "file": "range-016000.csv",
+    "first": 16000,
+    "groups": 16000,
+    "last": 31999,
+    "padded": 3153412472,
+    "fast_blocks": 2048000,
+    "sha256": "aaf74f6f83a855da139fe40a7b163fa1b64915aa63dc7f4ffb9748f1dd57f283"
+  },
+  {
+    "file": "range-032000.csv",
+    "first": 32000,
+    "groups": 16000,
+    "last": 47999,
+    "padded": 3153404816,
+    "fast_blocks": 2048000,
+    "sha256": "d2d507ae622eb9966a9701ad815494156deac56897f2464945f85245fd131843"
+  },
+  {
+    "file": "range-048000.csv",
+    "first": 48000,
+    "groups": 16000,
+    "last": 63999,
+    "padded": 3153435544,
+    "fast_blocks": 2048000,
+    "sha256": "f9cd722bcfe895b0a5734668d207fc60ea992ec4f8cbe69c4c40caeb9029a312"
+  },
+  {
+    "file": "range-064000.csv",
+    "first": 64000,
+    "groups": 16000,
+    "last": 79999,
+    "padded": 3153406424,
+    "fast_blocks": 2048000,
+    "sha256": "d8e02d24c80fc7f1c3ad9a7da025099230244e63e0889f92c5f735d5e7107f1e"
+  },
+  {
+    "file": "range-080000.csv",
+    "first": 80000,
+    "groups": 16000,
+    "last": 95999,
+    "padded": 3153356456,
+    "fast_blocks": 2048000,
+    "sha256": "8964626cf8c4fd1363de7eab7acf2818fca66300adf7f2d97fd2b12ab2233fc8"
+  },
+  {
+    "file": "range-096000.csv",
+    "first": 96000,
+    "groups": 16000,
+    "last": 111999,
+    "padded": 3153410560,
+    "fast_blocks": 2048000,
+    "sha256": "b42abadd3aa88f7c25996d4ba6592ad8096356d34138325c378f555065082b36"
+  },
+  {
+    "file": "range-112000.csv",
+    "first": 112000,
+    "groups": 16000,
+    "last": 127999,
+    "padded": 3153423904,
+    "fast_blocks": 2048000,
+    "sha256": "b071884c1bf3c840506f36d47e94712cca2e50b37558efd7d05f05ba248636f4"
+  },
+  {
+    "file": "range-128000.csv",
+    "first": 128000,
+    "groups": 16000,
+    "last": 143999,
+    "padded": 3153386904,
+    "fast_blocks": 2048000,
+    "sha256": "1513e2865ec28bffb4743c88638b034b9f73a76bcdabc29ef70dbb2b278b55c4"
+  },
+  {
+    "file": "range-144000.csv",
+    "first": 144000,
+    "groups": 16000,
+    "last": 159999,
+    "padded": 3153416024,
+    "fast_blocks": 2048000,
+    "sha256": "94bc00bcd5e3c52e4df27617fc3f345c1d8a32164a7d21d2d739e4c9c37bcba8"
+  },
+  {
+    "file": "range-160000.csv",
+    "first": 160000,
+    "groups": 6894,
+    "last": 166893,
+    "padded": 1358760544,
+    "fast_blocks": 882432,
+    "sha256": "763214c2cba059cbda9dc3fd98d29d59cc348d7b4b057956a35c68e62f96ae58"
+  }
+]

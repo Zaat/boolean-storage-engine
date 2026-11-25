@@ -1,0 +1,1 @@
+PASS all six profile physical image comparisons with format guards

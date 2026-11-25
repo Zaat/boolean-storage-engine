@@ -110,3 +110,7 @@ V51 verified 567,720,017,920 / 600,000,000,000 = 94.620003%; remaining 32,279,98
 ### V53 integrated engineering evidence — pre-release
 
 53 archived files. 4.831838208B matched B2b trials: mean backing 263,067,648 -> 229,474,304 B (-12.7698%); elapsed 8.1302 -> 10.5307 s (+29.53%). 30 conversion cases, nine fault cases, four-history mixed-tier and sanitizer passes; actual 4.83B migration reclaimed 33,603,584 B. Previous 600B files absent after sandbox reset, historical verified record unchanged. 650B projected 30.871 GB, 700B 33.245 GB. Next exact fresh sizing and safe tier placement, not live migration. No new release or capacity record.
+
+### V53 extended candidate (no release)
+
+Exact sizing of rounded 650/700B: padded extents + index 30,860,676,576 / 33,234,598,672 bytes; conservative full backing 30,862,094,336 / 33,236,086,784 bytes. Held-RAM qualification: 84,888,518,656 bits simultaneously stored and fully verified in 3 noncontiguous proposed 700B ranges, 15/15 stages, 4,030,386,176 B actual backing, 2,437,259,264 B RAM tier, 3,101,425,664 B sampled peak cgroup; no errors/OOM, cleaned up. No new all-time record. 650B goal 92.3082%, 700B stretch 85.7148%; both prospective. Matched 4.83B stage sum reduced 20.68%, byte-identical backing. 15,039 global stored-value queries passed. [Evidence](../research/v53-extended/README.md). Exact source, concise evidence and raw CSV digests in GitHub; complete raw per-group rows in separate archive. V52 current, original B1 unchanged.
