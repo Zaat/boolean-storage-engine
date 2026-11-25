@@ -1,0 +1,2 @@
+/mnt/data: 13 transaction interruptions, 9 repeated recovery interruptions, 5 rejection cases PASS; journal 4160 bytes
+/dev/shm: 13 transaction interruptions, 9 repeated recovery interruptions, 5 rejection cases PASS; journal 4160 bytes
