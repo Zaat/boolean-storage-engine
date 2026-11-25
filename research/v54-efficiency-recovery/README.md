@@ -34,7 +34,7 @@ Single owner, one 4 KiB page, 4,160 B checksummed after-image record. Publish jo
 ```
 
 ## Evidence integrity
-Exact source, logs and SHA256SUMS retained in the conversation archive; this GitHub checkpoint records measurements and hash identifiers only. Source transfer pending; do not treat this note as independently reproducible until source is in repository.
+Exact source, logs and SHA256SUMS are now in [v54-research/](v54-research/); every file was read back from GitHub and matched the local Git blob hash and content.
 
 ```
 e35bbdd7797d9ce3c5e52655766a3fe484c3ccea13ef876b9fb7a9b9e123113a  probe.c
@@ -50,3 +50,35 @@ e35bbdd7797d9ce3c5e52655766a3fe484c3ccea13ef876b9fb7a9b9e123113a  probe.c
 3. Optimize Golomb11 reader/writer; compare full matched 4.83B trials on frozen seeds, all profiles and sanitizer cases; preserve existing fast paths.
 4. Integrate bounded after-image transactions with actual extents, replacement pool and persistent manifest; test independent exec/reopen, interruption across real stages, journal corruption, stale epoch, capacity guards. RAM is volatile.
 5. Establish reusable global API and sustained updates; full-scale 710B feasibility only if actual size, peak, time and hard reserves pass. No V54 release until meaningful integrated result. B1 and B4 remain separate tracks.
+
+
+## Integration pass — measured results (pre-release)
+
+Exact tagged V53 archive restored from the original publication bundles: 255 Git blobs checked, 254 SHA-256 entries verified. New source under [v54-next/](v54-next/). Mode 4 uses E8 index plus unchanged PAIR3, mode 5 E8 plus G11 fast path and legacy fallbacks. Distinct V54 file magic; 32-bit offsets, maximum 8000 groups and worst-case 4 GiB shard bound; 32 KiB serial index conversion workspace. In-memory E16 is unchanged. G11 selectors are explicit, and every selector physically complemented; all fallback modes retained. No V53 file migration, no integrated journal or native global reader yet.
+
+Fast isolated implementation: byte equality with scalar codec on 32768 microblocks, both seeds; verify includes decoding and validation-only in both orientations, double inversion exact. Small sanitizer probe passed. Do not compare its timing directly with earlier differently scoped checks.
+
+Six counterbalanced complete 4.831838208B-bit stores (sequential trials, not simultaneous across trials), two workers, frozen B2b seeds 0 and 15111065706836454659, mode order 3/4/5 and 5/4/3. Exact V53 comparator. Each trial includes initialization, 4000 mutation requests, complete two-orientation scans, sampled and random readback, physical inversion, reopen per stage. 1 GiB disk / 512 MiB RAM reserves and 25s stage limit sampled; disposable backing cleaned. All 30 stages pass, no new cgroup max/OOM events.
+
+| Mode | Mean backing bytes | Mean stage elapsed | Max RSS KiB |
+|---|---:|---:|---:|
+| V53 PAIR3 E16 | 229474304 | 12.604 s | 95504 |
+| V54 PAIR3 E8 | 228294656 | 14.231 s | 95504 |
+| V54 G11 E8 | 226209792 | 17.481 s | 95528 |
+
+Index-only saves 0.514%; runtime varies (-1.98%, +26.01% by seed). Combined saves 1.423%, but mean wall is +38.70% vs V53. Peak sampled cgroup ~627.8 MB baseline and ~626.9 MB G11; no material increase. All 60 small sanitizer stages across 6 profiles and 2 modes pass, plus 6 header/index/cross-format rejection tests; guard script rerun produces identical output. No claim of exhaustive validation. Source and logs have exact Git blob readback verification. Capacity extrapolation ~710B at V53 backing budget, not a placement plan or verified record.
+
+**Decision:** retain both as opt-in research. Neither currently meets the predeclared <=5% integrated elapsed regression gate; E8 needs repeated controlled timings; G11 requires targeted decoder/encoder optimization or rejection. Do not start 710B allocation; do not tag V54. Prior V53 baseline and B1/B2b records unchanged. Engine-level idempotent recovery and reusable global API pending. 
+
+Reproduction (Linux GCC, OpenMP, libzstd; from repo root with V53 archive present):
+```sh
+cd research/v54-efficiency-recovery/v54-next
+sha256sum -c integration-SHA256SUMS
+cp ../../../releases/v53/src/*.h integrated/
+gcc -O3 -march=native -DBLOCK_SHIFT=12 -fopenmp ../../../releases/v53/src/staged53.c -lzstd -o /tmp/v53-base
+gcc -O3 -march=native -DBLOCK_SHIFT=12 -fopenmp integrated/staged54.c -lzstd -o /tmp/v54-int
+gcc -O1 -g -DBLOCK_SHIFT=12 -fopenmp -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie integrated/staged54.c -lzstd -o /tmp/v54-int-san
+python guard54.py
+# For matched rerun, use a separate copy to avoid overwriting historical logs.
+# python bench54.py MODE SEED 1152 3
+```
