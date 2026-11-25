@@ -1,0 +1,4 @@
+mode=3 pre-existing native pool records=3931, reopen and native scan PASS
+mode=4 pre-existing native pool records=3931, reopen and native scan PASS
+mode=5 pre-existing native pool records=3931, reopen and native scan PASS
+same-inode base modification with pending redo rejected PASS
