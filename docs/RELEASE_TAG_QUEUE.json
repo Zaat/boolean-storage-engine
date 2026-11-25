@@ -56,6 +56,13 @@
       "approved_for_tag": true,
       "runtime_verified": true,
       "verification": "PR #13; 375,004,332,032 physically stored bits, 48,000 sampled reads, 4,000 point flips, full physical inversion and two complete zero-error scans; no new OOM, positive observed disk availability. Full local build/test/smoke; 960 new codec inversion roundtrips, three raw-width tests, two cross-format rejections. GitHub CI 45390892206 passed compile and runtime smoke, including 128/512 KiB physical inversion/readback. 70 archived SHA-256 entries."
+    },
+    {
+      "version": "v53",
+      "commit": "7a100e753c29791e7995ce96d6dfb7a5a03b535c",
+      "approved_for_tag": true,
+      "runtime_verified": true,
+      "verification": "Owner approved V53 milestone promotion; PR #14. Archived Linux B2b seed 0 full run: 700,004,171,776 simultaneous physically stored bits across 22 shards; 110/110 stages, 4,000 mutation requests, 48,000 sampled reads plus 4,096 extra per orientation, both complete scans and physical inversion; zero verification errors or new OOM/max events. 33,234,812,928 allocated bytes. 254 SHA-256 archive entries; release-root checksum verification required by tag publisher. Original B1 unchanged; RAM volatile. No new GitHub runtime claim."
     }
   ]
 }
