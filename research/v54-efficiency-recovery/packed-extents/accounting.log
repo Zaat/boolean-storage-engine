@@ -1,0 +1,3 @@
+fixed random initial 401408 active,encoded,size,allocated,total,pool (253, 386273, 1036288, 1036288, 1458176, 0)
+packed random initial 401408 active,encoded,size,allocated,total,pool (253, 386273, 387168, 389120, 811008, 0)
+cost-aware random initial 401408 active,encoded,size,allocated,total,pool (0, 0, 0, 0, 425984, 997)
