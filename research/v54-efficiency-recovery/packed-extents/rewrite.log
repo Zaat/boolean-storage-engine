@@ -1,0 +1,2 @@
+six interrupted extent rewrite/growth cases PASS
+committed free extent reused before extending arena PASS
