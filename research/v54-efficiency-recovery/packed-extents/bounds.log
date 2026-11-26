@@ -1,0 +1,2 @@
+bounded arena {'removed': 2, 'blocked_frames': 6, 'retained_frames': 0, 'released': 0, 'active_extents': 2, 'allocated_bytes': 4096} pending 6
+four invalid redo cases, no writes PASS
