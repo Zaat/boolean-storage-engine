@@ -1,0 +1,12 @@
+/mnt/data reserve-half PASS
+/mnt/data reserve-write PASS
+/mnt/data reserve-sync PASS
+/mnt/data redo-write PASS
+/mnt/data redo-sync PASS
+/mnt/data redo-rename PASS
+/mnt/data redo-dirsync PASS
+/mnt/data half-data PASS
+/mnt/data data-sync PASS
+/mnt/data cursor-rename PASS
+/mnt/data retire PASS
+/mnt/data retire-sync PASS
