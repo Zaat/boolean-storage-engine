@@ -1,0 +1,3 @@
+SKIP verified native-smoke
+SKIP verified global-smoke
+cached suite elapsed=0.63
