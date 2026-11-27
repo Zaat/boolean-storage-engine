@@ -1,0 +1,8 @@
+stage=init first=0 groups=384 total=384 workers=2 flips=4000 reads=48000 random=4096
+init profile=3 seed=0000000000000000 block=4096 adaptive=4 bits=1610612736 frames=49152 length=75508289 padded=75684592 index=393248 base_alloc=76079104 modes=0,0,0,0,49152,0 seconds=0.617084 encode_check=0.919040
+PASS stage=init base_alloc=76079104 pool_alloc=4096 rss_KiB=95604
+
+stage=invert first=0 groups=384 total=384 workers=2 flips=4000 reads=48000 random=4096
+invert seconds=0.258975 submitted_write=75684592
+PASS stage=invert base_alloc=76079104 pool_alloc=4096 rss_KiB=97780
+

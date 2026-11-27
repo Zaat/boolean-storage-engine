@@ -1,0 +1,6 @@
+checksum rejected unchanged PASS
+op rejected unchanged PASS
+range rejected unchanged PASS
+cursor rejected unchanged PASS
+missing rejected unchanged PASS
+identity rejected unchanged PASS
