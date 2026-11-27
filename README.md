@@ -2,7 +2,7 @@
 
 **A compact, mutable Boolean store for constrained RAM and disk.**
 
-The research goal is to physically store, individually address and rapidly modify **400 billion Booleans**. The engine combines lossless encoding, packed physical extents, a volatile RAM arena and SIMD processing and grouped I/O. It never substitutes generated values or lazy inversion for physically stored data.
+The engine has physically stored and fully verified **700 billion Booleans** on the correlated B2b workload. The original research and 1.0 graduation goal remains **400 billion Booleans on B1**. The engine combines lossless encoding, packed physical extents, a volatile RAM arena and SIMD processing and grouped I/O. It never substitutes generated values or lazy inversion for physically stored data.
 
 [Architecture](docs/ARCHITECTURE.md) · [Benchmarks](docs/BENCHMARKS.md) · [Quick start](#quick-start) · [Release notes](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md)
 
@@ -14,9 +14,11 @@ The research goal is to physically store, individually address and rapidly modif
 
 | Record track | Fully verified capacity | Goal progress |
 |---|---:|---:|
+| **Overall record — B2b hybrid (V53)** | **700,004,171,776** | **700B milestone achieved** |
 | Original B1 (V34 native hybrid) | 375,004,332,032 | 93.7511% of original 400B |
 | Correlated B2b disk-only (V51) | 567,720,017,920 | Historical disk-only record |
-| Correlated B2b hybrid (V53) | **700,004,171,776** | **100.000596% of 700B** |
+
+[Release-by-release capacity ledger](docs/PROGRESS.md#release-by-release-ledger) distinguishes new overall records from workload-specific milestones and incomplete trials.
 
 V53 surpasses V52 by 100,000,595,968 bits (+16.6667%) with adaptive explicit-polarity PAIR3 compression, a fresh hybrid build, exact per-tier planning and bounded operations. All 22 shards coexist (20 disk + 2 RAM), 33,234,812,928 actual allocated bytes, 110/110 stages, 4,000 flips, 48,000 sampled reads plus 4,096 additional reads per orientation, both complete scans and full physical inversion. Zero errors or new max/OOM events. Peak sampled cgroup 3.104 GB; minimum free disk 1.225 GB. The V52 payload disappeared after a sandbox reset; this is a fresh build, not live migration. [V53 release evidence](releases/v53/README.md) · [Progress](docs/PROGRESS.md) · [Roadmap](docs/ROADMAP.md).
 
