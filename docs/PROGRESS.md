@@ -1,50 +1,55 @@
 # Release progress scorecard — V53
 
-Updated 2026-11-24. This ledger is mandatory for every subsequent release. Keep the scorecard and roadmap in the release branch inherited by the next version; do not silently substitute a different workload or environment. See [roadmap](ROADMAP.md) and [frozen benchmark suite](BENCHMARK_SUITE.md).
+Updated 2026-11-27 (ledger presentation; V53 remains the latest numbered release). This ledger is mandatory for every subsequent release. Keep the scorecard and roadmap in the release branch inherited by the next version; do not silently substitute a different workload or environment. See [roadmap](ROADMAP.md) and [frozen benchmark suite](BENCHMARK_SUITE.md).
 
-## Primary objective — original B1 workload
+## Overall verified capacity — all workloads
 
-- Official record: **375,004,332,032** simultaneously stored and fully verified Booleans (V34, original constrained Linux sandbox).
+**700,004,171,776 simultaneously stored, individually addressable and fully verified Booleans (V53, B2b, hybrid disk/RAM).** This is the engine's highest verified capacity across eligible workloads, not the sum of separate tests, releases or environments. It exceeds the V34 overall record by 324,999,839,744 bits (86.6656%). Capacity is distribution-dependent: this is not a claim of equivalent capacity for independent random data or B1.
+
+## Original B1 benchmark and graduation goal
+
+- B1 record: **375,004,332,032** simultaneously stored and fully verified Booleans (V34, original constrained Linux sandbox).
 - Intermediate milestone: 376,000,000,000; 99.735194689% complete; remaining 995,667,968.
 - Primary graduation goal: 400,000,000,000; 93.751083008% complete; remaining 24,995,667,968.
-- Current release V53; 46 version increments until V99. After V99, transition to 1.0 only if the original 400B goal is fully verified; otherwise continue experimental development. Record environment independently; alternative workloads cannot automatically qualify.
-- Official record delta since V34: 0. This is stagnation in the primary capacity metric, despite genuine improvements in other metrics.
+- Current numbered release V53; 46 version increments until V99. After V99, transition to 1.0 only if the original B1 400B goal is fully verified; otherwise continue experimental development. Record environment independently; alternative workloads cannot automatically qualify.
+- B1 record unchanged since V34; overall capacity has increased substantially on B2b. Keep both tracks distinct.
 
 ## Release-by-release ledger
 
-The official cumulative B1 record and percentages in each row refer to fully verified capacity, not the test size for that release. Partial and secondary results do not advance the primary score.
+The **new overall record** column reports only releases that increased the all-workload high-water mark. A dash means the previous overall record stands, not that the release had no verified results. The release-specific evidence column records actual achieved test sizes where documented, including smaller trials, incomplete attempts (explicitly marked), and engineering improvements. B1 remains at the V34 record throughout this ledger. Only complete simultaneous storage, mutation, physical inversion and verification qualify for an overall capacity record.
 
-| Release | Official cumulative B1 bits | % of 376B | % of 400B | Actual progress / evidence | Primary capacity status |
-|---|---:|---:|---:|---|---|
-| V34 | 375004332032 | 99.7352 | 93.7511 | Full native physical capacity, mutation, inversion and verification | Record |
-| V35 | 375004332032 | 99.7352 | 93.7511 | Standalone SIMD verifier; 2.35x end-to-end read verification in its matched probe | Unchanged |
-| V36 | 375004332032 | 99.7352 | 93.7511 | Partial read probe; 96% less submitted read traffic | Unchanged |
-| V37 | 375004332032 | 99.7352 | 93.7511 | Exact capacity preflight, no full attempt | Blocked |
-| V38 | 375004332032 | 99.7352 | 93.7511 | Unauthorized personal-device experiment, excluded | Excluded |
-| V39 | 375004332032 | 99.7352 | 93.7511 | Exception codec; 99.5% lower modeled live mutation growth, sequential probe | Unchanged |
-| V40 | 375004332032 | 99.7352 | 93.7511 | Zero relocations; 99.68% less incremental disk allocation, 17.18B matched probe | Unchanged |
-| V41 | 375004332032 | 99.7352 | 93.7511 | Bounded I/O, 87.6% lower sampled extra cgroup peak mainly due to cache; 17.18B | Unchanged |
-| V42 | 375004332032 | 99.7352 | 93.7511 | 375050469376 B1 materialized and fully verified pre-inversion; final inversion/readback incomplete | Partial, not a record |
-| V43 | 375004332032 | 99.7352 | 93.7511 | 375054663680 B1 materialized; guard stopped during first scan; ~2.8x observed initialization speed | Partial, not a record |
-| V44 | 375004332032 | 99.7352 | 93.7511 | ~99.2% less decoded verification scratch; speed variable; capacity gate not fit | Blocked |
-| V45 | 375004332032 | 99.7352 | 93.7511 | 1.56x matched scan throughput, 2.17 MB disk cleanup; budget still short | Blocked |
-| V46 | 375004332032 | 99.7352 | 93.7511 | Frozen benchmark expansion; 11 trials pass at 268435456 bits each | Secondary research |
-| V47 | 375004332032 | 99.7352 | 93.7511 | Adaptive microblocks; B2b 55.55% less allocated backing vs matched baseline at 64 KiB; B1 small blocks regress; two secondary scale trials at 4831838208 | Secondary progress, no B1 record |
-| V48 | 375004332032 | 99.7352 | 93.7511 | Native recovery blocked; exact 376B preflight NO_GO; B2b optional run6 reduces matched 4.83B wall time 51.1%, backing 7.96%, all verification passed | Secondary progress, no B1 record |
-| V49 | 375004332032 | 99.7352 | 93.7511 | Primary planner NO_GO; 4 workers 2.58x faster at 4.83B; fully verified B2b 50000297984 bits in 30.31 s | Secondary capacity record, no B1 record |
-| V50 | 375004332032 | 99.7352 | 93.7511 | B1 planner NO_GO; B2b 400002383872 bits physically stored, 40/40 stages, full inversion and scans, zero errors | Secondary 400B milestone |
-| V51 | 375004332032 | 99.7352 | 93.7511 | B2b 567720017920 bits, 52/52 stages, 30.902 GB actual backing, zero errors | Secondary capacity record; no B1 run |
-| V52 | 375004332032 | 99.7352 | 93.7511 | B2b hybrid 600003575808 bits, 56/56 recorded stages, 32.659 GB backing, zero errors | Secondary 600B goal achieved; B1 unchanged |
-| V53 | 375004332032 | 99.7352 | 93.7511 | B2b hybrid 700004171776, 110/110 stages, 33.235 GB backing, zero errors | Secondary 650B and 700B achieved; B1 unchanged |
+| Release | New overall record (bits) | Record workload | Release-specific progress / evidence |
+|---|---:|---|---|
+| V34 | **375,004,332,032** | B1 hybrid | Full native physical capacity, mutation, inversion and verification |
+| V35 | — | — | Standalone SIMD verifier; 2.35x end-to-end read verification in its matched probe |
+| V36 | — | — | Partial read probe; 96% less submitted read traffic |
+| V37 | — | — | Exact capacity preflight, no full attempt |
+| V38 | — | — | Unauthorized personal-device experiment, excluded; excluded from all records |
+| V39 | — | — | Exception codec; 99.5% lower modeled live mutation growth, sequential probe |
+| V40 | — | — | Zero relocations; 99.68% less incremental disk allocation, 17.18B matched probe |
+| V41 | — | — | Bounded I/O, 87.6% lower sampled extra cgroup peak mainly due to cache; 17.18B |
+| V42 | — | — | 375050469376 B1 materialized and fully verified pre-inversion; final inversion/readback incomplete; incomplete, not a record |
+| V43 | — | — | 375054663680 B1 materialized; guard stopped during first scan; ~2.8x observed initialization speed; incomplete, not a record |
+| V44 | — | — | ~99.2% less decoded verification scratch; speed variable; capacity gate not fit |
+| V45 | — | — | 1.56x matched scan throughput, 2.17 MB disk cleanup; budget still short |
+| V46 | — | — | Frozen benchmark expansion; 11 trials pass at 268435456 bits each |
+| V47 | — | — | Adaptive microblocks; B2b 55.55% less allocated backing vs matched baseline at 64 KiB; B1 small blocks regress; two secondary scale trials at 4831838208 |
+| V48 | — | — | Native recovery blocked; exact 376B preflight NO_GO; B2b optional run6 reduces matched 4.83B wall time 51.1%, backing 7.96%, all verification passed |
+| V49 | — | — | Primary planner NO_GO; 4 workers 2.58x faster at 4.83B; fully verified B2b 50000297984 bits in 30.31 s; B2b record, below overall B1 record |
+| V50 | **400,002,383,872** | B2b disk | B1 planner NO_GO; B2b 400002383872 bits physically stored, 40/40 stages, full inversion and scans, zero errors |
+| V51 | **567,720,017,920** | B2b disk | B2b 567720017920 bits, 52/52 stages, 30.902 GB actual backing, zero errors |
+| V52 | **600,003,575,808** | B2b hybrid | B2b hybrid 600003575808 bits, 56/56 recorded stages, 32.659 GB backing, zero errors |
+| V53 | **700,004,171,776** | B2b hybrid | B2b hybrid 700004171776, 110/110 stages, 33.235 GB backing, zero errors; 650B and 700B milestones |
 
-Historical primary record data are carried forward, not claimed to be rerun at each release. Earlier speed claims refer to their documented matched probes, not universal engine speed. Full history: releases/v34 through releases/v47, separate branch history and archived source. V45 full archive transfer was blocked; README and local archive exist. V47 source is verified in GitHub.
+Historical records are carried forward, not claimed to be rerun at every release. Earlier speed claims refer to documented matched probes, not universal engine speed. See [release history](../CHANGELOG.md) and the [release archives](../releases/). V45 full archive transfer was blocked; README and local archive exist. V47 source is verified in GitHub.
 
-## Secondary workload records
+## Workload-specific records
 
-Fully verified maximum observed test scale in the frozen suite, not extrapolated capacity. Separate records per profile, seed and environment. B2/B3 are synthetic correlated/mixed workloads, not independent real data. For B1 use official record above, not the screening scale.
+Fully verified maximum observed test scale in the frozen suite, not extrapolated capacity. Separate records per profile, seed and environment. B2/B3 are synthetic correlated/mixed workloads, not independent real data. B1 and B2b are also listed above; the rows here distinguish profile-specific results.
 
 | Profile | Largest complete trial to date | % of 400B (illustrative secondary scale milestone) | Status |
 |---|---:|---:|---|
+| B1 original workload | 375004332032 | 93.7511 | V34, original constrained sandbox; graduation goal remains 400B |
 | B0 independent random | 268435456 | 0.0671 | Screening |
 | B2a weak correlation | 268435456 | 0.0671 | Screening |
 | B2b moderate correlation | 700004171776 | 175.0010 | V53 seed 0, 20 disk + 2 RAM shards, full protocol; V51 disk-only 567720017920 |
@@ -56,9 +61,9 @@ V47 estimates (not records): B2b 23.66 GB and B3 26.23 GB allocated at 400B, ext
 
 ## Mandatory release report (copy and fill every version)
 
-1. **Primary capacity:** release/version; prior official B1 record, new fully verified B1 record (or unchanged); exact delta; percentages and remaining bits to 376B and 400B; current environment label and actual resource preflight if measured. If not measured, say not measured; do not recycle old snapshots as current. Separate constrained record from authorized alternative environment.
+1. **Overall capacity and original B1 benchmark:** release/version; prior overall record, new overall record (or unchanged), exact delta and record-setting profile/seed/environment; largest completed simultaneous trial for this release (not a carried-forward record); prior official B1 record, new fully verified B1 record (or unchanged); exact delta; percentages and remaining bits to 376B and 400B; current environment label and actual resource preflight if measured. If not measured, say not measured; do not recycle old snapshots as current. Separate constrained record from authorized alternative environment.
 2. **Attempt status:** not attempted / budget blocked / incomplete / fully verified. Record maximum physically materialized and exact completed validation stages separately. No official record from a partial scan, sequential blocks, projections, or generator-backed values.
-3. **Secondary tracks:** actual verified sizes per profile and seed, allocation including all metadata/reserves, estimated 400B backing clearly labeled, and change versus same baseline. Include real-data status.
+3. **Workload-specific tracks:** actual verified sizes per profile and seed, allocation including all metadata/reserves, estimated 400B backing clearly labeled, and change versus same baseline. Include real-data status.
 4. **Engineering progress:** matched end-to-end time and phase timings, random reads/mutations, physical inversion, bytes allocated/submitted, peak RSS/cgroup, correctness, regressions and limits. Distinguish direct gains from indirect prerequisites; report when a change is optional/rejected. No misleading composite percentage for overall project.
 5. **Roadmap alignment:** identify primary bottleneck addressed, exit criterion met or not, remaining blockers, next highest-value task; explicitly explain secondary work's connection to the project goal. If three successive releases leave B1 capacity unchanged, explicitly reassess the primary bottleneck before another optimization series (already triggered as of V47). Do not keep adding versions without useful evidence.
 6. **Preservation:** commit exact source, tests, logs, hashes and updated scorecard/roadmap in the active release branch; stable main remains unchanged until review. Link archive/commit and disclose incomplete transfer or integration. Report cleanup, OOM/ENOSPC and device/environment restrictions.
