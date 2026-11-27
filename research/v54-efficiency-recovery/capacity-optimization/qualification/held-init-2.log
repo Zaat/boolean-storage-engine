@@ -1,0 +1,5 @@
+stage=init first=12096 groups=4000 total=16096 workers=4 flips=995 reads=11877 random=1022
+init profile=3 seed=0000000000000000 block=4096 adaptive=5 bits=16777216000 frames=512000 length=779343653 padded=781124624 index=4096032 base_alloc=785223680 modes=0,0,0,0,0,512000 seconds=2.864059 encode_check=8.628548
+PASS stage=init base_alloc=785223680 pool_alloc=4096 rss_KiB=130592
+HELD INIT PASS 2 {"allocated": 785223680, "length": 785220656, "seconds": 2.8681408349993944}
+RESOURCE {"command": ["python", "qualify_held54.py", "init", "2"], "exit": 0, "reason": "", "seconds": 3.753073054000197, "samples": 75, "interval_s": 0.05, "cgroup_start": 2177589248, "cgroup_peak_sampled": 3054047232, "cgroup_end": 2965213184, "process_tree_rss_peak_sampled": 125673472, "largest_process_rss_peak_sampled": 125673472, "child_maxrss_KiB": 130592, "disk_free_start": 31191920640, "disk_free_min_sampled": 31191912448, "tmpfs_free_start": 1548042240, "tmpfs_free_min_sampled": 762810368, "disk_free_end": 31191912448, "tmpfs_free_end": 762810368, "memory_events_delta": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}

@@ -1,0 +1,1 @@
+CACHE TRIAL {"planner": "invert54-ref", "seconds": 2.6394052189998547, "baseline": 601329664, "peak": 1411604480, "delta": 810274816, "rss": 101552128, "samples": 53, "file_cache_peak": 814821376, "end": 1405427712, "frames": 524288, "memory_events_delta": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}

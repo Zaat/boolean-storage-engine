@@ -1,0 +1,5 @@
+stage=init first=0 groups=4096 total=4096 workers=4 flips=4000 reads=48000 random=4096
+init profile=3 seed=0000000000000000 block=4096 adaptive=5 bits=17179869184 frames=524288 length=798055042 padded=799879288 index=4194336 base_alloc=804081664 modes=0,0,0,0,0,524288 seconds=3.724847 encode_check=9.596060
+PASS stage=init base_alloc=804081664 pool_alloc=4096 rss_KiB=98956
+CACHE BASE {"bits": 17179869184, "allocated": 804081664}
+RESOURCE {"command": ["python", "bench_cache54.py", "init", "/mnt/data/v54-capacity-cache-test", "4096"], "exit": 0, "seconds": 4.673150142999475, "samples": 93, "interval_s": 0.05, "cgroup_start": 598609920, "cgroup_peak_sampled": 707248128, "cgroup_end": 607678464, "process_tree_rss_peak_sampled": 101638144, "largest_process_rss_peak_sampled": 101638144, "child_maxrss_KiB": 99084, "disk_free_start": 31996116992, "disk_free_min_sampled": 31192002560, "tmpfs_free_start": 3118419968, "tmpfs_free_min_sampled": 3118419968, "disk_free_end": 31192002560, "tmpfs_free_end": 3118419968, "memory_events_delta": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}

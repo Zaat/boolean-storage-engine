@@ -1,0 +1,5 @@
+global-complete-rename 32 MiB reserved, exact complement/reversal, cleanup release PASS
+barrier-removed-2 32 MiB reserved, exact complement/reversal, cleanup release PASS
+receipt-removed-0 32 MiB reserved, exact complement/reversal, cleanup release PASS
+barrier-removed-0 32 MiB reserved, exact complement/reversal, cleanup release PASS
+global-finish 32 MiB reserved, exact complement/reversal, cleanup release PASS

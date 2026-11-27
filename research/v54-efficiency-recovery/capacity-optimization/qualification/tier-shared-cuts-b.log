@@ -1,0 +1,5 @@
+local:2:half-data 32 MiB reserved, exact complement/reversal, cleanup release PASS
+local:2:cursor-rename 32 MiB reserved, exact complement/reversal, cleanup release PASS
+local:2:retire 32 MiB reserved, exact complement/reversal, cleanup release PASS
+shard-done-2 32 MiB reserved, exact complement/reversal, cleanup release PASS
+local:3:half-data 32 MiB reserved, exact complement/reversal, cleanup release PASS
