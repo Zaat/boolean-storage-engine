@@ -1,0 +1,14 @@
+/dev/shm redo-write PASS
+/dev/shm redo-sync PASS
+/dev/shm redo-rename PASS
+/dev/shm redo-dirsync PASS
+/dev/shm half-write PASS
+/dev/shm half-data PASS
+/dev/shm write PASS
+/dev/shm data-sync PASS
+/dev/shm cursor-write PASS
+/dev/shm cursor-sync PASS
+/dev/shm cursor-rename PASS
+/dev/shm cursor-dirsync PASS
+/dev/shm retire PASS
+/dev/shm retire-sync PASS
