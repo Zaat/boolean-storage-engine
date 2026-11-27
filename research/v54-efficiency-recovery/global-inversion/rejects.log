@@ -1,0 +1,7 @@
+manifest reject without data writes PASS
+unmarked-change reject without data writes PASS
+marker reject without data writes PASS
+cursor reject without data writes PASS
+missing-receipt reject without data writes PASS
+lock reject without data writes PASS
+duplicate reject without data writes PASS

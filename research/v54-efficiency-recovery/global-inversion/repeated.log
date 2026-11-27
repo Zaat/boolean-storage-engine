@@ -1,0 +1,5 @@
+repeated local:1:half-data PASS
+repeated local:1:cursor-rename PASS
+repeated shard-done-1 PASS
+repeated global-complete-rename PASS
+repeated receipt-removed-0 PASS

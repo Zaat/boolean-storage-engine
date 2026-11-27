@@ -1,0 +1,13 @@
+global-intent-write PASS
+global-intent-sync PASS
+global-intent-rename PASS
+global-intent-dirsync PASS
+barrier-write PASS
+barrier-sync PASS
+barrier-rename PASS
+barrier-dirsync PASS
+barrier-0 PASS
+barriers-ready-rename PASS
+local:0:intent-rename PASS
+local:0:half-data PASS
+local:0:directory-rename PASS

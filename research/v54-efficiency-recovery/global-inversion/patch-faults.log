@@ -1,0 +1,4 @@
+local:1:half-data PASS
+local:1:done-rename PASS
+shard-done-1 PASS
+global-complete-rename PASS
