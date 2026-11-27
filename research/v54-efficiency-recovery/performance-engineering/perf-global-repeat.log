@@ -1,0 +1,3 @@
+repeat local:2:half-data PASS
+repeat local:2:cursor-rename PASS
+repeat shard-done-2 PASS

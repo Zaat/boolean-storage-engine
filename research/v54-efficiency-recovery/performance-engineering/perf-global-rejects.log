@@ -1,0 +1,5 @@
+missing shared reservation/marker rejects, no further physical changes PASS
+replace shared reservation/marker rejects, no further physical changes PASS
+payload shared reservation/marker rejects, no further physical changes PASS
+marker shared reservation/marker rejects, no further physical changes PASS
+sparse shared reservation/marker rejects, no further physical changes PASS

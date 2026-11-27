@@ -1,0 +1,7 @@
+/dev/shm arena half-write PASS
+/dev/shm arena cursor-rename PASS
+/dev/shm arena retire PASS
+/dev/shm publish final-plan-rename PASS
+/dev/shm publish directory-rename PASS
+/dev/shm publish done-rename PASS
+/dev/shm publish finish PASS

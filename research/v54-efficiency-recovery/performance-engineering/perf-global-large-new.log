@@ -1,0 +1,37 @@
+stage=init first=0 groups=288 total=288 workers=2 flips=4000 reads=48000 random=4096
+init profile=3 seed=0000000000000000 block=4096 adaptive=4 bits=1207959552 frames=36864 length=56632418 padded=56764592 index=294944 base_alloc=57061376 modes=0,0,0,0,36864,0 seconds=0.451410 encode_check=0.664970
+PASS stage=init base_alloc=57061376 pool_alloc=4096 rss_KiB=98700
+
+stage=init first=0 groups=288 total=288 workers=2 flips=4000 reads=48000 random=4096
+init profile=3 seed=0000000000000000 block=4096 adaptive=5 bits=1207959552 frames=36864 length=56114741 padded=56243048 index=294944 base_alloc=56541184 modes=0,0,0,0,0,36864 seconds=0.724415 encode_check=1.237026
+PASS stage=init base_alloc=56541184 pool_alloc=4096 rss_KiB=100748
+
+stage=init first=0 groups=288 total=288 workers=2 flips=4000 reads=48000 random=4096
+init profile=3 seed=d1b54a32d192ed03 block=4096 adaptive=4 bits=1207959552 frames=36864 length=56632315 padded=56763632 index=294944 base_alloc=57061376 modes=0,0,0,0,36864,0 seconds=0.456756 encode_check=0.671909
+PASS stage=init base_alloc=57061376 pool_alloc=4096 rss_KiB=100748
+
+stage=init first=0 groups=288 total=288 workers=2 flips=4000 reads=48000 random=4096
+init profile=3 seed=d1b54a32d192ed03 block=4096 adaptive=5 bits=1207959552 frames=36864 length=56115034 padded=56243200 index=294944 base_alloc=56541184 modes=0,0,0,0,0,36864 seconds=0.736422 encode_check=1.283471
+PASS stage=init base_alloc=56541184 pool_alloc=4096 rss_KiB=100748
+
+stage=scan1 first=0 groups=288 total=288 workers=2 flips=0 reads=48000 random=4096
+verify inv=1 seconds=0.257471 point_worker_seconds=0.001490 submitted_read=56764592 errors=0 read_errors=0 flips=0 reads=48000
+random inv=1 seconds=0.444111 reads=4096 submitted_read=6291106 errors=0
+PASS stage=scan1 base_alloc=57061376 pool_alloc=4096 rss_KiB=117840
+
+stage=scan1 first=0 groups=288 total=288 workers=2 flips=0 reads=48000 random=4096
+verify inv=1 seconds=0.405599 point_worker_seconds=0.001650 submitted_read=56243048 errors=0 read_errors=0 flips=0 reads=48000
+random inv=1 seconds=0.069634 reads=4096 submitted_read=6233417 errors=0
+PASS stage=scan1 base_alloc=56541184 pool_alloc=4096 rss_KiB=117840
+
+stage=scan1 first=0 groups=288 total=288 workers=2 flips=0 reads=48000 random=4096
+verify inv=1 seconds=0.248739 point_worker_seconds=0.001384 submitted_read=56763632 errors=0 read_errors=0 flips=0 reads=48000
+random inv=1 seconds=0.426818 reads=4096 submitted_read=6292698 errors=0
+PASS stage=scan1 base_alloc=57061376 pool_alloc=4096 rss_KiB=117840
+
+stage=scan1 first=0 groups=288 total=288 workers=2 flips=0 reads=48000 random=4096
+verify inv=1 seconds=0.351962 point_worker_seconds=0.001335 submitted_read=56243200 errors=0 read_errors=0 flips=0 reads=48000
+random inv=1 seconds=0.065679 reads=4096 submitted_read=6235370 errors=0
+PASS stage=scan1 base_alloc=56541184 pool_alloc=4096 rss_KiB=117840
+
+BENCH PASS {"policy": "shared", "reserved": true, "reserve_time": 0.0017427480001970252, "slot_alloc": 33554432, "bits": 4831838208, "groups": 288, "base_alloc": 227205120, "disk_base": 114122752, "ram_base": 113082368, "native_seconds": 0.8214614509997773, "preflight": 1.200925195000309, "elapsed": 4.709792448000371, "ordered_reads": 1044, "overlay_frames": 12, "pool_words": 12, "memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n", "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n", "chunks": 148, "max_journal": 3174105, "journal_total": 454506768}

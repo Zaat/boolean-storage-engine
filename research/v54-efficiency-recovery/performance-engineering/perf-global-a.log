@@ -1,0 +1,4 @@
+barrier-0 32 MiB reserved, exact complement/reversal, cleanup release PASS
+barriers-ready-rename 32 MiB reserved, exact complement/reversal, cleanup release PASS
+local:0:reserve-half 32 MiB reserved, exact complement/reversal, cleanup release PASS
+local:2:reserve-sync 32 MiB reserved, exact complement/reversal, cleanup release PASS

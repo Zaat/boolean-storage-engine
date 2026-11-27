@@ -1,0 +1,4 @@
+/mnt/data repeated half-write PASS
+/mnt/data repeated data-sync PASS
+/mnt/data repeated cursor-rename PASS
+/mnt/data repeated retire PASS

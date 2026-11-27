@@ -1,0 +1,4 @@
+intent-write PASS
+intent-sync PASS
+intent-rename PASS
+intent-dirsync PASS

@@ -1,0 +1,4 @@
+/dev/shm repeated half-write PASS
+/dev/shm repeated data-sync PASS
+/dev/shm repeated cursor-rename PASS
+/dev/shm repeated retire PASS

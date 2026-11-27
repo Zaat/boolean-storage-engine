@@ -1,0 +1,8 @@
+stage=init first=0 groups=1152 total=1152 workers=2 flips=4000 reads=48000 random=4096
+init profile=3 seed=0000000000000000 block=4096 adaptive=5 bits=4831838208 frames=147456 length=224452384 padded=224965536 index=1179680 base_alloc=226148352 modes=0,0,0,0,0,147456 seconds=3.029845 encode_check=5.195386
+PASS stage=init base_alloc=226148352 pool_alloc=4096 rss_KiB=95524
+
+READ PASS {"kind": "reference", "bits": 4831838208, "words": 4152, "elapsed": 1.5371714969996901, "hash": "70dbc1f09ed9cfc297b5c132310e5b86b00c46d51cb055533ec51493083cba22", "base_alloc": 226148352}
+READ PASS {"kind": "candidate", "bits": 4831838208, "words": 4152, "elapsed": 0.21492523799997798, "hash": "70dbc1f09ed9cfc297b5c132310e5b86b00c46d51cb055533ec51493083cba22", "base_alloc": 226148352}
+READ PASS {"kind": "candidate", "bits": 4831838208, "words": 4152, "elapsed": 0.2345772759999818, "hash": "70dbc1f09ed9cfc297b5c132310e5b86b00c46d51cb055533ec51493083cba22", "base_alloc": 226148352}
+READ PASS {"kind": "reference", "bits": 4831838208, "words": 4152, "elapsed": 0.9461144340002647, "hash": "70dbc1f09ed9cfc297b5c132310e5b86b00c46d51cb055533ec51493083cba22", "base_alloc": 226148352}
