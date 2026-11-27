@@ -1,0 +1,2 @@
+mixed 4 shards 16777216 bits, 8 opens 7 evictions, 508 ordered reads PASS
+all four full snapshots after reopen, duplicate backing and cross-shard batch rejection PASS
