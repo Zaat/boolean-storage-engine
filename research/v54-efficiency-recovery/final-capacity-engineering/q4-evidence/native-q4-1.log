@@ -1,0 +1,19 @@
+stage=init first=0 groups=1152 total=1152 workers=4 flips=4000 reads=48000 random=4096
+init profile=3 seed=d1b54a32d192ed03 block=4096 adaptive=6 bits=4831838208 frames=147456 length=215009049 padded=215517312 index=1179680 base_alloc=216698880 modes=0,0,0,0,0,0,147456 seconds=1.042531 encode_check=2.724660
+PASS stage=init base_alloc=216698880 pool_alloc=4096 rss_KiB=95240
+stage=mutate first=0 groups=1152 total=1152 workers=4 flips=4000 reads=48000 random=4096
+mutate seconds=0.483520 direct=0 records=3999 base_read=5729918 base_write=0 pool_alloc=65536
+PASS stage=mutate base_alloc=216698880 pool_alloc=65536 rss_KiB=95240
+stage=scan0 first=0 groups=1152 total=1152 workers=4 flips=4000 reads=48000 random=4096
+verify inv=0 seconds=0.644298 point_worker_seconds=0.006412 submitted_read=215517312 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=0 seconds=0.562652 reads=4096 submitted_read=5969216 errors=0
+PASS stage=scan0 base_alloc=216698880 pool_alloc=65536 rss_KiB=95240
+stage=invert first=0 groups=1152 total=1152 workers=4 flips=4000 reads=48000 random=4096
+invert seconds=0.435063 submitted_write=215517312
+PASS stage=invert base_alloc=216698880 pool_alloc=65536 rss_KiB=95240
+stage=scan1 first=0 groups=1152 total=1152 workers=4 flips=4000 reads=48000 random=4096
+verify inv=1 seconds=0.665310 point_worker_seconds=0.005933 submitted_read=215517312 errors=0 read_errors=0 flips=4000 reads=52000
+random inv=1 seconds=0.578932 reads=4096 submitted_read=5969216 errors=0
+PASS stage=scan1 base_alloc=216698880 pool_alloc=65536 rss_KiB=95240
+QUAL PASS {"bits": 4831838208, "groups": 1152, "seed": 15111065706836454659, "mode": 6, "base_alloc": 216698880, "pool_alloc": 65536, "elapsed": 5.3993448140008695, "stages": {"init": 1.050811412999792, "mutate": 0.4943787620004514, "scan0": 1.6827048889999787, "invert": 0.44420328500018513, "scan1": 1.727107607999642}}
+RESOURCE {"command": ["python", "qualify_native54.py", "1152", "15111065706836454659", "6"], "exit": 0, "reason": "", "seconds": 6.2941237839995665, "samples": 125, "interval_s": 0.05, "cgroup_start": 602001408, "cgroup_peak_sampled": 755625984, "cgroup_end": 601718784, "process_tree_rss_peak_sampled": 97898496, "largest_process_rss_peak_sampled": 97898496, "child_maxrss_KiB": 95888, "disk_free_start": 31980662784, "disk_free_min_sampled": 31763890176, "tmpfs_free_start": 3118419968, "tmpfs_free_min_sampled": 3118419968, "disk_free_end": 31980658688, "tmpfs_free_end": 3118419968, "memory_events_delta": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}

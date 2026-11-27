@@ -1,0 +1,5 @@
+CHUNK RESUME PASS None 7 reopens 6 commits
+CHUNK RESUME PASS local:0:half-data 7 reopens 6 commits
+CHUNK RESUME PASS local:1:half-data 4 reopens 3 commits
+CHUNK RESUME PASS local:0:cursor-rename 6 reopens 5 commits
+RESOURCE {"command": ["python", "test_chunk_resume54.py"], "exit": 0, "reason": "", "seconds": 3.2938419279998925, "samples": 66, "interval_s": 0.05, "cgroup_start": 600903680, "cgroup_peak_sampled": 785305600, "cgroup_end": 600596480, "process_tree_rss_peak_sampled": 105496576, "largest_process_rss_peak_sampled": 105496576, "child_maxrss_KiB": 102792, "disk_free_start": 31978889216, "disk_free_min_sampled": 31961878528, "tmpfs_free_start": 3118419968, "tmpfs_free_min_sampled": 3101085696, "disk_free_end": 31978885120, "tmpfs_free_end": 3118419968, "memory_events_delta": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}

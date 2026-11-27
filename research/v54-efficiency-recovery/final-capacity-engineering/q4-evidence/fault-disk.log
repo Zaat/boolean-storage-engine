@@ -1,0 +1,15 @@
+/mnt/data redo-write PASS
+/mnt/data redo-sync PASS
+/mnt/data redo-rename PASS
+/mnt/data redo-dirsync PASS
+/mnt/data half-write PASS
+/mnt/data half-data PASS
+/mnt/data write PASS
+/mnt/data data-sync PASS
+/mnt/data cursor-write PASS
+/mnt/data cursor-sync PASS
+/mnt/data cursor-rename PASS
+/mnt/data cursor-dirsync PASS
+/mnt/data retire PASS
+/mnt/data retire-sync PASS
+RESOURCE {"command": ["python", "test_inversion54.py", "faults", "/mnt/data"], "exit": 0, "reason": "", "seconds": 10.088446681000278, "samples": 199, "interval_s": 0.05, "cgroup_start": 600809472, "cgroup_peak_sampled": 767426560, "cgroup_end": 600875008, "process_tree_rss_peak_sampled": 101920768, "largest_process_rss_peak_sampled": 101920768, "child_maxrss_KiB": 99440, "disk_free_start": 31980560384, "disk_free_min_sampled": 31980146688, "tmpfs_free_start": 3118419968, "tmpfs_free_min_sampled": 3118419968, "disk_free_end": 31980556288, "tmpfs_free_end": 3118419968, "memory_events_delta": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}

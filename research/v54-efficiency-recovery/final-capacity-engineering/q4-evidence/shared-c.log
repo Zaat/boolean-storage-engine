@@ -1,0 +1,6 @@
+global-complete-rename 32 MiB reserved, exact complement/reversal, cleanup release PASS
+barrier-removed-2 32 MiB reserved, exact complement/reversal, cleanup release PASS
+receipt-removed-0 32 MiB reserved, exact complement/reversal, cleanup release PASS
+barrier-removed-0 32 MiB reserved, exact complement/reversal, cleanup release PASS
+global-finish 32 MiB reserved, exact complement/reversal, cleanup release PASS
+RESOURCE {"command": ["python", "test_resource54.py", "cases", "10", "15"], "exit": 0, "reason": "", "seconds": 6.000924351999856, "samples": 119, "interval_s": 0.05, "cgroup_start": 597807104, "cgroup_peak_sampled": 790581248, "cgroup_end": 598142976, "process_tree_rss_peak_sampled": 107995136, "largest_process_rss_peak_sampled": 107995136, "child_maxrss_KiB": 152864, "disk_free_start": 31980040192, "disk_free_min_sampled": 31962914816, "tmpfs_free_start": 3118419968, "tmpfs_free_min_sampled": 3100602368, "disk_free_end": 31980036096, "tmpfs_free_end": 3118419968, "memory_events_delta": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}

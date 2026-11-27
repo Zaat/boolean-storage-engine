@@ -1,0 +1,1 @@
+cc -O3 -march=native -DBLOCK_SHIFT=12 -fopenmp -DG11_LUT src/planq4.c -lzstd -o planq4.tmp && mv planq4.tmp planq4
