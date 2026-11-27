@@ -1,0 +1,7 @@
+/mnt/data arena half-write PASS
+/mnt/data arena cursor-rename PASS
+/mnt/data arena retire PASS
+/mnt/data publish final-plan-rename PASS
+/mnt/data publish directory-rename PASS
+/mnt/data publish done-rename PASS
+/mnt/data publish finish PASS
