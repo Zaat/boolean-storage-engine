@@ -1,0 +1,187 @@
+"""Experimental single-shard physical inversion, exclusive cooperative owner.
+Only the barrier-aware packed API may access a store. No rollback, host reboot,
+external writer or global atomicity guarantee. ZSTD arena growth fails preflight.
+"""
+import base64, fcntl, os, pathlib, struct, subprocess, stat, uuid
+from relocate import wrap, unwrap, identity, write_at
+from session54 import atomic, cut, digest, syncdir, read_bounded, HDR, BASE_MAGIC
+from packed54 import Store, aligned, META_MAX
+
+MAX_JOURNAL=16<<20
+MAX_STATE=2<<20
+MAX_FRAMES=1024
+ARENA_BATCH=64
+MASK=(1<<64)-1
+HERE=pathlib.Path(__file__).resolve().parent
+
+def b64(b): return base64.b64encode(b).decode('ascii')
+def un64(s): return base64.b64decode(s,validate=True)
+def hashbytes(b): return digest(b).hex()
+def fileid(fd): return identity(os.fstat(fd))
+def stable(a): return a[:3]
+def samebytes(actual,before,after):
+    return len(actual)==len(before)==len(after) and (actual==before or actual==after or all(c==x or c==y for c,x,y in zip(actual,before,after)))
+
+class Inversion:
+    def __init__(self,root,planner=HERE/'invert54',worker=HERE/'reloc54',frames=MAX_FRAMES):
+        self.root=pathlib.Path(root).resolve(strict=True)
+        self.planner=pathlib.Path(planner).resolve(strict=True);self.worker=pathlib.Path(worker).resolve(strict=True)
+        if type(frames)!=int or not 1<=frames<=MAX_FRAMES: raise ValueError('chunk frames')
+        self.frames=frames; self.lock=self.fd=self.afd=None
+        self.statepath=self.root/'inversion';self.redo=self.root/'inversion-redo';self.meta=self.root/'directory'
+        self.maxjournal=0;self.submitted=0;self.chunks=0
+        try:
+            self.lock=os.open(self.root/'lock',os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600)
+            fcntl.flock(self.lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            self.fd=os.open(self.root/'base',os.O_RDWR|os.O_NOFOLLOW);self.afd=os.open(self.root/'arena',os.O_RDWR|os.O_NOFOLLOW)
+            if not all(stat.S_ISREG(os.fstat(f).st_mode) for f in (self.fd,self.afd)): raise ValueError('backing type')
+            self.magic,self.bits,block,self.count=HDR.unpack(os.pread(self.fd,32,0));self.iw=16 if self.magic==BASE_MAGIC[0] else 8
+            if self.magic not in BASE_MAGIC or block!=4096 or not 0<self.bits<=8000*4194304 or self.bits%4194304 or self.count!=self.bits//32768:raise ValueError('header')
+            if (self.root/'redo').exists():raise ValueError('recover packed redo before inversion')
+            if self.redo.exists() and not self.statepath.exists():raise ValueError('orphan inversion redo')
+        except BaseException:self.close();raise
+    def close(self):
+        for k in ('afd','fd','lock'):
+            f=getattr(self,k)
+            if f is not None:os.close(f);setattr(self,k,None)
+    def __enter__(self):return self
+    def __exit__(self,*a):self.close()
+    def guard(self):
+        fs=os.statvfs(self.root)
+        if fs.f_bavail*fs.f_frsize<(1<<30)+3*MAX_JOURNAL:raise RuntimeError('inversion filesystem reserve')
+        cg=pathlib.Path('/sys/fs/cgroup');lim=(cg/'memory.max').read_text().strip()
+        if lim!='max' and int(lim)-int((cg/'memory.current').read_text())<(512<<20)+8*MAX_JOURNAL:raise RuntimeError('inversion memory reserve')
+    def state(self):return unwrap(read_bounded(self.statepath,MAX_STATE))
+    def directory(self):return unwrap(read_bounded(self.meta,META_MAX))
+    def validate_state(self,s):
+        if (s['v']!=1 or s['bits']!=self.bits or s['count']!=self.count or s['magic']!=self.magic or
+            stable(s['base'])!=stable(fileid(self.fd)) or stable(s['arena'])!=stable(fileid(self.afd)) or
+            s['phase'] not in ('base','arena','publish','done') or type(s['cursor'])!=int or
+            not 0<=s['cursor']<=(self.count if s['phase']=='base' else len(s['map']) if s['phase']=='arena' else 0) or
+            len(s['map'])>4096 or len(s['oldmap'])!=len(s['map'])):raise ValueError('inversion state')
+        if not isinstance(s['op'],str) or len(s['op'])!=32:raise ValueError('operation id')
+        if s['phase']!='done' and s['phase']!='publish' and hashbytes(read_bounded(self.meta,META_MAX))!=s['directory']:raise ValueError('directory changed')
+        for f,name in ((self.fd,'base'),(self.afd,'arena')):
+            if stable(fileid(f))!=stable(identity((self.root/name).stat(follow_symlinks=False))):raise ValueError('backing replaced')
+    def clean(self,s):
+        self.validate_state(s)
+        if s['base']!=fileid(self.fd) or s['arena']!=fileid(self.afd):raise ValueError('backing changed outside journal')
+    def plan(self,first):
+        p=subprocess.run([self.planner,str(self.fd),str(first),str(self.frames)],pass_fds=(self.fd,),stdout=subprocess.PIPE,check=True).stdout
+        a,n,io,ni,off,nd=struct.unpack_from('<6Q',p)
+        if a!=first or not 0<n<=self.frames or a+n>self.count or io!=32+a*self.iw or ni!=n*self.iw or off<32+self.count*self.iw or not 0<nd<=4<<20 or off+nd>os.fstat(self.fd).st_size or len(p)!=48+2*(ni+nd):raise ValueError('planner output')
+        x=48;ix=p[x:x+ni];nx=p[x+ni:x+2*ni];x+=2*ni
+        return n,[(io,ix,nx),(off,p[x:x+nd],p[x+nd:])]
+    def arena_plan(self,v):
+        i,o,mode,n,h=v;cap=aligned(n);b=os.pread(self.afd,cap,o)
+        if len(b)!=cap or hashbytes(b[:n])!=h or any(b[n:]):raise ValueError('arena integrity')
+        p=subprocess.run([self.planner,'extent'],input=struct.pack('<3I',mode,n,cap)+b,stdout=subprocess.PIPE,check=True).stdout
+        nn=struct.unpack_from('<I',p)[0];a=p[4:]
+        if len(a)!=cap or not 0<nn<=cap or any(a[nn:]):raise ValueError('arena inverse plan')
+        # Directory's aligned length is the allocation geometry. A change in
+        # aligned length would require new allocator semantics; fail preflight.
+        if aligned(nn)!=cap:raise ValueError('arena inverse changes extent geometry')
+        return [i,o,mode,nn,hashbytes(a[:nn])],(o,b,a)
+    def start(self,wanted=''):
+        if self.statepath.exists():raise ValueError('inversion already pending')
+        self.guard();raw=read_bounded(self.meta,META_MAX);m=unwrap(raw)
+        # Reuse packed validation with the same descriptors, not a second lock.
+        v=Store.__new__(Store);v.fd=self.fd;v.afd=self.afd;v.id=fileid(self.fd);v.bits=self.bits;v.count=self.count;v.maxmode=4 if self.magic==BASE_MAGIC[0] else 5;v.m=m
+        mp,_=v.validate(m);v.check_slots(mp)
+        baseid=fileid(self.fd);arenaid=fileid(self.afd)
+        # Read-only preflight: every chunk and every live extent must fit.
+        cursor=0
+        while cursor<self.count:
+            n,_=self.plan(cursor);cursor+=n
+        for item in m['map']:self.arena_plan(item)
+        if baseid!=fileid(self.fd) or arenaid!=fileid(self.afd) or raw!=read_bounded(self.meta,META_MAX):raise ValueError('preflight changed')
+        s={'v':1,'op':uuid.uuid4().hex,'bits':self.bits,'magic':self.magic,'count':self.count,'base':baseid,'arena':arenaid,'phase':'base','cursor':0,'directory':hashbytes(raw),'oldmap':m['map'],'map':m['map']}
+        atomic(self.statepath,wrap(s),wanted,'intent')
+    def commit(self,s,phase,cursor,mp,records,wanted):
+        self.clean(s);self.guard()
+        j={'op':s['op'],'before':hashbytes(wrap(s)),'phase':s['phase'],'cursor':s['cursor'],'next_phase':phase,'next_cursor':cursor,'map':mp,'writes':[[o,b64(b),b64(a)] for o,b,a in records]}
+        data=wrap(j)
+        if len(data)>MAX_JOURNAL:raise ValueError('journal bound')
+        self.maxjournal=max(self.maxjournal,len(data));atomic(self.redo,data,wanted,'redo');self.replay(wanted)
+    def replay(self,wanted=''):
+        if not self.redo.exists():return
+        s=self.state();self.validate_state(s);j=unwrap(read_bounded(self.redo,MAX_JOURNAL))
+        if j['op']!=s['op'] or j['phase'] not in ('base','arena'):raise ValueError('redo identity')
+        before=hashbytes(wrap(s))==j['before'];after=(s['phase'],s['cursor'],s['map'])==(j['next_phase'],j['next_cursor'],j['map'])
+        if not before and not after:raise ValueError('stale inversion redo')
+        if before and (s['phase'],s['cursor'])!=(j['phase'],j['cursor']):raise ValueError('cursor mismatch')
+        f=self.fd if j['phase']=='base' else self.afd;size=os.fstat(f).st_size;records=[]
+        for o,b,a in j['writes']:
+            b,a=un64(b),un64(a)
+            if type(o)!=int or o<0 or not 0<len(b)==len(a) or o+len(b)>size:raise ValueError('write bounds')
+            actual=os.pread(f,len(b),o)
+            if (after and actual!=a) or (before and not samebytes(actual,b,a)):raise ValueError('unexpected physical bytes')
+            records.append((o,b,a))
+        # Derive legal write ranges from fixed index geometry and original map.
+        if j['phase']=='base':
+            first=j['cursor'];stop=self.count if j['next_phase']=='arena' else j['next_cursor']
+            if j['next_phase'] not in ('base','arena') or not 0<=first<stop<=self.count or stop-first>MAX_FRAMES or len(records)!=2 or (j['next_phase']=='arena' and j['next_cursor']!=0):raise ValueError('base transition')
+            io,ib,ia=records[0];off,db,da=records[1]
+            if io!=32+first*self.iw or len(ib)!=(stop-first)*self.iw or off<32+self.count*self.iw or len(db)>4<<20 or j['map']!=s['map']:raise ValueError('base ranges')
+            for index in (ib,ia):
+                at=off
+                for k in range(0,len(index),self.iw):
+                    if self.iw==8:
+                        pos,meta=struct.unpack_from('<II',index,k);n=meta&8191;cap=((meta>>13)&1023)*8;mode=(meta>>23)&7
+                        if meta>>26:raise ValueError('index bits')
+                    else:
+                        pos,meta,cap=struct.unpack_from('<QII',index,k);n=meta&0xffffff;mode=meta>>24
+                    if pos!=at or not 0<n<=cap<=4112 or cap%8 or mode>(5 if self.iw==8 else 4):raise ValueError('index geometry')
+                    at+=cap
+                if at!=off+len(db):raise ValueError('data span')
+        else:
+            first=j['cursor'];stop=len(s['oldmap']) if j['next_phase']=='publish' else j['next_cursor']
+            if j['next_phase'] not in ('arena','publish') or not 0<=first<stop<=len(s['oldmap']) or stop-first>ARENA_BATCH or len(records)!=stop-first or (j['next_phase']=='publish' and j['next_cursor']!=0):raise ValueError('arena transition')
+            if len(j['map'])!=len(s['oldmap']) or j['map'][:first]!=s['map'][:first] or j['map'][stop:]!=s['map'][stop:]:raise ValueError('arena map range')
+            for k,(o,b,a) in enumerate(records,first):
+                i,pos,mode,n,h=s['oldmap'][k];ni,np,nm,nn,nh=j['map'][k]
+                if (i,pos,mode)!=(ni,np,nm) or o!=pos or len(b)!=aligned(n) or aligned(nn)!=len(a) or hashbytes(b[:n])!=h or hashbytes(a[:nn])!=nh or any(a[nn:]):raise ValueError('arena record')
+        if before:
+            # The other file cannot have changed during this transaction.
+            other=self.afd if f==self.fd else self.fd;key='arena' if f==self.fd else 'base'
+            if fileid(other)!=s[key]:raise ValueError('unrelated backing changed')
+            for k,(o,b,a) in enumerate(records):
+                mid=len(a)//2;write_at(f,a[:mid],o);cut('half-write',wanted)
+                if j['phase']=='base' and k==1:cut('half-data',wanted)
+                write_at(f,a[mid:],o+mid);cut('write',wanted);self.submitted+=len(a)
+            os.fdatasync(f);cut('data-sync',wanted)
+            ns=dict(s,phase=j['next_phase'],cursor=j['next_cursor'],map=j['map'],base=fileid(self.fd),arena=fileid(self.afd))
+            atomic(self.statepath,wrap(ns),wanted,'cursor');self.chunks+=1
+        else:self.clean(s)
+        self.redo.unlink();cut('retire',wanted);syncdir(self.root);cut('retire-sync',wanted)
+    def run(self,wanted='',max_chunks=None):
+        if not self.statepath.exists():return False  # resume never begins a new inversion
+        self.replay(wanted)
+        completed=0
+        while True:
+            s=self.state();self.clean(s);phase=s['phase'];cur=s['cursor']
+            if phase=='base':
+                n,r=self.plan(cur);end=cur+n;self.commit(s,'arena' if end==self.count else 'base',0 if end==self.count else end,s['map'],r,wanted)
+            elif phase=='arena':
+                if cur==len(s['oldmap']):atomic(self.statepath,wrap(dict(s,phase='publish',cursor=0)),wanted,'phase');continue
+                stop=min(cur+ARENA_BATCH,len(s['oldmap']));mp=list(s['map']);r=[]
+                for k in range(cur,stop):mp[k],rec=self.arena_plan(s['oldmap'][k]);r.append(rec)
+                self.commit(s,'publish' if stop==len(mp) else 'arena',0 if stop==len(mp) else stop,mp,r,wanted)
+            elif phase=='publish':
+                raw=read_bounded(self.meta,META_MAX);m=unwrap(raw)
+                # Old directory is authoritative only before final publication.
+                # Persist exact after directory in state before writing it.
+                if 'final' not in s:
+                    if hashbytes(raw)!=s['directory']:raise ValueError('directory mismatch')
+                    final=dict(m,base=fileid(self.fd),map=s['map'],pool=[[w,v^MASK] for w,v in m['pool']],epoch=m['epoch']+1)
+                    s=dict(s,final=final);atomic(self.statepath,wrap(s),wanted,'final-plan')
+                new=wrap(s['final'])
+                if raw!=new:
+                    if hashbytes(raw)!=s['directory']:raise ValueError('unexpected directory')
+                    atomic(self.meta,new,wanted,'directory')
+                atomic(self.statepath,wrap(dict(s,phase='done')),wanted,'done');continue
+            else:
+                if read_bounded(self.meta,META_MAX)!=wrap(s['final']):raise ValueError('final directory mismatch')
+                self.statepath.unlink();cut('finish',wanted);syncdir(self.root);return True
+            completed+=1
+            if max_chunks is not None and completed>=max_chunks:return False
