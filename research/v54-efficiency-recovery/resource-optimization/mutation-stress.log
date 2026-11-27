@@ -1,0 +1,17 @@
+pass 1 ops 65536 pool 8192 arena 225280
+pass 2 ops 131072 pool 8192 arena 36864
+pass 3 ops 196608 pool 8192 arena 225280
+pass 4 ops 262144 pool 8192 arena 36864
+pass 5 ops 327680 pool 8192 arena 225280
+pass 6 ops 393216 pool 8192 arena 36864
+pass 7 ops 458752 pool 8192 arena 225280
+pass 8 ops 524288 pool 8192 arena 36864
+pass 9 ops 589824 pool 8192 arena 225280
+pass 10 ops 655360 pool 8192 arena 40960
+pass 11 ops 720896 pool 8192 arena 225280
+pass 12 ops 786432 pool 8192 arena 36864
+pass 13 ops 851968 pool 8192 arena 225280
+pass 14 ops 917504 pool 8192 arena 40960
+pass 15 ops 983040 pool 8192 arena 225280
+pass 16 ops 1048576 pool 8192 arena 36864
+STRESS PASS {"ops": 1048576, "words": 65536, "maintenance_commits": 128, "peak_pool": 8192, "arena_highwater": 258048, "final_alloc": 401408, "elapsed": 12.327887895000003}

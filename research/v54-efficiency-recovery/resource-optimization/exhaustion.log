@@ -1,0 +1,3 @@
+production admission rejected actual 32 MiB filesystem; test-only guard override below
+before-marker actual ENOSPC, barrier retained, exact resume after freeing filler PASS
+after-marker actual ENOSPC, barrier retained, exact resume after freeing filler PASS

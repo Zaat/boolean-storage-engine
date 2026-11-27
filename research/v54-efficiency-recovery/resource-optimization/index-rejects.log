@@ -1,0 +1,6 @@
+reserved-bits 4 reader/planner binaries rejected before readiness PASS
+overlap 4 reader/planner binaries rejected before readiness PASS
+zero-length 4 reader/planner binaries rejected before readiness PASS
+bad-mode 4 reader/planner binaries rejected before readiness PASS
+truncated-index 4 reader/planner binaries rejected before readiness PASS
+trailing 4 reader/planner binaries rejected before readiness PASS
