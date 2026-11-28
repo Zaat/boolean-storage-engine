@@ -1,0 +1,549 @@
+{
+  "disk_available": 31980892160,
+  "tmpfs_available": 3118419968,
+  "memory_limit": 4294967296,
+  "memory_current": 634716160,
+  "operating_assumption": 1153433600,
+  "hard_disk": 1073741824,
+  "hard_ram": 536870912,
+  "hard_tmpfs": 536870912,
+  "extra_each": 134217728,
+  "filesystem_slop_per_shard": 65536,
+  "source_files": {
+    "q4-evidence/q4-range-000000.csv": "501d92c6db93bc8db724d4198dda1c9f623b572ab06b4f67385e746bf5e983c4",
+    "q4-evidence/q4-range-012000.csv": "b88325650499a9ed80b37b09b8c66439cb2c66901eca07f7a5176d70f6e7b529",
+    "q4-evidence/q4-range-024000.csv": "edccefdd7399abc6e628af4733f18fb50de32c8bbc544942b4b04e276bed690f",
+    "q4-evidence/q4-range-036000.csv": "673cb9f4ffe73b42528be833df03e479d5a5c9155448d77b41617624b9f2f8fa",
+    "q4-evidence/q4-range-048000.csv": "8f0dcb28a40bfc34512155391547ea6a768d68a8297ebb715add346ade5a7295",
+    "q4-evidence/q4-range-060000.csv": "5268edfa8f345c32179e4fab3349bcf6b0fffa700e84f4ef86d3eeb395bbce3f",
+    "q4-evidence/q4-range-072000.csv": "5f2fac29428cf91f0bb991b33914a1273ae7d0e2ce149d547dcff73d229f9a31",
+    "q4-evidence/q4-range-084000.csv": "8e1fde386bf7d08719590d0b5817935884aea64af126d9c7ed2224fe7ba2815b",
+    "q4-evidence/q4-range-096000.csv": "cd960565af2f7f598f5890356c818dce294c48b21ce337920acc84398c8ffce3",
+    "q4-evidence/q4-range-108000.csv": "16bd0c6e6222e16e537fdffcd3dba152802bf57614ef2b556a5ec39cf38b17bf",
+    "q4-evidence/q4-range-120000.csv": "614d9216142ffbfbe443762d0aac85cb3f1aef0e3ce0f0b175b5a1981c1ec11f",
+    "q4-evidence/q4-range-132000.csv": "7c2cb0e0bf923c70cdced5230f94c57292d196dea9b78bd2d48ef3b0bcf7cc1a",
+    "q4-evidence/q4-range-144000.csv": "31cc308c4c0be148e6e2dc48f961c932d315e511e66c8b9836023e688b7da8be",
+    "q4-evidence/q4-range-156000.csv": "a2d6860e8a2c5013d762a5ecb72cc2e2e29621b83db5519597d0ceff8a13a2b8",
+    "q4-evidence/q4-range-168000.csv": "99227adf7bbe08e8b15d7105e46628310351c1da578c3f65c1aa0225231fc01f"
+  },
+  "balanced": [
+    {
+      "target": 710000000000,
+      "extra_disk": 268435456,
+      "mode": 6,
+      "policy": "unified-tier-aware",
+      "bits": 710003392512,
+      "groups": 169278,
+      "padded_index": 31842156640,
+      "disk_shards": 21,
+      "ram_shards": 2,
+      "disk_backing_allowance": 30371139584,
+      "ram_backing_allowance": 1546428416,
+      "disk_margin": 268537856,
+      "tmpfs_margin": 808620032,
+      "cgroup_margin": 702672896,
+      "modeled_go": true,
+      "shards": [
+        {
+          "first": 0,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504826952,
+          "base_rounded": 1504829440,
+          "allowance": 1508106240
+        },
+        {
+          "first": 8000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504833384,
+          "base_rounded": 1504833536,
+          "allowance": 1508110336
+        },
+        {
+          "first": 16000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504866280,
+          "base_rounded": 1504866304,
+          "allowance": 1508143104
+        },
+        {
+          "first": 24000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504838984,
+          "base_rounded": 1504841728,
+          "allowance": 1508118528
+        },
+        {
+          "first": 32000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504846144,
+          "base_rounded": 1504849920,
+          "allowance": 1508126720
+        },
+        {
+          "first": 40000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504827680,
+          "base_rounded": 1504829440,
+          "allowance": 1508106240
+        },
+        {
+          "first": 48000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504860072,
+          "base_rounded": 1504862208,
+          "allowance": 1508139008
+        },
+        {
+          "first": 56000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504867640,
+          "base_rounded": 1504870400,
+          "allowance": 1508147200
+        },
+        {
+          "first": 64000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504809520,
+          "base_rounded": 1504813056,
+          "allowance": 1508089856
+        },
+        {
+          "first": 72000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504874688,
+          "base_rounded": 1504878592,
+          "allowance": 1508155392
+        },
+        {
+          "first": 80000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504803912,
+          "base_rounded": 1504804864,
+          "allowance": 1508081664
+        },
+        {
+          "first": 88000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504855248,
+          "base_rounded": 1504858112,
+          "allowance": 1508134912
+        },
+        {
+          "first": 96000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504853064,
+          "base_rounded": 1504854016,
+          "allowance": 1508130816
+        },
+        {
+          "first": 104000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504837208,
+          "base_rounded": 1504837632,
+          "allowance": 1508114432
+        },
+        {
+          "first": 112000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504869128,
+          "base_rounded": 1504870400,
+          "allowance": 1508147200
+        },
+        {
+          "first": 120000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504847208,
+          "base_rounded": 1504849920,
+          "allowance": 1508126720
+        },
+        {
+          "first": 128000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504837552,
+          "base_rounded": 1504837632,
+          "allowance": 1508114432
+        },
+        {
+          "first": 136000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504812352,
+          "base_rounded": 1504813056,
+          "allowance": 1508089856
+        },
+        {
+          "first": 144000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504870240,
+          "base_rounded": 1504870400,
+          "allowance": 1508147200
+        },
+        {
+          "first": 152000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504838776,
+          "base_rounded": 1504841728,
+          "allowance": 1508118528
+        },
+        {
+          "first": 160000,
+          "groups": 1092,
+          "tier": "disk",
+          "bits": 4580179968,
+          "base_length": 205412496,
+          "base_rounded": 205414400,
+          "allowance": 208691200
+        },
+        {
+          "first": 161092,
+          "groups": 8000,
+          "tier": "ram",
+          "bits": 33554432000,
+          "base_length": 1504883680,
+          "base_rounded": 1504886784,
+          "allowance": 1508163584
+        },
+        {
+          "first": 169092,
+          "groups": 186,
+          "tier": "ram",
+          "bits": 780140544,
+          "base_length": 34985168,
+          "base_rounded": 34988032,
+          "allowance": 38264832
+        }
+      ]
+    },
+    {
+      "target": 715000000000,
+      "extra_disk": 268435456,
+      "mode": 6,
+      "policy": "unified-tier-aware",
+      "bits": 715003002880,
+      "groups": 170470,
+      "padded_index": 32066382800,
+      "disk_shards": 21,
+      "ram_shards": 2,
+      "disk_backing_allowance": 30371139584,
+      "ram_backing_allowance": 1770655744,
+      "disk_margin": 268537856,
+      "tmpfs_margin": 584392704,
+      "cgroup_margin": 478445568,
+      "modeled_go": true,
+      "shards": [
+        {
+          "first": 0,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504826952,
+          "base_rounded": 1504829440,
+          "allowance": 1508106240
+        },
+        {
+          "first": 8000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504833384,
+          "base_rounded": 1504833536,
+          "allowance": 1508110336
+        },
+        {
+          "first": 16000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504866280,
+          "base_rounded": 1504866304,
+          "allowance": 1508143104
+        },
+        {
+          "first": 24000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504838984,
+          "base_rounded": 1504841728,
+          "allowance": 1508118528
+        },
+        {
+          "first": 32000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504846144,
+          "base_rounded": 1504849920,
+          "allowance": 1508126720
+        },
+        {
+          "first": 40000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504827680,
+          "base_rounded": 1504829440,
+          "allowance": 1508106240
+        },
+        {
+          "first": 48000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504860072,
+          "base_rounded": 1504862208,
+          "allowance": 1508139008
+        },
+        {
+          "first": 56000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504867640,
+          "base_rounded": 1504870400,
+          "allowance": 1508147200
+        },
+        {
+          "first": 64000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504809520,
+          "base_rounded": 1504813056,
+          "allowance": 1508089856
+        },
+        {
+          "first": 72000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504874688,
+          "base_rounded": 1504878592,
+          "allowance": 1508155392
+        },
+        {
+          "first": 80000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504803912,
+          "base_rounded": 1504804864,
+          "allowance": 1508081664
+        },
+        {
+          "first": 88000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504855248,
+          "base_rounded": 1504858112,
+          "allowance": 1508134912
+        },
+        {
+          "first": 96000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504853064,
+          "base_rounded": 1504854016,
+          "allowance": 1508130816
+        },
+        {
+          "first": 104000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504837208,
+          "base_rounded": 1504837632,
+          "allowance": 1508114432
+        },
+        {
+          "first": 112000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504869128,
+          "base_rounded": 1504870400,
+          "allowance": 1508147200
+        },
+        {
+          "first": 120000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504847208,
+          "base_rounded": 1504849920,
+          "allowance": 1508126720
+        },
+        {
+          "first": 128000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504837552,
+          "base_rounded": 1504837632,
+          "allowance": 1508114432
+        },
+        {
+          "first": 136000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504812352,
+          "base_rounded": 1504813056,
+          "allowance": 1508089856
+        },
+        {
+          "first": 144000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504870240,
+          "base_rounded": 1504870400,
+          "allowance": 1508147200
+        },
+        {
+          "first": 152000,
+          "groups": 8000,
+          "tier": "disk",
+          "bits": 33554432000,
+          "base_length": 1504838776,
+          "base_rounded": 1504841728,
+          "allowance": 1508118528
+        },
+        {
+          "first": 160000,
+          "groups": 1092,
+          "tier": "disk",
+          "bits": 4580179968,
+          "base_length": 205412496,
+          "base_rounded": 205414400,
+          "allowance": 208691200
+        },
+        {
+          "first": 161092,
+          "groups": 8000,
+          "tier": "ram",
+          "bits": 33554432000,
+          "base_length": 1504883680,
+          "base_rounded": 1504886784,
+          "allowance": 1508163584
+        },
+        {
+          "first": 169092,
+          "groups": 1378,
+          "tier": "ram",
+          "bits": 5779750912,
+          "base_length": 259211328,
+          "base_rounded": 259215360,
+          "allowance": 262492160
+        }
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "target": 710000000000,
+      "mode": 5,
+      "policy": "unified-tier-aware",
+      "bits": 710003392512,
+      "groups": 169278,
+      "padded_index": 33229702416,
+      "disk_shards": 20,
+      "ram_shards": 2,
+      "disk_backing_allowance": 30641635328,
+      "ram_backing_allowance": 2660208640,
+      "disk_margin": 143360,
+      "tmpfs_margin": -305160192,
+      "cgroup_margin": -409006080,
+      "modeled_go": false
+    },
+    {
+      "target": 715000000000,
+      "mode": 5,
+      "policy": "unified-tier-aware",
+      "bits": 715003002880,
+      "groups": 170470,
+      "padded_index": 33463699672,
+      "disk_shards": 20,
+      "ram_shards": 2,
+      "disk_backing_allowance": 30641635328,
+      "ram_backing_allowance": 2894204928,
+      "disk_margin": 143360,
+      "tmpfs_margin": -539156480,
+      "cgroup_margin": -643002368,
+      "modeled_go": false
+    },
+    {
+      "target": 710000000000,
+      "mode": 6,
+      "policy": "unified-tier-aware",
+      "bits": 710003392512,
+      "groups": 169278,
+      "padded_index": 31842156640,
+      "disk_shards": 21,
+      "ram_shards": 1,
+      "disk_backing_allowance": 30639562752,
+      "ram_backing_allowance": 1274724352,
+      "disk_margin": 114688,
+      "tmpfs_margin": 1082425344,
+      "cgroup_margin": 976478208,
+      "modeled_go": true
+    },
+    {
+      "target": 715000000000,
+      "mode": 6,
+      "policy": "unified-tier-aware",
+      "bits": 715003002880,
+      "groups": 170470,
+      "padded_index": 32066382800,
+      "disk_shards": 21,
+      "ram_shards": 1,
+      "disk_backing_allowance": 30639562752,
+      "ram_backing_allowance": 1498951680,
+      "disk_margin": 114688,
+      "tmpfs_margin": 858198016,
+      "cgroup_margin": 752250880,
+      "modeled_go": true
+    }
+  ]
+}

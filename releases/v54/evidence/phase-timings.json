@@ -1,0 +1,25 @@
+{
+  "seconds": {
+    "finish": 2.4803615499986336,
+    "init": 158.84143326299818,
+    "invert": 683.5799118780069,
+    "mutate": 3.485961723999935,
+    "preflight": 134.84366411799965,
+    "scan0": 109.25922848499977,
+    "scan1": 105.99019626199879,
+    "start": 0.7094270809993759
+  },
+  "counts": {
+    "finish": 1,
+    "init": 23,
+    "invert": 84,
+    "mutate": 1,
+    "preflight": 23,
+    "scan0": 23,
+    "scan1": 23,
+    "start": 1
+  },
+  "sample_interval_seconds": 0.05,
+  "raw_evidence_files": 719,
+  "raw_evidence_json_sha256": "f4756b6cfbe2d2dd2064320658de766c0fc65ede4cbee98fb99d09169cb180b1"
+}

@@ -1,0 +1,6 @@
+stage=scan1 first=0 groups=8000 total=170470 workers=4 flips=175 reads=2276 random=204
+verify inv=1 seconds=4.264021 point_worker_seconds=0.030536 submitted_read=1496634920 errors=0 read_errors=0 flips=175 reads=2451
+random inv=1 seconds=0.029713 reads=204 submitted_read=297505 errors=0
+PASS stage=scan1 base_alloc=1504833536 pool_alloc=4096 rss_KiB=100748
+RUN STAGE PASS scan1-00
+RESOURCE {"command": ["/opt/pyvenv/bin/python", "/mnt/data/v54-final-cap/full_run54.py", "v54-q4-715-a", "execute", "scan1-00"], "exit": 0, "reason": "", "seconds": 5.182567986999857, "samples": 103, "interval_s": 0.05, "cgroup_start": 2398461952, "cgroup_peak_sampled": 2614222848, "cgroup_end": 2398298112, "process_tree_rss_peak_sampled": 103559168, "largest_process_rss_peak_sampled": 103559168, "child_maxrss_KiB": 100876, "disk_free_start": 1660538880, "disk_free_min_sampled": 1660534784, "tmpfs_free_start": 1328873472, "tmpfs_free_min_sampled": 1328873472, "disk_free_end": 1660534784, "tmpfs_free_end": 1328873472, "memory_events_delta": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}

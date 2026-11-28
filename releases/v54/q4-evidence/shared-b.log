@@ -1,0 +1,6 @@
+local:2:half-data 32 MiB reserved, exact complement/reversal, cleanup release PASS
+local:2:cursor-rename 32 MiB reserved, exact complement/reversal, cleanup release PASS
+local:2:retire 32 MiB reserved, exact complement/reversal, cleanup release PASS
+shard-done-2 32 MiB reserved, exact complement/reversal, cleanup release PASS
+local:3:half-data 32 MiB reserved, exact complement/reversal, cleanup release PASS
+RESOURCE {"command": ["python", "test_resource54.py", "cases", "5", "10"], "exit": 0, "reason": "", "seconds": 6.391708109999854, "samples": 127, "interval_s": 0.05, "cgroup_start": 598138880, "cgroup_peak_sampled": 791126016, "cgroup_end": 598224896, "process_tree_rss_peak_sampled": 108007424, "largest_process_rss_peak_sampled": 108007424, "child_maxrss_KiB": 105356, "disk_free_start": 31980044288, "disk_free_min_sampled": 31962918912, "tmpfs_free_start": 3118419968, "tmpfs_free_min_sampled": 3100602368, "disk_free_end": 31980040192, "tmpfs_free_end": 3118419968, "memory_events_delta": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}

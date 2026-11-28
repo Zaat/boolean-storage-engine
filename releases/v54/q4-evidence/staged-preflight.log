@@ -1,0 +1,7 @@
+STAGED PREFLIGHT PASS None 4 resume slices
+STAGED PREFLIGHT PASS preflight-cursor-write 4 resume slices
+STAGED PREFLIGHT PASS preflight-cursor-rename 3 resume slices
+STAGED PREFLIGHT PASS preflight-shard-2 1 resume slices
+STAGED PREFLIGHT PASS preflight-complete-rename 1 resume slices
+STAGED PREFLIGHT stale mutation rejected; safe cancellation and fresh start PASS
+RESOURCE {"command": ["python", "test_staged_preflight54.py"], "exit": 0, "reason": "", "seconds": 6.254475918000026, "samples": 124, "interval_s": 0.05, "cgroup_start": 594284544, "cgroup_peak_sampled": 783917056, "cgroup_end": 594595840, "process_tree_rss_peak_sampled": 107294720, "largest_process_rss_peak_sampled": 107294720, "child_maxrss_KiB": 104596, "disk_free_start": 31979921408, "disk_free_min_sampled": 31962796032, "tmpfs_free_start": 3118419968, "tmpfs_free_min_sampled": 3100602368, "disk_free_end": 31979917312, "tmpfs_free_end": 3118419968, "memory_events_delta": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}
