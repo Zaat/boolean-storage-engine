@@ -63,6 +63,13 @@
       "approved_for_tag": true,
       "runtime_verified": true,
       "verification": "Owner approved V53 milestone promotion; PR #14. Archived Linux B2b seed 0 full run: 700,004,171,776 simultaneous physically stored bits across 22 shards; 110/110 stages, 4,000 mutation requests, 48,000 sampled reads plus 4,096 extra per orientation, both complete scans and physical inversion; zero verification errors or new OOM/max events. 33,234,812,928 allocated bytes. 254 SHA-256 archive entries; release-root checksum verification required by tag publisher. Original B1 unchanged; RAM volatile. No new GitHub runtime claim."
+    },
+    {
+      "version": "v54",
+      "commit": "17f9aca5ce3be40ba2428aaf2a65456031574b43",
+      "approved_for_tag": true,
+      "runtime_verified": true,
+      "verification": "Owner approved V54 qualification and usual GitHub publication; PR #15. Linux B2b seed 0: 715,003,002,880 simultaneous physically stored bits, 23 shards, 179/179 stages, 46 full scans, 4,000 flips, 48,000 sampled and 4,096 additional reads per orientation, 21,309 recoverable physical inversion commits; zero verification errors or new max/OOM events. 32,100,339,712 bytes actual backing. 182 SHA-256 archive entries; 719 raw evidence files and 179 receipts restored and verified. Fresh archive build passed. Original B1 unchanged; payload lost on later sandbox reset; no power-loss durability or native-speed recovery claim."
     }
   ]
 }
