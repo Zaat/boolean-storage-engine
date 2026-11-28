@@ -1,0 +1,6 @@
+stage=scan1 first=0 groups=4096 total=16096 workers=4 flips=1015 reads=12410 random=996
+verify inv=1 seconds=2.428531 point_worker_seconds=0.017094 submitted_read=766302752 errors=0 read_errors=0 flips=1015 reads=13425
+random inv=1 seconds=0.157710 reads=996 submitted_read=1452514 errors=0
+PASS stage=scan1 base_alloc=770502656 pool_alloc=16384 rss_KiB=100252
+HELD SCAN PASS scan1 0
+RESOURCE {"command": ["python", "qualify_held_q4.py", "scan", "scan1", "0"], "exit": 0, "reason": "", "seconds": 3.882012460000624, "samples": 77, "interval_s": 0.05, "cgroup_start": 2878509056, "cgroup_peak_sampled": 3055120384, "cgroup_end": 2878361600, "process_tree_rss_peak_sampled": 103014400, "largest_process_rss_peak_sampled": 103014400, "child_maxrss_KiB": 100380, "disk_free_start": 31192563712, "disk_free_min_sampled": 31192547328, "tmpfs_free_start": 844312576, "tmpfs_free_min_sampled": 844312576, "disk_free_end": 31192555520, "tmpfs_free_end": 844312576, "memory_events_delta": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}

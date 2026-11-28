@@ -2,6 +2,24 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Reproduction](USAGE.md) · [Release history](../CHANGELOG.md)
 
+## V54 — 715B Q4 recoverable hybrid capacity (B2b)
+
+| Metric | V54 |
+|---|---:|
+| Fully verified simultaneous bits | 715,003,002,880 |
+| Base disk / RAM allocation | 30,293,757,952 / 1,772,748,800 B |
+| Total shard allocation / raw equivalent | 32,100,339,712 / 89,375,375,360 B |
+| Shards / stages / full scans | 23 / 179 / 46 |
+| Physical inversion commits / slices | 21,309 / 84 |
+| Summed monitored stage time | 1,199.190 s |
+| Init / mutation / scan0 / preflight / inversion / scan1 | 158.841 / 3.486 / 109.259 / 134.844 / 683.580 / 105.990 s |
+| Peak sampled cgroup / process-tree RSS | 2,903,498,752 / 118,927,360 B |
+| Minimum sampled free disk / tmpfs | 1,660,211,200 / 1,328,848,896 B |
+| Reserved journals / peak payload | 33,554,432 / 3,016,374 B |
+| Errors / new max/OOM events | 0 / 0 |
+
+[Exact full-run evidence](../releases/v54/README.md). Timings exclude inter-stage gaps and one interrupted read-only preflight retry; no comparison to V53 native-only inversion as an equal protocol. Resource peaks sampled at 50 ms. Payload no longer present after sandbox reset; archived evidence remains. B1 unchanged.
+
 ## V53 — 700B paired-run hybrid capacity (B2b)
 
 | Metric | V53 |

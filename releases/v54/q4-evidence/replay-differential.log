@@ -1,0 +1,3 @@
+7168 native/Python differential tests PASS
+Q4 mode accepted only by Q4 geometry PASS
+RESOURCE {"command": ["python", "test_native_replay54.py"], "exit": 0, "reason": "", "seconds": 1.6218594679994567, "samples": 33, "interval_s": 0.05, "cgroup_start": 599212032, "cgroup_peak_sampled": 679772160, "cgroup_end": 599859200, "process_tree_rss_peak_sampled": 98390016, "largest_process_rss_peak_sampled": 98390016, "child_maxrss_KiB": 95888, "disk_free_start": 31979913216, "disk_free_min_sampled": 31979909120, "tmpfs_free_start": 3118419968, "tmpfs_free_min_sampled": 3118419968, "disk_free_end": 31979909120, "tmpfs_free_end": 3118419968, "memory_events_delta": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}
