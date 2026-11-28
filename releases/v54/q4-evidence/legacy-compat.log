@@ -1,0 +1,19 @@
+PASS 3 0 san=0 5 exact physical stage hashes; native full verification
+PASS 3 1 san=0 5 exact physical stage hashes; native full verification
+PASS 3 2 san=0 5 exact physical stage hashes; native full verification
+PASS 3 3 san=0 5 exact physical stage hashes; native full verification
+PASS 3 4 san=0 5 exact physical stage hashes; native full verification
+PASS 3 5 san=0 5 exact physical stage hashes; native full verification
+PASS 4 0 san=0 5 exact physical stage hashes; native full verification
+PASS 4 1 san=0 5 exact physical stage hashes; native full verification
+PASS 4 2 san=0 5 exact physical stage hashes; native full verification
+PASS 4 3 san=0 5 exact physical stage hashes; native full verification
+PASS 4 4 san=0 5 exact physical stage hashes; native full verification
+PASS 4 5 san=0 5 exact physical stage hashes; native full verification
+PASS 5 0 san=0 5 exact physical stage hashes; native full verification
+PASS 5 1 san=0 5 exact physical stage hashes; native full verification
+PASS 5 2 san=0 5 exact physical stage hashes; native full verification
+PASS 5 3 san=0 5 exact physical stage hashes; native full verification
+PASS 5 4 san=0 5 exact physical stage hashes; native full verification
+PASS 5 5 san=0 5 exact physical stage hashes; native full verification
+RESOURCE {"command": ["python", "test_index54.py", "profiles", "0"], "exit": 0, "reason": "", "seconds": 5.0035798650005745, "samples": 100, "interval_s": 0.05, "cgroup_start": 603639808, "cgroup_peak_sampled": 689995776, "cgroup_end": 603922432, "process_tree_rss_peak_sampled": 99639296, "largest_process_rss_peak_sampled": 99639296, "child_maxrss_KiB": 97132, "disk_free_start": 31980687360, "disk_free_min_sampled": 31978561536, "tmpfs_free_start": 3118419968, "tmpfs_free_min_sampled": 3118419968, "disk_free_end": 31980683264, "tmpfs_free_end": 3118419968, "memory_events_delta": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}

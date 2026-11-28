@@ -2,6 +2,10 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Benchmark protocol](BENCHMARKS.md)
 
+## V54 Q4 experiment
+
+Read [V54 release evidence](../releases/v54/README.md). In a disposable Linux checkout, verify `SHA256SUMS`, build with `make -j2 all` from `releases/v54`, and start with the documented small qualification and interruption tests. The exact historical live placement is archived evidence, not an allocation permit; refresh the raw sizing rows and resource plan before any new large run. `full_run54.py` requires immutable source/binary fingerprints, dedicated paths, resource guards, checksummed stage receipts and refuses uncertain initialization or mutation replay. Never use personal machines or production storage. The completed 715B payload is absent after reset. Restore the archived raw evidence with `python restore_evidence.py NEW_DIRECTORY`.
+
 ## V53 paired-run experiment
 
 Read [V53 release evidence](../releases/v53/README.md) and [extended qualification](../research/v53-extended/README.md). Build the engine and run only small disposable tests first. Historical `run53.py` uses dedicated fixed paths and an exact resource placement, requires clean stage logs and refuses existing backing on setup. It is not a generic full-scale command. Read-only global API operates on a clean manifest with exclusive ownership; no arbitrary write API or full crash recovery. The 700B checkpoint is partly volatile and absent from GitHub.

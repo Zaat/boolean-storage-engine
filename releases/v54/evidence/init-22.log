@@ -1,0 +1,5 @@
+stage=init first=169046 groups=1424 total=170470 workers=4 flips=28 reads=398 random=31
+init profile=3 seed=0000000000000000 block=4096 adaptive=6 bits=5972688896 frames=182272 length=265775368 padded=266405016 index=1458208 base_alloc=267866112 modes=0,0,0,0,0,0,182272 seconds=1.018737 encode_check=3.000392
+PASS stage=init base_alloc=267866112 pool_alloc=4096 rss_KiB=100620
+RUN STAGE PASS init-22
+RESOURCE {"command": ["/opt/pyvenv/bin/python", "/mnt/data/v54-final-cap/full_run54.py", "v54-q4-715-a", "execute", "init-22"], "exit": 0, "reason": "", "seconds": 1.7757165860002715, "samples": 36, "interval_s": 0.05, "cgroup_start": 2286559232, "cgroup_peak_sampled": 2628882432, "cgroup_end": 2543919104, "process_tree_rss_peak_sampled": 103399424, "largest_process_rss_peak_sampled": 103399424, "child_maxrss_KiB": 100876, "disk_free_start": 1679654912, "disk_free_min_sampled": 1679646720, "tmpfs_free_start": 1613529088, "tmpfs_free_min_sampled": 1345654784, "disk_free_end": 1679646720, "tmpfs_free_end": 1345654784, "memory_events_delta": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}

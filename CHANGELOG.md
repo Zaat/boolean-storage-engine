@@ -2,6 +2,10 @@
 
 Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
 
+## [V54](releases/v54/README.md)
+
+**715,003,002,880 B2b Booleans fully verified** (+2.142677% vs V53). Q4 explicit four-run selectors, optimized G11 lengths, E8 resident index, packed relocations, automatic compaction, shared reserved redo, resumable global preflight and inversion, bounded cache windows and resource-monitored runner. 23 shards; 179/179 stages, 46 scans, 4,000 flips, 21,309 physical inversion commits, 32,100,339,712 bytes backing, 2,903,498,752 bytes peak sampled cgroup; zero errors and new max/OOM events. Original B1 unchanged. No host-power-loss or full-ENOSPC guarantee; recovery performance gate remains unmet.
+
 ## [V53](releases/v53/README.md)
 
 **700.004B B2b fully verified** (+16.6667%). New explicit-polarity paired-run Rice3 codec and existing fallbacks, exact full-range and per-tier planner, byte-identical encoder optimization, bounded redo RUN6 conversion (disposable tests), independent global read API, four-history sanitizer regression, fresh 22-shard full build, 110/110 stages and zero errors/OOM. 33.235 GB backing, 3.104 GB peak sampled cgroup. Original B1 unchanged. No live migration or general crash-atomic mutations.

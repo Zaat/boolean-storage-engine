@@ -1,8 +1,14 @@
-# Roadmap — active V53 plan and historical decisions
+# Roadmap — V54 outcome and historical decisions
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Benchmarks](BENCHMARKS.md) · [Research and decision evidence](CAPACITY_RESEARCH.md)
 
-## Active roadmap — V53 onward (2026-11-24)
+## Current decision gate — V54 (2026-11-28)
+
+**715,003,002,880 B2b Booleans fully verified** (+2.142677% vs V53). Q4 explicit four-run selectors, optimized G11 lengths, E8 resident index, packed relocations, automatic compaction, shared reserved redo, resumable global preflight and inversion, bounded cache windows and resource-monitored runner. 23 shards; 179/179 stages, 46 scans, 4,000 flips, 21,309 physical inversion commits, 32,100,339,712 bytes backing, 2,903,498,752 bytes peak sampled cgroup; zero errors and new max/OOM events. Original B1 unchanged. No host-power-loss or full-ENOSPC guarantee; recovery performance gate remains unmet.
+
+V54 has completed the 715B goal. The next numbered release requires a new measured feasibility decision; no automatic stretch target. Reassess original B1 capacity and independent real-data B4, remaining recoverable inversion overhead and metadata durability before expanding scope. Preserve the stable native reference and original B1 graduation rule. The optional BSE filesystem idea is a separate research lane: no implementation or mount yet. See [V54 evidence](../releases/v54/README.md).
+
+## Historical roadmap — V53 onward (2026-11-24)
 
 ### Completed capacity target: 600B (B2b) — historical feasibility
 

@@ -1,0 +1,7 @@
+6 0 map 3 pool 3 double logical inversion PASS (3, 525859, 536576) base byte identity True
+6 1 map 3 pool 3 double logical inversion PASS (3, 404594, 410088) base byte identity True
+6 2 map 3 pool 3 double logical inversion PASS (3, 454130, 463920) base byte identity True
+6 3 map 3 pool 3 double logical inversion PASS (3, 189122, 191600) base byte identity True
+6 4 map 3 pool 3 double logical inversion PASS (3, 85214, 85456) base byte identity True
+6 5 map 3 pool 3 double logical inversion PASS (3, 318463, 291360) base byte identity True
+RESOURCE {"command": ["python", "test_inversion54.py", "profiles"], "exit": 0, "reason": "", "seconds": 2.540615658999741, "samples": 51, "interval_s": 0.05, "cgroup_start": 600682496, "cgroup_peak_sampled": 698503168, "cgroup_end": 600748032, "process_tree_rss_peak_sampled": 103800832, "largest_process_rss_peak_sampled": 103800832, "child_maxrss_KiB": 101528, "disk_free_start": 31978893312, "disk_free_min_sampled": 31978336256, "tmpfs_free_start": 3118419968, "tmpfs_free_min_sampled": 3118419968, "disk_free_end": 31978889216, "tmpfs_free_end": 3118419968, "memory_events_delta": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}

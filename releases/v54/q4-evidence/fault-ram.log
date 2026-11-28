@@ -1,0 +1,15 @@
+/dev/shm redo-write PASS
+/dev/shm redo-sync PASS
+/dev/shm redo-rename PASS
+/dev/shm redo-dirsync PASS
+/dev/shm half-write PASS
+/dev/shm half-data PASS
+/dev/shm write PASS
+/dev/shm data-sync PASS
+/dev/shm cursor-write PASS
+/dev/shm cursor-sync PASS
+/dev/shm cursor-rename PASS
+/dev/shm cursor-dirsync PASS
+/dev/shm retire PASS
+/dev/shm retire-sync PASS
+RESOURCE {"command": ["python", "test_inversion54.py", "faults", "/dev/shm"], "exit": 0, "reason": "", "seconds": 9.007700129999648, "samples": 178, "interval_s": 0.05, "cgroup_start": 600657920, "cgroup_peak_sampled": 767823872, "cgroup_end": 600035328, "process_tree_rss_peak_sampled": 101978112, "largest_process_rss_peak_sampled": 101978112, "child_maxrss_KiB": 99472, "disk_free_start": 31980556288, "disk_free_min_sampled": 31980548096, "tmpfs_free_start": 3118419968, "tmpfs_free_min_sampled": 3118018560, "disk_free_end": 31980548096, "tmpfs_free_end": 3118419968, "memory_events_delta": {"low": 0, "high": 0, "max": 0, "oom": 0, "oom_kill": 0, "oom_group_kill": 0}}

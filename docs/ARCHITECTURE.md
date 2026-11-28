@@ -4,6 +4,10 @@
 
 The engine maps a 64-bit logical bit address into a **physically backed, independently encoded block**. Disk and RAM are exclusive storage tiers in one logical address space. A disk cache is never counted again as physical capacity.
 
+## V54 — Q4 recoverable hybrid
+
+Q4 (mode 6, distinct format magic) stores an explicit physical polarity selector for each four alternating maximal runs and Golomb-11 run lengths. The E8 index remains compact in memory; old formats are supported. Global routing uses an exclusive cooperative owner, packed relocatable extents and a bounded full-word replacement pool, automatic compaction, persistent preflight and inversion barriers, checksummed redo and per-filesystem shared reservations. Each selector and authoritative replacement value is physically complemented. Bounded cache windows prevent disk cache from crowding out RAM payload. Forward recovery is not a host-power-loss guarantee or cross-shard atomic mutation. Full 715B Q4 hybrid qualification passed. [Release and code](../releases/v54/README.md).
+
 ## V53 — paired-run adaptive hybrid
 
 PAIR3 encodes explicit polarity for each adjacent run pair and Rice3 lengths, physically flipping stored selectors during inversion. Same logical 4 KiB microblocks and frozen 512 KiB corpus boundaries; new format magic; legacy/raw/Zstd/RUN6 fallbacks. Exact planner uses proven selector bounds, and read-only global queries route by manifest without corpus inputs. Bounded redo conversion can compact RUN6 shards forward under exclusive ownership; actual migration tested on disposable disk/RAM stores, not on the fresh full-scale V53 store. Neither ordinary mutation nor full inversion is crash atomic. The fresh 700B build uses 20 disk + 2 tmpfs shards and clean stage reopens. See [V53](../releases/v53/README.md).
