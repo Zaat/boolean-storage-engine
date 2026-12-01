@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Publish only explicitly approved, checksummed release commits from main."""
 import hashlib
+import os
+import tempfile
+import zipfile
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -60,8 +63,130 @@ def remote_target(version):
     return refs.get(ref + "^{}", refs.get(ref))
 
 
+def gh(*args):
+    return subprocess.check_output(["gh", *args])
+
+
+def release_info(repo, version):
+    # List includes drafts for the authenticated maintainer. Never treat a
+    # failed API request as an absent release.
+    pages = json.loads(gh("api", "--paginate", "--slurp",
+                          f"repos/{repo}/releases?per_page=100"))
+    matches = [r for page in pages for r in page if r["tag_name"] == version]
+    if len(matches) > 1:
+        raise ValueError(f"{version}: duplicate releases")
+    return matches[0] if matches else None
+
+
+def file_digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def release_assets(version, sha, dest):
+    prefix = f"releases/{version}/"
+    archive = dest / f"boolean-storage-engine-{version}.zip"
+    # Archive the immutable tagged commit, not the current checkout.
+    git("archive", "--format=zip", f"--output={archive}", sha, prefix)
+    expected = set(git("ls-tree", "-r", "--name-only", sha, "--", prefix).decode().splitlines())
+    with zipfile.ZipFile(archive) as z:
+        names = [i.filename for i in z.infolist() if not i.is_dir()]
+        if len(names) != len(set(names)) or set(names) != expected:
+            raise ValueError(f"{version}: ZIP coverage differs from tagged tree")
+        for name in names:
+            if z.read(name) != git("show", f"{sha}:{name}"):
+                raise ValueError(f"{version}: ZIP byte mismatch: {name}")
+    manifest = dest / f"{version}-SHA256SUMS.txt"
+    manifest.write_bytes(git("show", f"{sha}:{prefix}SHA256SUMS"))
+    checks = dest / f"{version}-asset-SHA256SUMS.txt"
+    checks.write_text("".join(f"{file_digest(p)}  {p.name}\n" for p in (archive, manifest)), encoding="ascii")
+    return (archive, manifest, checks)
+
+
+def verify_remote_assets(repo, release, files, *, allow_missing=False):
+    assets = json.loads(gh("api", f"repos/{repo}/releases/{release['id']}/assets?per_page=100"))
+    by_name = {a["name"]: a for a in assets}
+    if len(by_name) != len(assets) or set(by_name) - {p.name for p in files}:
+        raise ValueError("Unexpected or duplicate remote release assets")
+    missing = []
+    for path in files:
+        asset = by_name.get(path.name)
+        if asset is None:
+            missing.append(path)
+            continue
+        expected = file_digest(path)
+        if asset["state"] != "uploaded" or asset["size"] != path.stat().st_size:
+            raise ValueError(f"Asset state/size mismatch: {path.name}")
+        actual = asset.get("digest")
+        if actual is None:
+            # Older API responses omit digest. Verify actual downloaded bytes.
+            raw = gh("api", "-H", "Accept: application/octet-stream",
+                     f"repos/{repo}/releases/assets/{asset['id']}")
+            actual = "sha256:" + hashlib.sha256(raw).hexdigest()
+        if actual != "sha256:" + expected:
+            raise ValueError(f"Asset digest mismatch: {path.name}")
+    if missing and not allow_missing:
+        raise ValueError("Missing remote release assets")
+    return missing
+
+
+def publish_release(repo, version, sha, evidence, count, latest):
+    if remote_target(version) != sha:
+        raise ValueError(f"{version}: tag changed before publication")
+    marker = f"<!-- bse-verified-release:{version}:{sha} -->"
+    existing = release_info(repo, version)
+    if existing is not None and marker not in (existing.get("body") or ""):
+        raise ValueError(f"{version}: existing unmanaged release; refusing to modify")
+    # Already published releases are immutable from this publisher's perspective.
+    if existing is not None and not existing["draft"]:
+        print(f"{version}: formal release already published: {existing['html_url']}")
+        return
+    readme = git("show", f"{sha}:releases/{version}/README.md").decode("utf-8")
+    title = readme.splitlines()[0].removeprefix("# ").strip()
+    if not title:
+        raise ValueError(f"{version}: missing release title")
+    base = f"https://github.com/{repo}/tree/{version}/releases/{version}"
+    body = (f"{marker}\n\n## Verified release\n\n{evidence}\n\n"
+            f"**Tagged commit:** `{sha}`\n\n"
+            f"**Archive verification:** {count} SHA-256 manifest entries checked against the tagged commit. "
+            "Historical manifests cover the original/ subtree; later manifests cover the release root. "
+            "The downloadable ZIP contains the full tagged release directory.\n\n"
+            f"## Documentation and downloads\n\n"
+            f"- [Release documentation and benchmark results]({base}/README.md)\n"
+            f"- [Archived source and evidence]({base})\n"
+            "- Release ZIP, original checksum manifest, and checksums for the downloadable assets are attached.\n\n"
+            "Historical publication of archived evidence is not a new runtime or capacity claim. "
+            "See the linked documentation for workload, storage-tier and durability limitations.\n")
+    with tempfile.TemporaryDirectory(prefix="bse-release-") as tmp:
+        dest = Path(tmp)
+        files = release_assets(version, sha, dest)
+        if existing is None:
+            notes = dest / "notes.md"
+            notes.write_text(body, encoding="utf-8")
+            gh("release", "create", version, "--repo", repo, "--verify-tag",
+               "--draft", "--latest=false", "--title", title, "--notes-file", str(notes))
+            existing = release_info(repo, version)
+        if existing is None or not existing["draft"] or marker not in (existing.get("body") or ""):
+            raise ValueError(f"{version}: draft identity mismatch")
+        for path in verify_remote_assets(repo, existing, files, allow_missing=True):
+            gh("release", "upload", version, str(path), "--repo", repo)
+        verify_remote_assets(repo, existing, files)
+        if remote_target(version) != sha:
+            raise ValueError(f"{version}: tag changed during publication")
+        gh("release", "edit", version, "--repo", repo, "--draft=false",
+           "--latest=" + ("true" if latest else "false"))
+        published = release_info(repo, version)
+        if published is None or published["draft"] or marker not in (published.get("body") or ""):
+            raise ValueError(f"{version}: publication readback failed")
+        verify_remote_assets(repo, published, files)
+        print(f"{version}: published {published['html_url']} with {len(files)} verified assets")
+
 def main():
     entries = json.loads(QUEUE.read_text())["entries"]
+    repo = os.environ["GITHUB_REPOSITORY"]
+    if not os.environ.get("GH_TOKEN"):
+        raise ValueError("GH_TOKEN is required")
+    approved = [e for e in entries if e.get("approved_for_tag") is True and e.get("runtime_verified") is True]
+    latest = max((int(e["version"][1:]) for e in approved), default=0)
     seen = set()
     for entry in entries:
         version, sha = entry["version"], entry["commit"]
@@ -81,6 +206,7 @@ def main():
             if target != sha:
                 raise ValueError(f"{version}: remote tag points to a different commit; refusing to move it")
             print(f"{version}: already published at {sha}; {count} checksums verified")
+            publish_release(repo, version, sha, entry["verification"], count, int(version[1:]) == latest)
             continue
         ref = f"refs/tags/{version}"
         try:
@@ -97,6 +223,7 @@ def main():
         if remote_target(version) != sha:
             raise ValueError(f"{version}: remote readback failed")
         print(f"{version}: published at {sha}; {count} checksums verified")
+        publish_release(repo, version, sha, entry["verification"], count, int(version[1:]) == latest)
 
 
 if __name__ == "__main__":
