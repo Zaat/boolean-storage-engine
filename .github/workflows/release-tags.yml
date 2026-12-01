@@ -1,24 +1,42 @@
-name: Publish verified release tags
+name: Publish verified releases
 on:
+  pull_request:
+    paths:
+      - docs/RELEASE_TAG_QUEUE.json
+      - scripts/publish_release_tags.py
+      - scripts/test_publish_release_tags.py
+      - .github/workflows/release-tags.yml
   push:
     branches: [main]
     paths:
       - docs/RELEASE_TAG_QUEUE.json
       - scripts/publish_release_tags.py
+      - scripts/test_publish_release_tags.py
       - .github/workflows/release-tags.yml
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
-  group: release-tags
+  group: release-tags-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test release publisher
+        run: python3 -m unittest discover -s scripts -p test_publish_release_tags.py -v
   publish:
-    if: github.ref == 'refs/heads/main'
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Verify release archives and publish missing tags
+      - name: Verify archives and publish missing tags and releases
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/publish_release_tags.py
