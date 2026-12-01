@@ -94,23 +94,32 @@ class ReleaseTests(unittest.TestCase):
     def test_draft_upload_then_publish(self):
         sha = "a" * 40
         marker = f"<!-- bse-verified-release:v99:{sha} -->"
-        draft = {"id": 1, "body": marker, "draft": True}
+        draft = {"id": 1, "tag_name": "v99", "body": marker, "draft": True}
         final = dict(draft, draft=False, html_url="https://example.invalid/release")
         with tempfile.TemporaryDirectory() as tmp:
             asset = Path(tmp) / "test.zip"
             asset.write_bytes(b"abc")
             with patch.object(p, "remote_target", return_value=sha), \
-                 patch.object(p, "release_info", side_effect=[None, draft, final]), \
+                 patch.object(p, "release_info", return_value=None), \
                  patch.object(p, "git", return_value=b"# V99 test\n"), \
                  patch.object(p, "release_assets", return_value=(asset,)), \
                  patch.object(p, "verify_remote_assets", side_effect=[[asset], [], []]) as verify, \
-                 patch.object(p, "gh") as gh:
+                 patch.object(p, "upload_asset") as upload, \
+                 patch.object(p, "gh", side_effect=[json.dumps(draft).encode(), json.dumps(final).encode()]) as gh:
                 p.publish_release("owner/repo", "v99", sha, "evidence", 1, True)
-                self.assertEqual([c.args[:2] for c in gh.call_args_list],
-                                 [("release", "create"), ("release", "upload"), ("release", "edit")])
+                self.assertEqual([c.args[:3] for c in gh.call_args_list],
+                                 [("api", "--method", "POST"), ("api", "--method", "PATCH")])
+                upload.assert_called_once_with("owner/repo", 1, asset)
                 self.assertEqual(verify.call_count, 3)
-                self.assertIn("--verify-tag", gh.call_args_list[0].args)
-                self.assertIn("--latest=true", gh.call_args_list[-1].args)
+                self.assertIn("target_commitish=" + sha, gh.call_args_list[0].args)
+                self.assertIn("make_latest=true", gh.call_args_list[-1].args)
+
+    def test_bounded_asset_visibility(self):
+        with patch.object(p, "verify_remote_assets", side_effect=[[Path("pending")], []]) as verify, \
+             patch.object(p.time, "sleep") as sleep:
+            p.wait_for_assets("owner/repo", {"id": 1}, [])
+            self.assertEqual(verify.call_count, 2)
+            sleep.assert_called_once_with(1)
 
 
 if __name__ == "__main__":

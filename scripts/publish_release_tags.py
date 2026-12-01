@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Publish only explicitly approved, checksummed release commits from main."""
 import hashlib
+import http.client
+import time
+from urllib.parse import urlencode
 import os
 import tempfile
 import zipfile
@@ -76,6 +79,46 @@ def release_info(repo, version):
     if len(matches) > 1:
         raise ValueError(f"{version}: duplicate releases")
     return matches[0] if matches else None
+
+
+def release_by_id(repo, release_id):
+    return json.loads(gh("api", f"repos/{repo}/releases/{release_id}"))
+
+
+def upload_asset(repo, release_id, path):
+    # The documented upload endpoint takes raw bytes; use a fixed HTTPS host,
+    # no redirects, and the repository-scoped workflow token.
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
+        raise ValueError("Invalid repository")
+    route = f"/repos/{repo}/releases/{int(release_id)}/assets?" + urlencode({"name": path.name})
+    conn = http.client.HTTPSConnection("uploads.github.com", timeout=60)
+    try:
+        with path.open("rb") as stream:
+            conn.request("POST", route, body=stream, headers={
+                "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/octet-stream",
+                "Content-Length": str(path.stat().st_size),
+                "User-Agent": "BSE-verified-release-publisher",
+            })
+            response = conn.getresponse()
+            raw = response.read()
+            if response.status != 201:
+                raise ValueError(f"Asset upload failed: HTTP {response.status}")
+            result = json.loads(raw)
+            if result["name"] != path.name or result["size"] != path.stat().st_size:
+                raise ValueError("Asset upload response mismatch")
+    finally:
+        conn.close()
+
+
+def wait_for_assets(repo, release, files):
+    for delay in (0, 1, 2, 4, 8):
+        if delay:
+            time.sleep(delay)
+        if not verify_remote_assets(repo, release, files, allow_missing=True):
+            return
+    raise ValueError("Missing remote release assets after bounded readback retries")
 
 
 def file_digest(path):
@@ -160,24 +203,26 @@ def publish_release(repo, version, sha, evidence, count, latest):
         dest = Path(tmp)
         files = release_assets(version, sha, dest)
         if existing is None:
-            notes = dest / "notes.md"
-            notes.write_text(body, encoding="utf-8")
-            gh("release", "create", version, "--repo", repo, "--verify-tag",
-               "--draft", "--latest=false", "--title", title, "--notes-file", str(notes))
-            existing = release_info(repo, version)
-        if existing is None or not existing["draft"] or marker not in (existing.get("body") or ""):
+            existing = json.loads(gh("api", "--method", "POST", f"repos/{repo}/releases",
+                                     "-f", f"tag_name={version}", "-f", f"target_commitish={sha}",
+                                     "-f", f"name={title}", "-f", f"body={body}",
+                                     "-F", "draft=true", "-f", "make_latest=false"))
+        if existing is None or not existing["draft"] or existing["tag_name"] != version or marker not in (existing.get("body") or ""):
             raise ValueError(f"{version}: draft identity mismatch")
         for path in verify_remote_assets(repo, existing, files, allow_missing=True):
-            gh("release", "upload", version, str(path), "--repo", repo)
-        verify_remote_assets(repo, existing, files)
+            upload_asset(repo, existing["id"], path)
+        wait_for_assets(repo, existing, files)
         if remote_target(version) != sha:
             raise ValueError(f"{version}: tag changed during publication")
-        gh("release", "edit", version, "--repo", repo, "--draft=false",
-           "--latest=" + ("true" if latest else "false"))
-        published = release_info(repo, version)
-        if published is None or published["draft"] or marker not in (published.get("body") or ""):
+        published = json.loads(gh("api", "--method", "PATCH",
+                                  f"repos/{repo}/releases/{existing['id']}",
+                                  "-F", "draft=false",
+                                  "-f", "make_latest=" + ("true" if latest else "false")))
+        if published.get("id") != existing["id"]:
+            raise ValueError("Release publication identity changed")
+        if published is None or published["draft"] or published["tag_name"] != version or marker not in (published.get("body") or ""):
             raise ValueError(f"{version}: publication readback failed")
-        verify_remote_assets(repo, published, files)
+        wait_for_assets(repo, published, files)
         print(f"{version}: published {published['html_url']} with {len(files)} verified assets")
 
 def main():
