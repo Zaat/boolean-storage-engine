@@ -2,25 +2,25 @@
 
 **A compact, mutable Boolean store for constrained RAM and disk.**
 
-The engine has physically stored and fully verified **715 billion Booleans** on the correlated B2b workload. The original research and 1.0 graduation goal remains **400 billion Booleans on B1**. The engine combines lossless encoding, packed physical extents, a volatile RAM arena and SIMD processing and grouped I/O. It never substitutes generated values or lazy inversion for physically stored data.
+The engine has physically stored and fully verified **750 billion Booleans** on the correlated B2b workload. The original research and 1.0 graduation goal remains **400 billion Booleans on B1**. The engine combines lossless encoding, packed physical extents, a volatile RAM arena and SIMD processing and grouped I/O. It never substitutes generated values or lazy inversion for physically stored data.
 
 [Architecture](docs/ARCHITECTURE.md) · [Benchmarks](docs/BENCHMARKS.md) · [Quick start](#quick-start) · [Release notes](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md)
 
-![V54 milestone: 715 billion fully verified B2b Booleans](docs/assets/v54-milestone.svg)
+![V55 milestone: 750 billion fully verified B2b Booleans](docs/assets/v55-milestone.svg)
 
-![Separate verified B1 and B2b capacity progress, V54](docs/assets/capacity.svg)
+![Separate verified B1 and B2b capacity progress, V55](docs/assets/capacity.svg)
 
-## Current status — V54
+## Current status — V55
 
 | Record track | Fully verified capacity | Goal progress |
 |---|---:|---:|
-| **Overall record — B2b hybrid (V54)** | **715,003,002,880** | **715B milestone achieved** |
+| **Overall record — B2b hybrid (V55)** | **750,000,275,456** | **750B milestone achieved** |
 | Original B1 (V34 native hybrid) | 375,004,332,032 | 93.7511% of original 400B |
 | Correlated B2b disk-only (V51) | 567,720,017,920 | Historical disk-only record |
 
 [Release-by-release capacity ledger](docs/PROGRESS.md#release-by-release-ledger) distinguishes new overall records from workload-specific milestones and incomplete trials.
 
-V54 stores **715,003,002,880** B2b Booleans simultaneously in 23 shards (21 disk + 2 authoritative tmpfs), 14,998,831,104 more than V53. Q4 and E8 reduce actual all-shard backing to 32,100,339,712 bytes, including shared journal reservations: 1,134,473,216 bytes less than V53 despite the larger capacity. All 179 stages, 46 full scans, 4,000 flips, 48,000 sampled reads plus 4,096 additional reads per orientation, and 21,309 recoverable physical inversion commits passed with zero verification errors or new max/OOM events. Peak sampled cgroup 2.903 GB; minimum free disk/tmpfs 1.660/1.329 GB. The 2026-11-27 payload was present at final verification and is no longer resident after sandbox reset. Exact source and all 719 raw evidence files are preserved. [V54 release evidence](releases/v54/README.md) · [V53 historical evidence](releases/v53/README.md).
+**750,000,275,456 B2b Booleans fully verified** (+4.8947% vs V54), frozen seed 0, 21 disk + 2 authoritative tmpfs shards. Q32 mode 7 uses one explicit physical polarity selector per 32 alternating maximal runs; native sparse journal encoding/decoding, 2,048-frame transactions and four planner workers. 183/183 stages, 46 full shard scans, 4,000 mutation requests, 11,177 recoverable physical inversion commits, 32,388,567,040 B total backing, 3,173,101,568 B peak sampled cgroup, zero verification errors or new max/OOM events. B1 remains 375,004,332,032 (V34); disk-only B2b remains 567,720,017,920 (V51). No general power-loss or full-filesystem forward-progress guarantee. The full 2026-12-05 qualification verified 183 receipts; exact source, sizing and 665 raw evidence files are retained in the sealed archive (837 checksums). Compared with V54's separate full-capacity run, cumulative journal payload fell from 64.139 GB to 577.304 MB, not a measure of physical SSD writes. The 750B payload was present at the final audit; it is not distributed and does not survive a sandbox reset. [V55 release evidence](releases/v55/README.md) · [V54 historical evidence](releases/v54/README.md) · [GitHub releases](https://github.com/Zaat/boolean-storage-engine/releases).
 
 Recovery is forward-only under cooperative ownership. Original B1 and historical disk-only records remain unchanged. Power-loss durability, cross-shard atomic mutation, full-filesystem forward progress and the original native-speed recovery target are unqualified.
 
@@ -99,7 +99,7 @@ Historical source and raw measurements remain unchanged. The [`original/`](relea
 | Start here | For deeper reading |
 |---|---|
 | [Design and data flow](docs/ARCHITECTURE.md) | [Code navigation and conventions](docs/CODE_GUIDE.md) |
-| [Results and records](docs/BENCHMARKS.md) | [V54 release evidence and methodology](releases/v54/README.md) |
+| [Results and records](docs/BENCHMARKS.md) | [V55 release evidence and methodology](releases/v55/README.md) |
 | [400B roadmap](docs/ROADMAP.md) | [Archive status](docs/ARCHIVE_STATUS.md) · [Legacy recovery](docs/LEGACY_RECOVERY.md) |
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)

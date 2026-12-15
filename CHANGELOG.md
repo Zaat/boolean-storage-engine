@@ -2,6 +2,10 @@
 
 Reconstructed archive; release numbers are historical, not SemVer. Older-chat families are separately inventoried.
 
+## [V55](releases/v55/README.md)
+
+**750,000,275,456 B2b Booleans fully verified** (+4.8947% vs V54), frozen seed 0, 21 disk + 2 authoritative tmpfs shards. Q32 mode 7 uses one explicit physical polarity selector per 32 alternating maximal runs; native sparse journal encoding/decoding, 2,048-frame transactions and four planner workers. 183/183 stages, 46 full shard scans, 4,000 mutation requests, 11,177 recoverable physical inversion commits, 32,388,567,040 B total backing, 3,173,101,568 B peak sampled cgroup, zero verification errors or new max/OOM events. B1 remains 375,004,332,032 (V34); disk-only B2b remains 567,720,017,920 (V51). No general power-loss or full-filesystem forward-progress guarantee. Native replay and expanded transactions passed bounded recovery tests. Independent B4 pilot and simulated metadata ENOSPC tests passed; not comprehensive real-data or reboot qualification. Exact 180,000-group sizing and the full 750B sealed qualification archive are retained. Matched 6.44B Q32 vs Q4 trials reduced physical backing 3.81%, journal payload 81.62% and inversion time 19.35%. 4,096-frame setting remains experimental; 2,048 used for the record.
+
 ## [V54](releases/v54/README.md)
 
 **715,003,002,880 B2b Booleans fully verified** (+2.142677% vs V53). Q4 explicit four-run selectors, optimized G11 lengths, E8 resident index, packed relocations, automatic compaction, shared reserved redo, resumable global preflight and inversion, bounded cache windows and resource-monitored runner. 23 shards; 179/179 stages, 46 scans, 4,000 flips, 21,309 physical inversion commits, 32,100,339,712 bytes backing, 2,903,498,752 bytes peak sampled cgroup; zero errors and new max/OOM events. Original B1 unchanged. No host-power-loss or full-ENOSPC guarantee; recovery performance gate remains unmet.

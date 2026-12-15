@@ -2,6 +2,25 @@
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Reproduction](USAGE.md) · [Release history](../CHANGELOG.md)
 
+## V55 — 750B Q32 recoverable hybrid capacity (B2b)
+
+| Metric | V55 |
+|---|---:|
+| Fully verified simultaneous bits | 750,000,275,456 |
+| Base disk / RAM allocation | 30,315,155,456 / 2,039,574,528 B |
+| All backing / raw equivalent | 32,388,567,040 / 93,750,034,432 B |
+| Shards / stages / complete scans | 23 / 183 / 46 |
+| Physical inversion commits / slices | 11,177 / 88 |
+| Summed monitored stage time | 954.931 s |
+| Init / mutation / scan0 / preflight / inversion / scan1 | 168.771 / 3.442 / 118.648 / 93.176 / 454.572 / 113.437 s |
+| Peak sampled cgroup / process-tree RSS | 3,173,101,568 / 150,167,552 B |
+| Minimum sampled free disk / tmpfs | 1,660,174,336 / 1,062,010,880 B |
+| Reserved journals / peak payload | 33,554,432 / 51,820 B |
+| Cumulative submitted journal payload | 577,303,855 B |
+| Errors / new max/OOM events | 0 / 0 |
+
+[Complete source and evidence](../releases/v55/README.md). Separate full-scale runs are not controlled equal-capacity comparisons. Phase timings exclude inter-stage gaps. Journal payload is not physical SSD writes. Matched Q4/Q32 comparisons at 6.44B and all prior development trials are in the sealed archive. B1 unchanged; B4 pilot only. No general power-loss durability.
+
 ## V54 — 715B Q4 recoverable hybrid capacity (B2b)
 
 | Metric | V54 |

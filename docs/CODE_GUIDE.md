@@ -55,3 +55,7 @@ The versioned headers and include-based composition preserve experimental lineag
 ## Documentation standard
 
 Lead with the verified result and decision. Use a short overview, descriptive headings, compact tables and meaningful diagrams. Keep methods, raw logs, assumptions, negative findings, reproduction commands and caveats reachable from the summary. Use bold/italics sparingly, avoid decorative badges and avoid unsupported performance claims. Update a capacity visualization only after the full verification gate passes.
+
+## V55 experimental snapshot
+
+[releases/v55/engine](../releases/v55/engine/) mirrors the exact source from the 750B run; inherited `54` names remain deliberate. Q32 codec and format geometry are in `src/golomb11.h` and `src/staged54.c`, native redo in `patch55.py`, `patch55_decode.py`, `span55.c`, `replay55.c`; `full_run55.py` and `placement_wide55.py` provide guarded staged qualification and placement. Reconstruct the sealed archive for complete raw evidence, binaries, sizing and earlier checkpoint history. The stable root build remains unchanged.

@@ -22,6 +22,6 @@ Use this checklist before approving a release or new capacity record.
 ## Publish and clean up
 
 - [ ] Review local runtime evidence and CI separately; do not call compile-only CI a runtime pass.
-- [ ] Publish the experimental release branch and verify its tree. Merge stable code or queue tags only after separate review; do not change historical tags.
+- [ ] Publish the experimental release branch and verify its tree. Merge stable code or queue tags and formal GitHub Releases only after separate review; do not change historical tags. Verify release publisher success, asset digests, and latest release.
 - [ ] Remove task-owned temporary artifacts, preferably to Trash; preserve required evidence. Never automatically empty Trash or remove unrelated files.
 - [ ] Announce an all-time record only after all applicable verification gates pass.
