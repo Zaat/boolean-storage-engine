@@ -1,17 +1,17 @@
-# Release progress scorecard — V54
+# Release progress scorecard — V55
 
-Updated 2026-11-28 (V54 completed run on 2026-11-27; publication recovery). This ledger is mandatory for every subsequent release. Keep the scorecard and roadmap in the release branch inherited by the next version; do not silently substitute a different workload or environment. See [roadmap](ROADMAP.md) and [frozen benchmark suite](BENCHMARK_SUITE.md).
+Updated 2026-12-15 (V55 completed run on 2026-12-05; publication). This ledger is mandatory for every subsequent release. Keep the scorecard and roadmap in the release branch inherited by the next version; do not silently substitute a different workload or environment. See [roadmap](ROADMAP.md) and [frozen benchmark suite](BENCHMARK_SUITE.md).
 
 ## Overall verified capacity — all workloads
 
-**715,003,002,880 simultaneously stored, individually addressable and fully verified Booleans (V54, B2b, hybrid disk/RAM).** This is the engine's highest verified capacity across eligible workloads, not the sum of separate tests, releases or environments. It exceeds V53 by 14,998,831,104 bits (2.142677%), and the V34 overall record by 339,998,670,848 bits. Capacity is distribution-dependent: this is not a claim of equivalent capacity for independent random data or B1.
+**750,000,275,456 simultaneously stored, individually addressable and fully verified Booleans (V55, B2b, hybrid disk/RAM).** This is the engine's highest verified capacity across eligible workloads, not a sum. It exceeds V54 by 34,997,272,576 bits (4.8947%) and the V34 overall record by 374,995,943,424 bits. Capacity is distribution-dependent: no equivalent capacity claim for independent random data or B1.
 
 ## Original B1 benchmark and graduation goal
 
 - B1 record: **375,004,332,032** simultaneously stored and fully verified Booleans (V34, original constrained Linux sandbox).
 - Intermediate milestone: 376,000,000,000; 99.735194689% complete; remaining 995,667,968.
 - Primary graduation goal: 400,000,000,000; 93.751083008% complete; remaining 24,995,667,968.
-- Current numbered release V54; 45 version increments until V99. After V99, transition to 1.0 only if the original B1 400B goal is fully verified; otherwise continue experimental development. Record environment independently; alternative workloads cannot automatically qualify.
+- Current numbered release V55; 44 version increments until V99. After V99, transition to 1.0 only if the original B1 400B goal is fully verified; otherwise continue experimental development. Record environment independently; alternative workloads cannot automatically qualify.
 - B1 record unchanged since V34; overall capacity has increased substantially on B2b. Keep both tracks distinct.
 
 ## Release-by-release ledger
@@ -41,6 +41,7 @@ The **new overall record** column reports only releases that increased the all-w
 | V52 | **600,003,575,808** | B2b hybrid | B2b hybrid 600003575808 bits, 56/56 recorded stages, 32.659 GB backing, zero errors |
 | V53 | **700,004,171,776** | B2b hybrid | B2b hybrid 700004171776, 110/110 stages, 33.235 GB backing, zero errors; 650B and 700B milestones |
 | V54 | **715,003,002,880** | B2b hybrid | Q4; 179/179 stages, 46 full scans, 21,309 physical inversion commits, 32.100 GB actual backing; zero errors |
+| V55 | **750,000,275,456** | B2b hybrid | Q32; 183/183 stages, 46 full scans, 11,177 physical inversion commits, 32.389 GB actual backing; zero errors |
 
 Historical records are carried forward, not claimed to be rerun at every release. Earlier speed claims refer to documented matched probes, not universal engine speed. See [release history](../CHANGELOG.md) and the [release archives](../releases/). V45 full archive transfer was blocked; README and local archive exist. V47 source is verified in GitHub.
 
@@ -53,10 +54,10 @@ Fully verified maximum observed test scale in the frozen suite, not extrapolated
 | B1 original workload | 375004332032 | 93.7511 | V34, original constrained sandbox; graduation goal remains 400B |
 | B0 independent random | 268435456 | 0.0671 | Screening |
 | B2a weak correlation | 268435456 | 0.0671 | Screening |
-| B2b moderate correlation | 715003002880 | 178.7508 | V54 seed 0, 21 disk + 2 RAM shards, full protocol; V51 disk-only 567720017920 |
+| B2b moderate correlation | 750000275456 | 187.5001 | V55 seed 0, 21 disk + 2 RAM shards, full protocol; V51 disk-only 567720017920 |
 | B2c strong correlation | 268435456 | 0.0671 | Screening |
 | B3 mixed density | 4831838208 | 1.2080 | V47, seed 0, 4 KiB adaptive |
-| B4 actual independent datasets | Not tested | N/A | Pending provenance and corpus access |
+| B4 actual independent datasets | Bounded pilot, 3,114,148 unpadded bytes across four fixtures | N/A | V55: executable bytes, text, compressed text, independent random fixture separately identified; mutation, relocation, double inversion and readback passed; no aggregate capacity record |
 
 V47 estimates (not records): B2b 23.66 GB and B3 26.23 GB allocated at 400B, extrapolated from seed-0 larger trials; no full-scale time/peak verification. V47 B1 geometry at 512 KiB remains more efficient than smaller tested geometries. Do not label synthetic profiles as actual real-world data.
 
@@ -125,6 +126,10 @@ Exact sizing of rounded 650/700B: padded extents + index 30,860,676,576 / 33,234
 ## V53 outcome — 700B achieved
 
 700,004,171,776 B2b bits (100.000596% of 700B, exceeds target by 4,171,776 bits); +100,000,595,968 (+16.6667%) vs V52. Actual backing 33,234,812,928 B (37.982417% of raw), disk 30,795,567,104 B and RAM 2,439,245,824 B. 110/110 stages, 4,000 flips, 3,999 distinct replacement words, 48k sampled + 4,096 random reads per orientation, both full scans and physical inversion. 773.359 s summed stage time, 3,104,251,904 B peak sampled cgroup, 1,224,982,528 B minimum free disk. No new max/OOM or errors. Exact source and 255 release files verified; no live migration of lost V52 checkpoint. Prior matched 12.77% allocation saving and byte-identical optimization retained, independent read and tested RUN6 migration features included. Current checkpoint retained at run completion; volatile RAM and sandbox reset risks. Original B1 unchanged, B4 independent corpus pending. No further target without feasibility review. [Release](../releases/v53/README.md).
+
+## V55 outcome — 750B achieved
+
+**750,000,275,456 B2b Booleans fully verified** (+4.8947% vs V54), frozen seed 0, 21 disk + 2 authoritative tmpfs shards. Q32 mode 7 uses one explicit physical polarity selector per 32 alternating maximal runs; native sparse journal encoding/decoding, 2,048-frame transactions and four planner workers. 183/183 stages, 46 full shard scans, 4,000 mutation requests, 11,177 recoverable physical inversion commits, 32,388,567,040 B total backing, 3,173,101,568 B peak sampled cgroup, zero verification errors or new max/OOM events. B1 remains 375,004,332,032 (V34); disk-only B2b remains 567,720,017,920 (V51). No general power-loss or full-filesystem forward-progress guarantee. Total raw equivalent 93,750,034,432 B, 34.5478% backing/raw. Monitored phase sum 954.931 s, physical inversion 454.572 s, submitted journal payload 577,303,855 B, peak individual journal 51,820 B. Fresh release packaging smoke passed 33,554,432 bits. The original B1 model estimates 38.09 GB for 400B against a 34.11 GB optimistic guarded budget; no new B1 record. The initial B4 pilot and simulated ENOSPC tests passed; broader B4, actual filesystem exhaustion and power-loss durability remain open. [Source and complete evidence](../releases/v55/README.md). Next numbered release needs a measured feasibility decision, not an automatic capacity escalation.
 
 ## V54 outcome — 715B achieved
 

@@ -1,0 +1,3 @@
+# Publication verification
+
+The sealed original archive passed 837/837 manifest checks, 91/91 exact run code/binary fingerprints, 183/183 receipt/log hashes and successful resource exit checks. The source was freshly compiled in a disposable Linux sandbox. Fresh tests: 2,050 Q32 physical selector round trips, 5,830 malformed selector rejections, 9,216 native/Python geometry comparisons, 3,597 valid/malformed/corrupted backing decoder differential tests, and a 33,554,432-bit four-shard Q32 physical smoke run with 4,000 mutations, full inversion and both complete scans. See fresh-build.log and fresh-smoke.log. This is a packaging validation only; the full 750B qualification is the archived 2026-12-05 run.

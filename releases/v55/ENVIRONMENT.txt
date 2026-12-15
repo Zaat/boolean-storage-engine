@@ -1,0 +1,17 @@
+Sat Dec  5 22:52:12 UTC 2026
+Linux c32042d01d4b 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
+gcc (Debian 14.2.0-19) 14.2.0
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+overlay        33770192896 30388817920 1646612480  95% /
+shm             3118407680  2056372224 1062035456  66% /dev/shm
+4294967296
+3041198080
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+5
+400000 100000
+Filename				Type		Size		Used		Priority

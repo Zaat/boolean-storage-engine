@@ -1,8 +1,14 @@
-# Roadmap — V54 outcome and historical decisions
+# Roadmap — V55 outcome and historical decisions
 
 [Overview](../README.md) · [Architecture](ARCHITECTURE.md) · [Benchmarks](BENCHMARKS.md) · [Research and decision evidence](CAPACITY_RESEARCH.md)
 
-## Current decision gate — V54 (2026-11-28)
+## Current decision gate — V55 (2026-12-15)
+
+**750,000,275,456 B2b Booleans fully verified** (+4.8947% vs V54), frozen seed 0, 21 disk + 2 authoritative tmpfs shards. Q32 mode 7 uses one explicit physical polarity selector per 32 alternating maximal runs; native sparse journal encoding/decoding, 2,048-frame transactions and four planner workers. 183/183 stages, 46 full shard scans, 4,000 mutation requests, 11,177 recoverable physical inversion commits, 32,388,567,040 B total backing, 3,173,101,568 B peak sampled cgroup, zero verification errors or new max/OOM events. B1 remains 375,004,332,032 (V34); disk-only B2b remains 567,720,017,920 (V51). No general power-loss or full-filesystem forward-progress guarantee.
+
+V55 achieved the approved 750B milestone on 2026-12-05. Next decision: first recover the exact original V34 B1 baseline and quantify the 400B resource gap; independent-word entropy model suggests conventional compression alone cannot bridge it. Expand the provenance-checked B4 pilot to sustained arbitrary-data mutations and mixed extents; assess real filesystem exhaustion and disk-only metadata durability independently of volatile RAM. Profile remaining inversion/planner and verification overhead, and compare density-aware transaction limits (2,048 preferred, 4,096 bounded-qualified but not at full capacity). No automatic 800B or 1T commitment: require exact sizing, fresh resource admission and a meaningful measured gain. Preserve B1 graduation rule and stable native reference. Filesystem prototype remains separate. [V55 evidence](../releases/v55/README.md).
+
+## Historical decision gate — V54 (2026-11-28)
 
 **715,003,002,880 B2b Booleans fully verified** (+2.142677% vs V53). Q4 explicit four-run selectors, optimized G11 lengths, E8 resident index, packed relocations, automatic compaction, shared reserved redo, resumable global preflight and inversion, bounded cache windows and resource-monitored runner. 23 shards; 179/179 stages, 46 scans, 4,000 flips, 21,309 physical inversion commits, 32,100,339,712 bytes backing, 2,903,498,752 bytes peak sampled cgroup; zero errors and new max/OOM events. Original B1 unchanged. No host-power-loss or full-ENOSPC guarantee; recovery performance gate remains unmet.
 

@@ -1,0 +1,25 @@
+{
+  "stage_counts": {
+    "finish": 1,
+    "init": 23,
+    "invert": 88,
+    "mutate": 1,
+    "preflight": 23,
+    "scan0": 23,
+    "scan1": 23,
+    "start": 1
+  },
+  "stage_seconds": {
+    "finish": 2.1749300530000255,
+    "init": 168.77120820600007,
+    "invert": 454.5718743799995,
+    "mutate": 3.4418344299999717,
+    "preflight": 93.17573381000022,
+    "scan0": 118.64842001499994,
+    "scan1": 113.4369709510006,
+    "start": 0.7103125429999864
+  },
+  "receipt_count": 183,
+  "total_sampled_stage_seconds": 954.9312843880003,
+  "raw_evidence_files": 665
+}

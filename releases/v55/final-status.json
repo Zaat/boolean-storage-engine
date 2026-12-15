@@ -1,0 +1,54 @@
+{
+  "next": null,
+  "receipts": 183,
+  "initialized": 23,
+  "base_alloc": 32354729984,
+  "disk_free": 1660170240,
+  "tmpfs_free": 1062035456,
+  "cgroup": 3020271616,
+  "peak_sampled": 3173101568,
+  "result": {
+    "all_alloc": 32388567040,
+    "api_reads_per_pass": 8096,
+    "base_alloc": 32354729984,
+    "bits": 750000275456,
+    "commits": 11177,
+    "disk_base": 30315155456,
+    "distinct_words": 3999,
+    "events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "full_scans": 46,
+    "journal_total": 577303855,
+    "min_disk": 1660174336,
+    "min_tmpfs": 1062010880,
+    "mode": 7,
+    "native_counts": {
+      "scan0": [
+        4000,
+        48000,
+        4096
+      ],
+      "scan1": [
+        4000,
+        48000,
+        4096
+      ]
+    },
+    "peak_cgroup": 3173101568,
+    "peak_journal": 51820,
+    "peak_rss": 150167552,
+    "ram_base": 2039574528,
+    "requests": 4000,
+    "reserved": 33554432,
+    "seed": 0,
+    "shards": 23,
+    "status": "verified",
+    "summed_seconds": 954.9312843880003
+  }
+}

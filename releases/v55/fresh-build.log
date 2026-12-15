@@ -1,0 +1,8 @@
+cc -O3 -march=native -DBLOCK_SHIFT=12 -fopenmp v53/src/staged53.c -lzstd -o staged53.tmp && mv staged53.tmp staged53
+cc -O3 -march=native -DBLOCK_SHIFT=12 -fopenmp -DG11_LUT src/staged54.c -lzstd -o staged54.tmp && mv staged54.tmp staged54
+cc -O3 -march=native -DBLOCK_SHIFT=12 -fopenmp -DG11_LUT src/reloc54.c -lzstd -o reloc54.tmp && mv reloc54.tmp reloc54
+cc -O3 -march=native -DBLOCK_SHIFT=12 -fopenmp -DG11_LUT src/invert54.c -lzstd -o invert54.tmp && mv invert54.tmp invert54
+cc -O3 -march=native -DBLOCK_SHIFT=12 -fopenmp -DG11_LUT -DQUALIFY_POOL_OVERRIDE src/staged54.c -lzstd -o verify54.tmp && mv verify54.tmp verify54
+cc -O3 -march=native -DBLOCK_SHIFT=12 -fopenmp -DG11_LUT src/plan54.c -lzstd -o plan54.tmp && mv plan54.tmp plan54
+cc -O3 -march=native -DBLOCK_SHIFT=12 -fopenmp -DG11_LUT src/planq4.c -lzstd -o planq4.tmp && mv planq4.tmp planq4
+cc -O3 -march=native -shared -fPIC -Wall -Wextra src/replay54.c -o replay54.so.tmp && mv replay54.so.tmp replay54.so

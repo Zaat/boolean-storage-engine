@@ -86,3 +86,7 @@ MALLOC_ARENA_MAX=2 V34_TIGHT=1 V34_PUNCH=1 V22_DIRECT=1 V29_VERIFY_KIB=1024 V25_
 A successful small run checks sampled reads, physical point updates, complete readback, physical inversion and readback after disk reopen. It does not prove crash recovery. `logical_Gbps` describes logical bits inverted per second; `submitted_read_bytes` and `payload_write_bytes` measure application I/O, not SSD-level physical traffic. Exit 2 can indicate a guarded resource or format rejection; exit 3 can indicate verification/layout failure. Consult the exact log and source.
 
 For historical reproduction, start with a version's [`README.md`](../releases/v31/README.md), archived source and commands, rather than assuming current executables reproduce every historical implementation.
+
+## V55 Q32 experiment
+
+[Restore the sealed V55 archive](../releases/v55/README.md#github-release-packaging) and verify both manifests. Use an empty disposable Linux environment and the build/reproduction commands in README-development.md, inside the release archive or its source mirror. Fresh `make -j4 all`, native span/replay shared libraries and planner/import binaries are required. Start with the 33.55M-bit mixed-tier smoke; refresh exact sizing and placement before any larger run. The 750B payload is not included. Never reuse historical admission or silently replay uncertain mutation/init steps. See full_run55.py for the guarded staged workflow.

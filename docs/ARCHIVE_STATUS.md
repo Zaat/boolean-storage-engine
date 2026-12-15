@@ -78,3 +78,7 @@ Four exact research files (design, disposable redo prototype, logs and checksums
 ## V53 addition
 
 255 exact release files (254 checksummed entries), including 110 stage logs, 110 supervisor records, source, audit and checkpoint metadata. Git hashes verified at e9d54b4c4c68eb97377f2a32209cf23968a45a6f. Full 700.004B verification passed; earlier design/integration/extended research archives remain separately preserved. The 11 large per-group sizing CSVs remain in the complete extended candidate archive/Library, with segment hashes in GitHub. No payload upload. Stable main and historical tags unchanged.
+
+## V55 addition
+
+The complete 2026-12-05 sealed 750B archive is preserved byte-for-byte in ten binary parts, with a checked restore utility and independent original archive manifest (837 files, including 665 raw full-run evidence files and 183 receipts). Readable source mirrors and result summaries are in releases/v55. All 133 Git tree entries (132 root manifest entries plus the manifest) matched local blob hashes. Fresh build and bounded physical smoke passed. Full payload excluded; original V54 and B1 evidence remain unchanged.

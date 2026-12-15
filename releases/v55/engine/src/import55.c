@@ -1,0 +1,6 @@
+/* Bounded arbitrary-input writer: raw file must already be a multiple of 512 KiB.
+ * No corpus generator on read or write. Experimental format, exclusive new base. */
+#define main engine_main
+#include "staged54.c"
+#undef main
+int main(int argc,char**argv){ck(argc==4,"input base pool");int in=open(argv[1],O_RDONLY|O_NOFOLLOW);struct stat st;ck(in>=0&&!fstat(in,&st)&&S_ISREG(st.st_mode)&&st.st_size>0&&st.st_size%GEN_BYTES==0&&st.st_size<=64*GEN_BYTES,"bounded input");corpus_blocks=st.st_size/GEN_BYTES;magic=MAGICQ32;int f=open(argv[2],O_CREAT|O_EXCL|O_RDWR|O_NOFOLLOW,0600),sf=open(argv[3],O_CREAT|O_EXCL|O_RDWR|O_NOFOLLOW,0600);ck(f>=0&&sf>=0,"new output");workspace_open();resident_allocate();uint64_t off=index_end(),counts[8]={0};for(size_t i=0;i<NB;i++){io(in,expected,BLK,i*BLK,0);E x=choose(expected,off,7);ck(x.cap<=BLK,"capacity");io(f,buf,x.cap,off,1);resident_set(i,x);off+=x.cap;counts[MODE(x)]++;}resident_store(f);ck(!fdatasync(f)&&v40_save(sf,&pool,BITS/64),"sync");printf("IMPORT PASS bits=%"PRIu64" base_length=%"PRIu64" alloc=%"PRIu64" modes=",(uint64_t)BITS,off,alloc(f));for(unsigned i=0;i<8;i++)printf("%s%"PRIu64,i?",":"",counts[i]);puts("");resident_close();workspace_close();close(sf);close(f);close(in);return 0;}
