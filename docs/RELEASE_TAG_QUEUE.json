@@ -70,6 +70,13 @@
       "approved_for_tag": true,
       "runtime_verified": true,
       "verification": "Owner approved V54 qualification and usual GitHub publication; PR #15. Linux B2b seed 0: 715,003,002,880 simultaneous physically stored bits, 23 shards, 179/179 stages, 46 full scans, 4,000 flips, 48,000 sampled and 4,096 additional reads per orientation, 21,309 recoverable physical inversion commits; zero verification errors or new max/OOM events. 32,100,339,712 bytes actual backing. 182 SHA-256 archive entries; 719 raw evidence files and 179 receipts restored and verified. Fresh archive build passed. Original B1 unchanged; payload lost on later sandbox reset; no power-loss durability or native-speed recovery claim."
+    },
+    {
+      "version": "v55",
+      "commit": "ada5df4a518a78dc1de80a753264e0b01a7735f1",
+      "approved_for_tag": true,
+      "runtime_verified": true,
+      "verification": "Owner approved the V55 750B full qualification and standard release cycle; PR #17. Linux B2b seed 0 on 2026-12-05: 750,000,275,456 simultaneous physically stored bits, 23 shards (21 disk, 2 authoritative tmpfs), 183/183 stages, 46 full scans, 4,000 mutation requests, 48,000 sampled and 4,096 additional native reads per orientation, 11,177 recoverable physical inversion commits; zero verification errors or new max/OOM events. 32,388,567,040 B actual backing; 577,303,855 B cumulative submitted journal payload. Complete sealed archive (837 manifest entries, 665 raw evidence files, 183 receipts, 91 fingerprinted run files) preserved in ten byte-exact binary parts. All 133 Git blobs match the local package; 132 release-root SHA-256 entries. Fresh local native build, 20,693 codec/decoder/geometry checks, 33,554,432-bit mixed-tier physical smoke passed. B1 unchanged at 375,004,332,032; RAM volatile. No power-loss or actual full-filesystem forward-progress claim. GitHub CI is separate from the archived full-capacity runtime."
     }
   ]
 }
